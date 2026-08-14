@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여행 촬영 가이드</title>
+<style>
+:root {
+  --bg:#0f0f0f; --bg2:#1a1a1a; --bg3:#242424;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.14);
+  --text:#f0ede8; --text2:#a09c96; --text3:#6b6760;
+  --accent:#e8c97e; --accent2:#c8a84e;
+  --tag-bg:rgba(232,201,126,0.1); --tag-text:#e8c97e;
+  --card-bg:#1c1c1c;
+  --top-accent:#7eb8f0;
+  --term-color:#a8d8a8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Pretendard','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* ── HEADER ── */
+header{padding:1.2rem 1.5rem 0.8rem;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;background:var(--bg);}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.7rem;}
+.header-left{display:flex;align-items:baseline;gap:0.75rem;}
+h1{font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;color:var(--accent);}
+.subtitle{font-size:0.72rem;color:var(--text3);}
+
+/* SEARCH */
+.search-row{display:flex;align-items:center;gap:0.5rem;background:var(--bg2);border:1px solid var(--border2);border-radius:99px;padding:0.4rem 0.9rem;margin-bottom:0.7rem;}
+.search-icon{font-size:0.8rem;opacity:0.6;}
+#search-input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:0.82rem;font-family:inherit;}
+#search-input::placeholder{color:var(--text3);}
+.search-clear{background:transparent;border:none;color:var(--text3);cursor:pointer;font-size:0.8rem;padding:0.1rem 0.3rem;}
+.search-clear:hover{color:var(--text);}
+.search-results-banner{font-size:0.75rem;color:var(--text3);padding:0.6rem 1.5rem;border-bottom:1px solid var(--border);background:rgba(232,201,126,0.04);}
+.search-results-banner span{color:var(--accent);font-weight:600;}
+.search-results-banner button{background:transparent;border:1px solid var(--border2);border-radius:99px;color:var(--text2);font-size:0.7rem;padding:0.15rem 0.6rem;cursor:pointer;margin-left:0.5rem;}
+.search-card-grid{padding:1rem 1.5rem;}
+@media (max-width:600px){ .search-card-grid{padding:0.8rem;} }
+
+/* TAB NAV */
+.tab-nav{display:flex;gap:0.25rem;margin-bottom:0.7rem;}
+.tab-btn{padding:0.32rem 0.9rem;font-size:0.78rem;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s;min-height:32px;}
+.tab-btn:hover{color:var(--text);border-color:var(--accent2);}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#0f0f0f;font-weight:600;}
+
+/* FILTER TOGGLE BUTTON (mobile) */
+.filter-toggle{display:none;align-items:center;gap:0.4rem;padding:0.32rem 0.8rem;font-size:0.78rem;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--text2);cursor:pointer;min-height:32px;white-space:nowrap;}
+.filter-toggle.has-active{border-color:var(--accent2);color:var(--accent);}
+.filter-toggle-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:none;}
+.filter-toggle.has-active .filter-toggle-dot{display:block;}
+
+/* FILTER ROW */
+.filter-row{display:flex;gap:0.35rem;flex-wrap:wrap;align-items:center;}
+.filter-label{font-size:0.67rem;color:var(--text3);margin-right:0.15rem;white-space:nowrap;}
+.filter-btn{padding:0.25rem 0.65rem;font-size:0.7rem;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.filter-btn:hover{border-color:var(--accent2);color:var(--accent);}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#0f0f0f;font-weight:600;}
+.filter-divider{width:1px;height:1rem;background:var(--border2);margin:0 0.2rem;flex-shrink:0;}
+.reset-btn{padding:0.25rem 0.65rem;font-size:0.7rem;border:1px solid var(--border);border-radius:99px;background:transparent;color:var(--text3);cursor:pointer;}
+.reset-btn:hover{color:var(--text);border-color:var(--border2);}
+
+/* TAB PAGES */
+.tab-page{display:none;}
+.tab-page.active{display:block;}
+
+/* ── TOP SECTION ── */
+.top-section{border-bottom:1px solid var(--border);background:rgba(126,184,240,0.04);}
+.top-section-header{display:flex;align-items:center;justify-content:space-between;padding:0.8rem 1.5rem;cursor:pointer;user-select:none;}
+.top-section-header:hover{background:rgba(126,184,240,0.04);}
+.top-section-title{display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;}
+.top-label{font-size:0.62rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--top-accent);background:rgba(126,184,240,0.1);border:1px solid rgba(126,184,240,0.22);padding:0.18rem 0.55rem;border-radius:99px;white-space:nowrap;}
+.top-name{font-size:0.9rem;font-weight:600;color:var(--text);}
+.top-count{font-size:0.72rem;color:var(--text3);}
+.top-arrow{font-size:0.75rem;color:var(--text3);transition:transform 0.2s;flex-shrink:0;}
+.top-section.open .top-arrow{transform:rotate(90deg);}
+.top-filter-bar{padding:0.6rem 1rem;border-top:1px solid var(--border);display:none;flex-wrap:wrap;gap:0.35rem;align-items:center;}
+.top-section.open .top-filter-bar{display:flex;}
+.top-cards{display:none;padding:0.9rem 1rem 1.2rem;}
+.top-section.open .top-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:0.65rem;grid-auto-flow:row dense;}
+
+/* ── MAIN LAYOUT (desktop) ── */
+.layout{display:flex;min-height:calc(100vh - 160px);}
+
+/* SIDEBAR (desktop) */
+.sidebar{width:185px;flex-shrink:0;border-right:1px solid var(--border);padding:1rem 0;position:sticky;top:160px;height:calc(100vh - 160px);overflow-y:auto;}
+.sidebar-group{margin-bottom:1rem;}
+.sidebar-group-title{font-size:0.58rem;font-weight:600;letter-spacing:0.08em;color:var(--text3);text-transform:uppercase;padding:0 1rem;margin-bottom:0.3rem;}
+.place-btn{display:block;width:100%;text-align:left;padding:0.35rem 1rem;font-size:0.78rem;color:var(--text2);background:transparent;border:none;cursor:pointer;transition:all 0.12s;border-left:2px solid transparent;}
+.place-btn:hover{color:var(--text);background:rgba(255,255,255,0.03);}
+.place-btn.active{color:var(--accent);border-left-color:var(--accent);background:rgba(232,201,126,0.05);}
+.cnt{float:right;font-size:0.63rem;color:var(--text3);background:var(--bg3);padding:0.07rem 0.38rem;border-radius:99px;}
+
+/* MOBILE PLACE TABBAR (hidden on desktop) */
+.place-tabbar{display:none;}
+
+/* CONTENT */
+.content{flex:1;padding:1.1rem;overflow:hidden;}
+.result-info{font-size:0.73rem;color:var(--text3);margin-bottom:0.8rem;}
+.result-info span{color:var(--accent);font-weight:600;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:0.7rem;grid-auto-flow:row dense;}
+
+/* ── CARD ── */
+.method-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:all 0.18s;}
+.method-card:hover{border-color:var(--border2);}
+.method-card.expanded{border-color:var(--accent2);grid-column:span 2;}
+@media (min-width:900px){
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(252px,1fr));}
+}
+.card-header{padding:0.85rem 0.9rem;display:flex;align-items:flex-start;gap:0.65rem;}
+.card-icon{width:34px;height:34px;flex-shrink:0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;}
+.card-title-area{flex:1;min-width:0;}
+.card-title{font-size:0.88rem;font-weight:600;line-height:1.35;color:var(--text);margin-bottom:0.28rem;}
+.card-chips{display:flex;flex-wrap:wrap;gap:0.22rem;}
+.chip{font-size:0.6rem;padding:0.1rem 0.42rem;border-radius:99px;border:1px solid;white-space:nowrap;}
+.chip-place{border-color:rgba(100,180,255,0.3);color:#7eb8f0;background:rgba(100,180,255,0.08);}
+.chip-style{border-color:rgba(180,140,255,0.3);color:#c4a0ff;background:rgba(180,140,255,0.08);}
+.chip-cond{border-color:rgba(100,220,160,0.3);color:#70dba0;background:rgba(100,220,160,0.08);}
+.chip-action{border-color:rgba(255,160,80,0.35);color:#ffab60;background:rgba(255,160,80,0.08);}
+.card-expand-icon{font-size:0.7rem;color:var(--text3);transition:transform 0.2s;margin-top:3px;flex-shrink:0;}
+.method-card.expanded .card-expand-icon{transform:rotate(90deg);}
+
+/* DETAIL */
+.card-detail{display:none;padding:0 0.9rem 1rem;border-top:1px solid var(--border);}
+.method-card.expanded .card-detail{display:block;}
+.detail-section{margin-top:0.8rem;}
+.detail-label{font-size:0.63rem;font-weight:600;letter-spacing:0.06em;color:var(--text3);text-transform:uppercase;margin-bottom:0.35rem;}
+.step-list{list-style:none;}
+.step-list li{font-size:0.82rem;color:var(--text2);line-height:1.6;padding:0.3rem 0;border-bottom:1px solid var(--border);display:flex;gap:0.55rem;}
+.step-list li:last-child{border-bottom:none;}
+.step-num{font-size:0.7rem;font-weight:600;color:var(--accent);min-width:1.1rem;margin-top:3px;flex-shrink:0;}
+.tip-box{background:rgba(232,201,126,0.06);border:1px solid rgba(232,201,126,0.16);border-radius:7px;padding:0.55rem 0.8rem;font-size:0.8rem;color:var(--text2);line-height:1.6;}
+.tip-box strong{color:var(--accent);font-weight:600;}
+.action-box{background:rgba(255,160,80,0.05);border:1px solid rgba(255,160,80,0.18);border-radius:7px;padding:0.55rem 0.8rem;font-size:0.8rem;color:#ffcb90;line-height:1.6;margin-top:0.5rem;}
+.action-box strong{color:#ffab60;font-weight:600;}
+.tag-list{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.tag{font-size:0.67rem;padding:0.18rem 0.55rem;border-radius:99px;background:var(--tag-bg);color:var(--tag-text);border:1px solid rgba(232,201,126,0.18);}
+
+/* ── TERM TOOLTIP ── */
+.term{color:var(--term-color);border-bottom:1px dashed var(--term-color);cursor:pointer;font-size:inherit;}
+
+/* Desktop tooltip */
+.tooltip-popup{
+  position:absolute;z-index:9999;
+  background:#1e2820;border:1px solid rgba(168,216,168,0.3);
+  border-radius:10px;padding:0.75rem 1rem;
+  max-width:260px;min-width:180px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.5);
+  pointer-events:auto;cursor:pointer;
+  opacity:0;transition:opacity 0.15s;
+}
+.tooltip-popup.show{opacity:1;}
+.tooltip-title{font-size:0.78rem;font-weight:600;color:var(--term-color);margin-bottom:0.3rem;}
+.tooltip-desc{font-size:0.74rem;color:#c8d8c8;line-height:1.5;}
+.tooltip-ex{font-size:0.7rem;color:#8aaa8a;margin-top:0.3rem;font-style:italic;}
+
+/* Mobile term sheet */
+.term-sheet-backdrop{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.5);}
+.term-sheet-backdrop.show{display:block;}
+.term-sheet{position:fixed;bottom:0;left:0;right:0;z-index:1001;background:#1a2218;border-top:1px solid rgba(168,216,168,0.25);border-radius:16px 16px 0 0;padding:1.2rem 1.4rem 2rem;transform:translateY(100%);transition:transform 0.25s ease;}
+.term-sheet.show{transform:translateY(0);}
+.term-sheet-handle{width:36px;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;margin:0 auto 1rem;}
+.term-sheet-title{font-size:1rem;font-weight:600;color:var(--term-color);margin-bottom:0.2rem;}
+.term-sheet-eng{font-size:0.75rem;color:#6a9a6a;margin-bottom:0.7rem;}
+.term-sheet-desc{font-size:0.88rem;color:#c8d8c8;line-height:1.65;}
+.term-sheet-ex{font-size:0.8rem;color:#8aaa8a;margin-top:0.6rem;font-style:italic;padding-top:0.6rem;border-top:1px solid rgba(255,255,255,0.07);}
+
+/* Mobile filter sheet */
+.filter-sheet-backdrop{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.5);}
+.filter-sheet-backdrop.show{display:block;}
+.filter-sheet{position:fixed;bottom:0;left:0;right:0;z-index:1001;background:#1a1a1a;border-top:1px solid var(--border2);border-radius:16px 16px 0 0;padding:1.2rem 1.2rem 2rem;transform:translateY(100%);transition:transform 0.25s ease;max-height:80vh;overflow-y:auto;}
+.filter-sheet.show{transform:translateY(0);}
+.filter-sheet-handle{width:36px;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;margin:0 auto 1rem;}
+.filter-sheet-title{font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:0.6rem;}
+.filter-sheet-group{margin-bottom:1.2rem;}
+.filter-sheet-btns{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.filter-sheet-btns .filter-btn{font-size:0.82rem;padding:0.45rem 0.9rem;min-height:36px;}
+.filter-sheet-footer{display:flex;gap:0.6rem;margin-top:0.5rem;}
+.filter-sheet-footer .reset-btn{flex:1;text-align:center;padding:0.6rem;font-size:0.82rem;border-radius:8px;}
+.filter-apply-btn{flex:2;padding:0.6rem;font-size:0.82rem;font-weight:600;background:var(--accent);color:#0f0f0f;border:none;border-radius:8px;cursor:pointer;}
+
+/* ── EMPTY ── */
+.empty-state{text-align:center;padding:3rem 1.5rem;color:var(--text3);}
+.empty-state p{font-size:0.88rem;line-height:2;}
+.hidden{display:none!important;}
+
+/* ── GLOSSARY PAGE ── */
+.glossary-page{padding:1.2rem 1.5rem;max-width:900px;}
+.glossary-page h2{font-size:1rem;font-weight:600;color:var(--accent);margin-bottom:0.3rem;}
+.glossary-intro{font-size:0.78rem;color:var(--text3);margin-bottom:1.5rem;}
+.glossary-section{margin-bottom:2rem;}
+.glossary-section-title{font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);padding-bottom:0.4rem;margin-bottom:0.9rem;}
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.65rem;}
+.glossary-card{background:var(--card-bg);border:1px solid var(--border);border-radius:9px;padding:0.85rem 1rem;}
+.g-title{font-size:0.88rem;font-weight:600;color:var(--term-color);margin-bottom:0.25rem;}
+.g-eng{font-size:0.7rem;color:var(--text3);margin-bottom:0.4rem;}
+.g-desc{font-size:0.8rem;color:var(--text2);line-height:1.55;}
+.g-ex{font-size:0.73rem;color:var(--text3);margin-top:0.35rem;font-style:italic;padding-top:0.35rem;border-top:1px solid var(--border);}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ══════════════════════════════
+   MOBILE STYLES (≤ 600px)
+══════════════════════════════ */
+@media (max-width: 600px) {
+  /* Header */
+  header{padding:0.9rem 1rem 0.7rem;}
+  h1{font-size:1.1rem;}
+  .subtitle{display:none;}
+
+  /* Show filter toggle, hide filter row */
+  .filter-toggle{display:flex;}
+  .filter-row{display:none;}
+  .filter-row.mobile-open{display:none;} /* controlled by sheet */
+
+  /* Tab nav */
+  .tab-btn{padding:0.4rem 1rem;font-size:0.82rem;min-height:36px;}
+
+  /* Top section */
+  .top-section-header{padding:0.8rem 1rem;}
+  .top-name{font-size:0.85rem;}
+  .top-filter-bar{padding:0.6rem 0.8rem;}
+  .top-cards{padding:0.7rem 0.8rem 1rem;}
+  .top-section.open .top-cards{grid-template-columns:1fr;}
+
+  /* Hide desktop sidebar */
+  .sidebar{display:none;}
+
+  /* Show mobile place tabbar */
+  .place-tabbar{
+    display:flex;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+    gap:0;
+    border-bottom:1px solid var(--border);
+    background:var(--bg);
+    position:sticky;
+    top:var(--header-h, 110px);
+    z-index:150;
+    scrollbar-width:none;
+  }
+  .place-tabbar::-webkit-scrollbar{display:none;}
+
+  .place-tabbar-group{display:flex;flex-direction:column;}
+  .place-tabbar-label{
+    font-size:0.55rem;font-weight:600;letter-spacing:0.07em;
+    text-transform:uppercase;color:var(--text3);
+    padding:0.35rem 0.9rem 0.1rem;
+    white-space:nowrap;
+  }
+  .place-tabbar-btns{display:flex;}
+  .place-tab-btn{
+    padding:0.45rem 0.9rem 0.55rem;
+    font-size:0.78rem;
+    color:var(--text2);
+    background:transparent;
+    border:none;
+    border-bottom:2px solid transparent;
+    cursor:pointer;
+    white-space:nowrap;
+    flex-shrink:0;
+    scroll-snap-align:start;
+    transition:all 0.12s;
+    min-height:40px;
+  }
+  .place-tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+  /* Content */
+  .layout{flex-direction:column;min-height:unset;}
+  .content{padding:0.8rem;}
+  .card-grid{grid-template-columns:1fr;gap:0.6rem;}
+  .method-card.expanded{grid-column:span 1;}
+  .top-section.open .top-cards{grid-template-columns:1fr;}
+  .top-section.open .top-cards .method-card.expanded{grid-column:span 1;}
+
+  /* Card touch targets */
+  .card-header{padding:1rem;}
+  .card-icon{width:38px;height:38px;font-size:1.1rem;}
+  .card-title{font-size:0.92rem;}
+  .step-list li{font-size:0.85rem;padding:0.35rem 0;}
+  .tip-box{font-size:0.83rem;}
+  .action-box{font-size:0.83rem;}
+
+  /* Desktop tooltip hidden on mobile */
+  .tooltip-popup{display:none!important;}
+
+  /* Glossary */
+  .glossary-page{padding:1rem;}
+  .glossary-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="header-top">
+    <div class="header-left">
+      <h1>여행 촬영 가이드</h1>
+      <span class="subtitle">촬영 기법 레퍼런스</span>
+    </div>
+    <button class="filter-toggle" id="filter-toggle-btn" onclick="openFilterSheet()">
+      <span>필터</span>
+      <span id="filter-toggle-arrow">▼</span>
+      <span class="filter-toggle-dot"></span>
+    </button>
+  </div>
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('guide', event)">촬영 가이드</button>
+    <button class="tab-btn" onclick="switchTab('glossary', event)">용어 사전</button>
+  </div>
+  <div class="search-row" id="search-row">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="촬영 기법 검색 (예: 달리기, 음식, 야경)" autocomplete="off">
+    <button class="search-clear hidden" id="search-clear" onclick="clearSearch()">✕</button>
+  </div>
+  <div class="filter-row" id="main-filter-row">
+    <span class="filter-label">편집방식</span>
+    <button class="filter-btn" data-filter="style" data-value="한장소">한 장소 고정</button>
+    <button class="filter-btn" data-filter="style" data-value="전환기법">전환 트리거</button>
+    <button class="filter-btn" data-filter="style" data-value="소품활용">소품 활용</button>
+    <button class="filter-btn" data-filter="style" data-value="혼자">혼자 촬영</button>
+    <div class="filter-divider"></div>
+    <span class="filter-label">상황</span>
+    <button class="filter-btn" data-filter="cond" data-value="삼각대필요">삼각대</button>
+    <button class="filter-btn" data-filter="cond" data-value="동반자있음">동반자</button>
+    <button class="filter-btn" data-filter="cond" data-value="야외">야외전용</button>
+    <button class="filter-btn" data-filter="cond" data-value="야간">야간/야경</button>
+    <button class="filter-btn" data-filter="cond" data-value="액션캠">액션캠</button>
+    <button class="filter-btn" data-filter="cond" data-value="사진촬영">사진</button>
+    <div class="filter-divider"></div>
+    <button class="reset-btn" onclick="resetAll()">전체 보기</button>
+  </div>
+</header>
+
+<!-- TOOLTIP (desktop) -->
+<div class="tooltip-popup" id="tooltip-popup">
+  <div class="tooltip-title" id="tt-title"></div>
+  <div class="tooltip-desc" id="tt-desc"></div>
+  <div class="tooltip-ex" id="tt-ex"></div>
+</div>
+
+<!-- TERM SHEET (mobile) -->
+<div class="term-sheet-backdrop" id="term-sheet-backdrop" onclick="closeTermSheet()"></div>
+<div class="term-sheet" id="term-sheet">
+  <div class="term-sheet-handle"></div>
+  <div class="term-sheet-title" id="ts-title"></div>
+  <div class="term-sheet-eng" id="ts-eng"></div>
+  <div class="term-sheet-desc" id="ts-desc"></div>
+  <div class="term-sheet-ex" id="ts-ex"></div>
+</div>
+
+<!-- FILTER SHEET (mobile) -->
+<div class="filter-sheet-backdrop" id="filter-sheet-backdrop" onclick="closeFilterSheet()"></div>
+<div class="filter-sheet" id="filter-sheet">
+  <div class="filter-sheet-handle"></div>
+  <div class="filter-sheet-group">
+    <div class="filter-sheet-title">편집방식</div>
+    <div class="filter-sheet-btns">
+      <button class="filter-btn" data-filter="style" data-value="한장소">한 장소 고정</button>
+      <button class="filter-btn" data-filter="style" data-value="전환기법">전환 트리거</button>
+      <button class="filter-btn" data-filter="style" data-value="소품활용">소품 활용</button>
+      <button class="filter-btn" data-filter="style" data-value="혼자">혼자 촬영</button>
+    </div>
+  </div>
+  <div class="filter-sheet-group">
+    <div class="filter-sheet-title">상황/조건</div>
+    <div class="filter-sheet-btns">
+      <button class="filter-btn" data-filter="cond" data-value="삼각대필요">삼각대</button>
+      <button class="filter-btn" data-filter="cond" data-value="동반자있음">동반자</button>
+      <button class="filter-btn" data-filter="cond" data-value="야외">야외전용</button>
+      <button class="filter-btn" data-filter="cond" data-value="야간">야간/야경</button>
+      <button class="filter-btn" data-filter="cond" data-value="액션캠">액션캠</button>
+      <button class="filter-btn" data-filter="cond" data-value="사진촬영">사진</button>
+    </div>
+  </div>
+  <div class="filter-sheet-footer">
+    <button class="reset-btn" onclick="resetAll(); closeFilterSheet()">초기화</button>
+    <button class="filter-apply-btn" onclick="closeFilterSheet()">적용</button>
+  </div>
+</div>
+
+<!-- GUIDE TAB -->
+<div class="tab-page active" id="tab-guide">
+  <!-- SEARCH RESULTS (shown when search active) -->
+  <div class="search-results-section hidden" id="search-results-section">
+    <div class="search-results-banner">
+      "<span id="search-query-display"></span>" 검색 결과 <span id="search-result-count">0</span>개
+      <button onclick="clearSearch()">검색 닫기</button>
+    </div>
+    <div class="card-grid search-card-grid" id="search-card-grid"></div>
+    <div class="empty-state hidden" id="search-empty-state">
+      <p>검색 결과가 없습니다.<br>다른 키워드로 시도해보세요.</p>
+    </div>
+  </div>
+
+  <!-- NORMAL VIEW (hidden during search) -->
+  <div id="normal-view">
+  <!-- TOP SECTION -->
+  <div class="top-section" id="top-section">
+    <div class="top-section-header" onclick="toggleTopSection()">
+      <div class="top-section-title">
+        <span class="top-label">어디서나</span>
+        <span class="top-name">여러 장소 같은 촬영법</span>
+        <span class="top-count" id="top-count">0개</span>
+      </div>
+      <span class="top-arrow">▶</span>
+    </div>
+    <div class="top-filter-bar" id="top-filter-bar">
+      <span class="filter-label">편집방식</span>
+      <button class="filter-btn" data-filter="top-style" data-value="반복포즈">반복포즈</button>
+      <button class="filter-btn" data-filter="top-style" data-value="색감테마">색감테마</button>
+      <button class="filter-btn" data-filter="top-style" data-value="전환연결">전환연결</button>
+      <div class="filter-divider"></div>
+      <span class="filter-label">상황</span>
+      <button class="filter-btn" data-filter="top-cond" data-value="삼각대필요">삼각대</button>
+      <button class="filter-btn" data-filter="top-cond" data-value="동반자있음">동반자</button>
+      <button class="filter-btn" data-filter="top-cond" data-value="혼자">혼자</button>
+      <button class="filter-btn" data-filter="top-cond" data-value="사진촬영">사진</button>
+      <button class="filter-btn" data-filter="top-cond" data-value="일회용카메라">일회용카메라</button>
+      <button class="filter-btn" data-filter="top-cond" data-value="액션캠">액션캠</button>
+      <div class="filter-divider"></div>
+      <button class="reset-btn" onclick="resetTop()">초기화</button>
+    </div>
+    <div class="top-cards" id="top-cards"></div>
+  </div>
+
+  <!-- MOBILE PLACE TABBAR -->
+  <nav class="place-tabbar" id="place-tabbar">
+    <div class="place-tabbar-group">
+      <div class="place-tabbar-label">전체</div>
+      <div class="place-tabbar-btns">
+        <button class="place-tab-btn active" data-place="전체">전체</button>
+      </div>
+    </div>
+    <div class="place-tabbar-group">
+      <div class="place-tabbar-label">실내</div>
+      <div class="place-tabbar-btns">
+        <button class="place-tab-btn" data-place="숙소">숙소</button>
+        <button class="place-tab-btn" data-place="식당">식당</button>
+        <button class="place-tab-btn" data-place="카페">카페</button>
+        <button class="place-tab-btn" data-place="박물관">박물관</button>
+        <button class="place-tab-btn" data-place="기념품샵">기념품샵</button>
+        <button class="place-tab-btn" data-place="양조장">체험</button>
+      </div>
+    </div>
+    <div class="place-tabbar-group">
+      <div class="place-tabbar-label">자연</div>
+      <div class="place-tabbar-btns">
+        <button class="place-tab-btn" data-place="바다">바다</button>
+        <button class="place-tab-btn" data-place="산">산</button>
+        <button class="place-tab-btn" data-place="강">강/호수</button>
+        <button class="place-tab-btn" data-place="폭포">폭포</button>
+        <button class="place-tab-btn" data-place="설원">설원</button>
+        <button class="place-tab-btn" data-place="꽃밭">꽃밭</button>
+        <button class="place-tab-btn" data-place="거리">거리</button>
+        <button class="place-tab-btn" data-place="다리">다리</button>
+      </div>
+    </div>
+    <div class="place-tabbar-group">
+      <div class="place-tabbar-label">액티비티</div>
+      <div class="place-tabbar-btns">
+        <button class="place-tab-btn" data-place="스키">스키</button>
+        <button class="place-tab-btn" data-place="레포츠">레포츠</button>
+        <button class="place-tab-btn" data-place="수영장">수영장</button>
+        <button class="place-tab-btn" data-place="테마파크">테마파크</button>
+        <button class="place-tab-btn" data-place="경기장">경기장</button>
+        <button class="place-tab-btn" data-place="축구">축구</button>
+        <button class="place-tab-btn" data-place="동물원">동물원</button>
+      </div>
+    </div>
+    <div class="place-tabbar-group">
+      <div class="place-tabbar-label">이동</div>
+      <div class="place-tabbar-btns">
+        <button class="place-tab-btn" data-place="비행기">비행기</button>
+        <button class="place-tab-btn" data-place="기차">기차</button>
+        <button class="place-tab-btn" data-place="차량">차량</button>
+        <button class="place-tab-btn" data-place="케이블카">케이블카</button>
+      </div>
+    </div>
+    <div class="place-tabbar-group">
+      <div class="place-tabbar-label">문화</div>
+      <div class="place-tabbar-btns">
+        <button class="place-tab-btn" data-place="유적지">유적지</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">전체</div>
+        <button class="place-btn active" data-place="전체">전체 <span class="cnt" id="cnt-전체">0</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">실내</div>
+        <button class="place-btn" data-place="숙소">숙소 <span class="cnt" id="cnt-숙소">0</span></button>
+        <button class="place-btn" data-place="식당">식당 <span class="cnt" id="cnt-식당">0</span></button>
+        <button class="place-btn" data-place="카페">카페 <span class="cnt" id="cnt-카페">0</span></button>
+        <button class="place-btn" data-place="박물관">박물관/미술관 <span class="cnt" id="cnt-박물관">0</span></button>
+        <button class="place-btn" data-place="기념품샵">기념품샵/시장 <span class="cnt" id="cnt-기념품샵">0</span></button>
+        <button class="place-btn" data-place="양조장">양조장/체험 <span class="cnt" id="cnt-양조장">0</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">자연</div>
+        <button class="place-btn" data-place="바다">바다/수중 <span class="cnt" id="cnt-바다">0</span></button>
+        <button class="place-btn" data-place="산">산/등산 <span class="cnt" id="cnt-산">0</span></button>
+        <button class="place-btn" data-place="강">강/호수 <span class="cnt" id="cnt-강">0</span></button>
+        <button class="place-btn" data-place="폭포">폭포 <span class="cnt" id="cnt-폭포">0</span></button>
+        <button class="place-btn" data-place="설원">설원/스키장 <span class="cnt" id="cnt-설원">0</span></button>
+        <button class="place-btn" data-place="꽃밭">꽃밭/들판 <span class="cnt" id="cnt-꽃밭">0</span></button>
+        <button class="place-btn" data-place="거리">시내/골목 <span class="cnt" id="cnt-거리">0</span></button>
+        <button class="place-btn" data-place="다리">다리/전망대 <span class="cnt" id="cnt-다리">0</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">액티비티</div>
+        <button class="place-btn" data-place="스키">스키/스노보드 <span class="cnt" id="cnt-스키">0</span></button>
+        <button class="place-btn" data-place="레포츠">레포츠 <span class="cnt" id="cnt-레포츠">0</span></button>
+        <button class="place-btn" data-place="수영장">수영장/풀빌라 <span class="cnt" id="cnt-수영장">0</span></button>
+        <button class="place-btn" data-place="테마파크">테마파크 <span class="cnt" id="cnt-테마파크">0</span></button>
+        <button class="place-btn" data-place="경기장">경기장 <span class="cnt" id="cnt-경기장">0</span></button>
+        <button class="place-btn" data-place="축구">축구/풋살 <span class="cnt" id="cnt-축구">0</span></button>
+        <button class="place-btn" data-place="동물원">동물원/아쿠아리움 <span class="cnt" id="cnt-동물원">0</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">이동</div>
+        <button class="place-btn" data-place="비행기">비행기 <span class="cnt" id="cnt-비행기">0</span></button>
+        <button class="place-btn" data-place="기차">기차/KTX <span class="cnt" id="cnt-기차">0</span></button>
+        <button class="place-btn" data-place="차량">차량 <span class="cnt" id="cnt-차량">0</span></button>
+        <button class="place-btn" data-place="케이블카">케이블카/곤돌라 <span class="cnt" id="cnt-케이블카">0</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">문화/관광</div>
+        <button class="place-btn" data-place="유적지">역사유적지 <span class="cnt" id="cnt-유적지">0</span></button>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="result-info">총 <span id="result-count">0</span>개의 촬영 기법</div>
+      <div class="card-grid" id="card-grid"></div>
+      <div class="empty-state hidden" id="empty-state">
+        <p>선택한 조건에 맞는 촬영 기법이 없습니다.<br>필터를 변경해보세요.</p>
+        <button class="reset-btn" style="margin-top:0.8rem;padding:0.4rem 1rem;font-size:0.8rem;" onclick="resetAll()">필터 초기화</button>
+      </div>
+    </main>
+  </div>
+  </div>
+</div>
+
+<!-- GLOSSARY TAB -->
+<div class="tab-page" id="tab-glossary">
+  <div class="glossary-page">
+    <h2>촬영 용어 사전</h2>
+    <p class="glossary-intro">촬영 기법 설명에서 초록색 밑줄 단어를 클릭하면 바로 확인할 수 있습니다.</p>
+    <div id="glossary-content"></div>
+  </div>
+</div>
+
+<script>
+// ── TERMS ──
+const TERMS = {
+  '틸트': { eng:'Tilt', desc:'카메라 위치는 고정한 채 위↔아래로 각도만 바꾸는 촬영법.', ex:'예: 신발 → 얼굴까지 카메라를 위로 올리기 = 틸트 업' },
+  '틸트업': { eng:'Tilt Up', desc:'카메라를 고정한 상태에서 아래에서 위로 각도를 올리는 것.', ex:'예: 바닥(신발)을 찍다가 천천히 인물 전신 → 하늘까지 올리기' },
+  '패닝': { eng:'Panning', desc:'카메라 위치는 고정한 채 좌↔우로 각도만 바꾸는 촬영법.', ex:'예: 음식 접시 옆에서 카메라를 옆으로 이동하며 촬영' },
+  '트래킹': { eng:'Tracking / Follow Shot', desc:'카메라가 피사체를 따라 함께 이동하며 촬영하는 방법.', ex:'예: 걷는 인물 옆에서 같이 걸으며 촬영' },
+  '인서트': { eng:'Insert Shot', desc:'메인 영상 중간에 짧게 끼워 넣는 보조 영상.', ex:'예: 음료 짠하는 클로즈업, 표정 반응 컷' },
+  '클로즈업': { eng:'Close-Up', desc:'피사체를 가까이서 크게 담는 구도. 표정·음식·소품 강조에 사용.', ex:'예: 얼굴 전체를 화면 가득 채우기' },
+  '클로즈업샷': { eng:'Close-Up Shot', desc:'피사체를 가까이서 크게 담는 구도. 표정·음식·소품 강조에 사용.', ex:'예: 음료가 부딪히는 순간을 화면 가득 담기' },
+  '로우앵글': { eng:'Low Angle', desc:'카메라를 낮게 내려 아래에서 위를 향해 촬영. 피사체가 웅장하고 크게 보임.', ex:'예: 꽃밭에서 꽃 높이로 카메라를 내려 인물 촬영' },
+  '하이앵글': { eng:'High Angle', desc:'카메라를 높이 올려 내려다보며 촬영. 공간 전체를 담기 좋음.', ex:'예: 음식 위에서 수직으로 내려다보는 버즈아이뷰' },
+  '버즈아이뷰': { eng:"Bird's Eye View", desc:'완전히 위에서 수직으로 내려다보는 앵글.', ex:'예: 테이블 위 음식·소품을 위에서 찍기' },
+  'POV': { eng:'Point of View', desc:'1인칭 시점. 내가 보는 것처럼 촬영하는 방식.', ex:'예: 액션캠을 이마에 달고 스키 타기' },
+  'POV시점': { eng:'Point of View Shot', desc:'1인칭 시점. 내가 보는 것처럼 촬영하는 방식.', ex:'예: 액션캠을 이마/가슴에 달고 서핑·스키 탑승 촬영' },
+  '아웃포커스': { eng:'Out of Focus / Bokeh', desc:'배경을 흐릿하게 처리해 피사체를 강조하는 효과.', ex:'예: 꽃이 전경에 흐릿하게 → 인물이 선명하게 보임' },
+  '광각': { eng:'Wide Angle', desc:'넓은 범위를 담는 렌즈/설정. 스마트폰 0.5배 설정이 해당.', ex:'예: 0.5배로 설정하면 공간감과 원근감이 강조됨' },
+  '컷': { eng:'Cut', desc:'두 영상을 그냥 이어붙이는 가장 기본적인 편집 전환 방식.', ex:'예: A 장면 끝 → B 장면 시작, 중간 효과 없이 바로 연결' },
+  '트랜지션': { eng:'Transition', desc:'장면이 전환되는 방식 전체를 가리키는 말.', ex:'예: 손바닥 가리기, 기둥 뒤 지나가기, 터널 어둠 등이 모두 트랜지션' },
+  '모션블러': { eng:'Motion Blur', desc:'빠르게 움직일 때 생기는 잔상 흐림 효과. 빠른 카메라 회전 시 자연스러운 컷 포인트로 활용.', ex:'예: 카메라를 빠르게 옆으로 돌릴 때 흐릿해지는 구간에서 편집' },
+  '타임랩스': { eng:'Timelapse', desc:'긴 시간을 빠르게 압축한 영상. 삼각대 고정 필수.', ex:'예: 일몰 2시간을 15초로 압축 — 구름이 빠르게 움직이는 효과' },
+  '슬로모션': { eng:'Slow Motion', desc:'빠른 동작을 느리게 표현. 고프레임(240fps 이상)으로 촬영.', ex:'예: 파도가 부서지는 순간, 머리카락이 날리는 장면' },
+  '하이퍼랩스': { eng:'Hyperlapse', desc:'타임랩스인데 카메라가 이동하면서 촬영하는 방법.', ex:'예: 걸어가면서 찍은 거리가 빠르게 압축된 영상' },
+  '콜라주': { eng:'Collage', desc:'여러 사진이나 영상을 한 화면에 모아 편집한 것.', ex:'예: 여행 중 찍은 빨간 사물들을 한 화면에 그리드로 배치' },
+  '실루엣': { eng:'Silhouette', desc:'역광 상태에서 피사체가 어둡게 윤곽만 보이는 효과.', ex:'예: 일몰 방향으로 인물이 서 있을 때 — 하늘은 밝고 인물은 검게' },
+  '역광': { eng:'Backlight', desc:'광원이 피사체 뒤에 있는 상태. 실루엣이나 빛 번짐 효과가 생김.', ex:'예: 일몰 방향으로 서면 자동으로 역광 상태' },
+  '짐벌': { eng:'Gimbal', desc:'전자식 손떨림 보정 장치. 핸드헬드인데 흔들림 없는 영상 촬영 가능.', ex:'예: 짐벌 없이 걸으며 찍으면 흔들리지만, 짐벌 사용 시 부드럽게 촬영됨' },
+  '핸드헬드': { eng:'Handheld', desc:'삼각대 없이 손에 들고 촬영. 약간의 흔들림이 생동감을 줄 수 있음.', ex:'예: 시장을 걸어다니며 자연스럽게 주변을 촬영' },
+  '달리': { eng:'Dolly Shot', desc:'카메라를 피사체 방향으로 앞뒤로 밀고 당기는 촬영법.', ex:'예: 앉아있는 인물을 향해 카메라를 천천히 밀어 가까워지기' },
+  '버스트': { eng:'Burst / Continuous Shot', desc:'셔터를 연속으로 빠르게 눌러 다수의 사진을 연속 촬영하는 방법.', ex:'예: 점프하는 순간에 연속 촬영 후 가장 좋은 프레임 선택' },
+  '골든아워': { eng:'Golden Hour', desc:'일출 후 1시간, 일몰 전 1시간. 빛이 따뜻하고 부드러워 가장 예쁜 촬영 시간대.', ex:'예: 이 시간대에 야외 인물 사진을 찍으면 자연스럽게 따뜻한 색감이 나옴' },
+};
+
+const GLOSSARY_SECTIONS = [
+  { title:'카메라 움직임', keys:['틸트','틸트업','패닝','트래킹','달리','핸드헬드','짐벌'] },
+  { title:'구도 / 앵글', keys:['로우앵글','하이앵글','버즈아이뷰','POV','POV시점','실루엣','역광'] },
+  { title:'렌즈 / 초점', keys:['아웃포커스','광각','클로즈업','클로즈업샷'] },
+  { title:'편집 / 전환', keys:['컷','인서트','트랜지션','모션블러','타임랩스','슬로모션','하이퍼랩스','콜라주','버스트'] },
+  { title:'시간 / 빛', keys:['골든아워'] },
+];
+
+// Markup helper — wraps term keywords in <span class="term">
+function T(text) {
+  // longest keys first to avoid partial matches
+  const sorted = Object.keys(TERMS).sort((a,b)=>b.length-a.length);
+  let result = text;
+  const placeholders = {};
+  sorted.forEach((k,i) => {
+    const ph = `\x00${i}\x00`;
+    const re = new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'g');
+    if (result.includes(k)) {
+      result = result.replace(re, ph);
+      placeholders[ph] = `<span class="term" data-term="${k}">${k}</span>`;
+    }
+  });
+  Object.entries(placeholders).forEach(([ph, html]) => {
+    result = result.split(ph).join(html);
+  });
+  return result;
+}
+
+// ── TOP DATA ──
+const TOP_DATA = [
+  { id:'t1', title:'셀카 회전 (여러 장소)', icon:'🔄', iconBg:'#1a1a2e',
+    styles:['반복포즈'], conds:[],
+    steps:['셀카봉 또는 팔을 뻗어 머리 위에서 시작','카메라를 천천히 360도 회전하며 촬영','각 장소에서 같은 회전 동작 반복','편집 시 회전이 이어지는 것처럼 연결'],
+    tip:'회전 속도를 일정하게 유지해야 자연스럽게 이어짐.',
+    actionTip:'인스타360 불릿타임 모드 사용 시 훨씬 역동적인 360도 회전 촬영 가능.',
+    tags:['셀카봉','360회전','다중장소'] },
+  { id:'t2', title:'셀카 걷기 (여러 장소)', icon:'🚶', iconBg:'#0f1f1a',
+    styles:['반복포즈'], conds:[],
+    steps:['전면 카메라를 켜고 팔을 뻗어 들기','카메라를 보며 자연스럽게 걷기','각 장소에서 동일한 걸음걸이·각도로 촬영','3~4초씩 찍어서 이어붙이기'],
+    tip:'카메라 높이와 각도를 각 장소에서 비슷하게 맞출수록 트랜지션이 매끄러움.',
+    tags:['전면카메라','걷기','다중장소'] },
+  { id:'t3', title:'놀란 표정 → 카메라 회전 → 풍경 공개', icon:'😲', iconBg:'#1f1a0a',
+    styles:['전환연결'], conds:[],
+    steps:['카메라 가까이서 놀란 표정 클로즈업 촬영','카메라를 빠르게 180도 돌려 뒤 풍경을 향하게 함','풍경을 2~3초 담고 마무리','각 장소마다 반복해서 이어붙이기'],
+    tip:'돌리는 속도가 빠를수록 모션블러가 생겨 트랜지션이 자연스러워짐.',
+    tags:['표정연기','카메라회전','풍경공개','다중장소'] },
+  { id:'t4', title:'같은 동작/춤 다른 장소', icon:'💃', iconBg:'#1f0f1f',
+    styles:['반복포즈'], conds:['삼각대필요'],
+    steps:['핵심 동작 1~2가지를 미리 정하기 (손 뻗기, 점프, 댄스 등)','각 장소에서 동일한 동작을 같은 카메라 구도로 촬영','음악 박자에 맞춰 컷 편집'],
+    tip:'삼각대로 카메라 위치를 일관되게 고정할수록 임팩트가 강해짐.',
+    tags:['반복동작','댄스','다중장소','삼각대필요'] },
+  { id:'t5', title:'아웃핏 체인지 다른 장소', icon:'👗', iconBg:'#1a0f1f',
+    styles:['반복포즈'], conds:[],
+    steps:['각 장소에서 서로 다른 옷을 입고 촬영','연속으로 옆으로 웨이브하듯 전신이 보이게 함','각 장소 3~4초씩 이어붙이기'],
+    tip:'배경과 옷 색이 대비될수록 효과적.',
+    tags:['아웃핏전환','웨이브','다중장소'] },
+  { id:'t6', title:'공항 → 여행지 순간이동', icon:'✈️', iconBg:'#0a1520',
+    styles:['전환연결'], conds:[],
+    steps:['출발지(공항/집)에서 폰을 바닥에 놓고 그 위를 뛰어넘기','여행지에서 동일한 방식으로 폰 위를 뛰어넘으며 착지','두 영상을 이어붙이면 순간이동 효과'],
+    tip:'바닥에서 찍는 광각 각도가 같아야 자연스럽게 이어짐.',
+    tags:['점프오버카메라','순간이동','공항','다중장소'] },
+  { id:'t7', title:'같은 색만 찾아다니며 찍기', icon:'🎨', iconBg:'#1a0f0a',
+    styles:['색감테마'], conds:['사진촬영'],
+    steps:['여행 전 촬영할 색상 하나를 정하기 (예: 빨강, 파랑, 노랑)','여행 중 그 색이 보일 때마다 촬영 — 음식·사물·배경·옷 등 무엇이든','모든 컷을 이어붙이거나 콜라주로 편집','과정도 영상으로 찍으면 "찾아다니는" 내러티브 연출 가능'],
+    tip:'그 색을 직접 입거나 들면 인물이 포함된 샷도 가능.',
+    tags:['색감테마','컨셉촬영','사진촬영','다중장소'] },
+  { id:'t8', title:'일회용카메라 여행 기록', icon:'📷', iconBg:'#0f1505',
+    styles:['색감테마'], conds:['일회용카메라','사진촬영'],
+    steps:['일회용카메라 1~2통 준비 (27장 또는 39장)','여행 중 스마트폰 촬영과 병행해 촬영','인화 후 스캔하거나 재촬영해서 편집','현상 전 기대감, 현상 후 공개 장면도 영상으로 기록하면 콘텐츠'],
+    tip:'플래시 내장 제품 추천. 흐린 날이나 실내에서는 플래시 필수. 역광 피하기.',
+    tags:['일회용카메라','필름감성','다중장소','사진촬영'] },
+  { id:'t9', title:'폴라로이드/인스탁스 현장 촬영', icon:'🖼️', iconBg:'#1a1505',
+    styles:['색감테마'], conds:['사진촬영'],
+    steps:['현장에서 즉석 인화 후 사진을 들고 장소 앞에서 재촬영','사진이 현상되는 과정(60~90초)을 영상으로 기록','인화된 사진을 여러 장 모아 콜라주로 편집'],
+    tip:'현상 중 흔들면 안 된다는 건 오해. 앞면이 보이게 들고 있으면 됨.',
+    tags:['폴라로이드','즉석사진','다중장소','사진촬영'] },
+  { id:'t10', title:'손바닥으로 렌즈 가리기 (장소 전환)', icon:'🤚', iconBg:'#1a1510',
+    styles:['전환연결'], conds:[],
+    steps:['후면 카메라 광각(0.5배)으로 설정','촬영 중 손바닥으로 렌즈를 천천히 가리기','다음 장소로 이동 후 손바닥을 천천히 떼며 촬영','렌즈가 완전히 가려진 프레임이 트랜지션 편집 포인트'],
+    tip:'완전히 가려지는 순간이 컷 포인트. 가리고 떼는 속도를 일정하게.',
+    tags:['렌즈가리기','전환','광각','다중장소'] },
+  { id:'t11', title:'머리카락으로 렌즈 가리기', icon:'💆', iconBg:'#1a1018',
+    styles:['전환연결'], conds:[],
+    steps:['바람이 있거나 머리를 흔들어 머리카락이 렌즈 앞을 지나가게 함','머리카락이 렌즈를 완전히 가리는 순간에 컷','다음 장면을 머리카락이 걷히면서 시작'],
+    tip:'바람이 없을 땐 손으로 머리를 쓸어 올리거나 내리는 동작으로 대체.',
+    tags:['렌즈가리기','머리카락','트랜지션','다중장소'] },
+  { id:'t12', title:'출발지 찌르기 → 도착지 찌르기', icon:'👆', iconBg:'#0f1a15',
+    styles:['전환연결'], conds:[],
+    steps:['출발지에서 화면(카메라 렌즈)을 손가락으로 찌르며 촬영','도착지에서 손가락이 렌즈에서 떼어지며 시작','두 영상을 이어붙이면 순간이동 트랜지션 효과'],
+    tip:'손가락 위치가 두 영상에서 비슷할수록 더 자연스럽게 이어짐.',
+    tags:['찌르기전환','순간이동','다중장소'] },
+  { id:'t13', title:'화면 빠르게 돌리기 전환', icon:'💨', iconBg:'#151a10',
+    styles:['전환연결'], conds:['삼각대필요'],
+    steps:['삼각대에 카메라를 고정','피사체 촬영 중 카메라를 수평으로 빠르게 회전','모션블러가 생기는 순간에 편집 컷','다음 장면을 블러 상태에서 시작해 서서히 멈추기'],
+    tip:'회전 속도가 빠를수록 모션블러가 강해서 편집이 자연스러워짐.',
+    tags:['모션블러','빠른회전','삼각대필요','트랜지션'] },
+];
+
+// ── MAIN DATA ──
+const MAIN_DATA = [
+  { id:1, title:'카메라 고정 — 좌→우 걷기', icon:'➡️', iconBg:'#101510',
+    places:['공통'], styles:['한장소'], conds:['삼각대필요'],
+    steps:['삼각대로 카메라 고정','프레임 왼쪽 밖에서 걸어 들어와 오른쪽으로 퇴장','반대(우→좌)도 동일하게 촬영','컷 편집 또는 이어붙이기'],
+    tip:'카메라 높이는 허리~가슴 높이가 가장 자연스러움.',
+    tags:['좌우걷기','카메라고정','삼각대필요'] },
+  { id:2, title:'달려오기 / 달려가기 3컷', icon:'🏃', iconBg:'#1a1005',
+    places:['공통','바다','꽃밭','거리'], styles:['한장소'], conds:['삼각대필요'],
+    steps:['삼각대로 카메라 고정','① 멀리서 카메라를 향해 달려오기','② 틸트업: 바닥(발)에서 시작해 위로 올리며 달려오는 전신 촬영','③ 카메라를 지나쳐 달려가기 (후면 촬영)','3컷을 음악 박자에 맞춰 이어붙이기'],
+    tip:'①과 ③의 배경이 같으면 통일감이 생김.',
+    tags:['달리기','3컷구성','삼각대필요','야외'] },
+  { id:3, title:'바닥→위로 틸트업', icon:'⬆️', iconBg:'#050f1a',
+    places:['공통'], styles:['한장소'], conds:[],
+    steps:['카메라를 바닥(신발/발)을 향해 겨냥','천천히 또는 빠르게 위로 틸트업하며 인물 전신 공개','하늘까지 올려 마무리하면 웅장한 느낌'],
+    tip:'빠르게 올리고 마지막에 잠깐 멈추면 효과적.',
+    tags:['틸트업','신발샷','전신공개'] },
+  { id:4, title:'역광 실루엣', icon:'🌅', iconBg:'#1a1005',
+    places:['바다','산','꽃밭','다리','거리','설원'], styles:['한장소'], conds:['야외'],
+    steps:['일몰/일출 시간에 피사체가 역광이 되도록 위치 설정','노출을 배경 하늘 기준으로 맞추면 인물이 실루엣 처리','팔을 벌리거나 점프하는 포즈가 실루엣에서 잘 보임'],
+    tip:'골든아워(해뜨기/지기 전후 30분)가 가장 예쁜 색감.',
+    tags:['역광','실루엣','일몰','야외','골든아워'] },
+  { id:5, title:'물·창문·거울 반영 샷', icon:'🪟', iconBg:'#0a1020',
+    places:['공통','바다','카페','비행기','차량','강','숙소'], styles:['한장소'], conds:[],
+    steps:['웅덩이·호수·유리창·거울 등 반사면 찾기','반사된 풍경이나 인물이 화면에 들어오도록 각도 조정','실물과 반영이 함께 프레임에 담기도록 구도 잡기'],
+    tip:'비가 온 뒤 웅덩이 반영 샷이 특히 좋음.',
+    tags:['반영','거울','창문활용','물웅덩이'] },
+  { id:6, title:'거울 셀프 포트레이트', icon:'🪞', iconBg:'#1a101a',
+    places:['숙소','카페','식당'], styles:['한장소'], conds:[],
+    steps:['거울 앞에 비스듬히 서기 (정면은 카메라가 찍힘)','카메라를 손에 들거나 삼각대에 두고 인물+반영 동시에 담기','카메라가 거울에 찍히는 것 자체를 연출로 활용 가능'],
+    tip:'전신 거울이 있는 숙소에서 특히 유용.',
+    tags:['거울','셀프포트레이트','실내'] },
+  { id:7, title:'타임랩스', icon:'⏱️', iconBg:'#0a150a',
+    places:['공통','바다','산','거리','다리','꽃밭'], styles:['한장소'], conds:['삼각대필요','야외'],
+    steps:['삼각대로 카메라 완전 고정','카메라 앱 타임랩스 모드 선택 (최소 2분 이상 촬영)','일몰·인파·구름·교통량이 있는 장면에 적합','영상은 10~15초로 압축됨'],
+    tip:'손으로 들고 타임랩스 찍으면 흔들림이 너무 심함. 고릴라 삼각대 추천.',
+    tags:['타임랩스','삼각대필요','일몰','야외'] },
+  { id:8, title:'슬로모션', icon:'🌊', iconBg:'#051020',
+    places:['공통','바다','수영장','폭포','강'], styles:['한장소'], conds:['야외'],
+    steps:['카메라 앱에서 슬로모션(240fps 이상) 모드 선택','움직임이 많은 장면에서 촬영 (파도·머리카락·달리기 등)','나중에 원하는 구간만 슬로모션으로 편집'],
+    tip:'슬로모션은 움직임이 클수록 효과적. CapCut에서 일반 60fps 영상 감속도 가능.',
+    tags:['슬로모션','고프레임','물','야외'] },
+  { id:9, title:'삼각대+타이머 연속촬영 (혼자)', icon:'⏲️', iconBg:'#0f0f1a',
+    places:['공통'], styles:['혼자'], conds:['삼각대필요'],
+    steps:['삼각대로 카메라 고정 후 구도 미리 설정','내가 들어설 위치에 작은 표시(돌·나뭇잎) 해두기','타이머 간격 및 연속 촬영 수 설정','타이머 작동 후 달려가서 자연스러운 포즈'],
+    tip:'갤럭시 카메라 어시스턴트 앱에서 타이머 상세 설정 가능. 버스트 모드로 찍으면 좋은 프레임 선택이 쉬움.',
+    tags:['삼각대','타이머','혼자촬영','버스트'] },
+  { id:10, title:'스마트워치 원격 셔터 (혼자)', icon:'⌚', iconBg:'#0f1a0f',
+    places:['공통'], styles:['혼자'], conds:[],
+    steps:['삼각대로 카메라 고정 후 구도 잡기','갤럭시워치/애플워치 카메라 원격 기능 실행','워치 화면에서 프리뷰 확인 후 원하는 순간에 셔터'],
+    tip:'워치가 없으면 블루투스 셔터 리모컨으로 대체 가능.',
+    tags:['스마트워치','리모컨','혼자촬영','삼각대필요'] },
+  { id:11, title:'동영상 후 프레임 캡처 (혼자)', icon:'📸', iconBg:'#1a1505',
+    places:['공통'], styles:['혼자'], conds:[],
+    steps:['어딘가에 폰을 기대어 두거나 삼각대 세팅','타이머 없이 동영상으로 자연스럽게 움직이며 촬영','가장 좋은 프레임을 선택해 캡처'],
+    tip:'4K 영상에서 캡처하면 사진 화질도 충분히 나옴. 자연스러운 표정을 얻기 쉬운 방법.',
+    tags:['동영상캡처','혼자촬영','자연스러운표정'] },
+  { id:12, title:'그림자/음영 활용', icon:'🌑', iconBg:'#0f0f0f',
+    places:['공통','바다','거리','꽃밭'], styles:['한장소'], conds:['야외'],
+    steps:['강한 햇빛이 있을 때 그림자가 선명하게 생기는 위치 찾기','그림자가 주인공이 되도록 카메라를 로우앵글로 바닥을 향해 촬영','또는 그림자와 함께 인물을 프레임에 넣기'],
+    tip:'정오 직후 그림자가 가장 짧고 강렬함. 바다 모래사장에서 특히 선명.',
+    tags:['그림자','음영','야외','햇빛'] },
+  { id:13, title:'천장 360 회전 (실내)', icon:'🏰', iconBg:'#15101a',
+    places:['박물관','테마파크','숙소','유적지'], styles:['한장소'], conds:[],
+    steps:['카메라를 위로 향하게 두 손으로 잡기','천천히 제자리에서 몸을 돌리며 천장 360도 패닝 촬영','화려한 천장이나 채광창이 있는 공간에서 특히 효과적'],
+    tip:'중심을 잘 잡으며 회전하는 것이 핵심. 너무 빠르면 흔들림이 심함.',
+    tags:['천장','360회전','패닝','실내'] },
+  { id:14, title:'계속 먹고 있는 모습 (릴스)', icon:'🍽️', iconBg:'#2a1f0f',
+    places:['식당','카페'], styles:['소품활용'], conds:[],
+    steps:['먹는 동작(입에 가져가는 순간)을 클로즈업으로 3~5초씩 촬영','카메라 각도를 비슷하게 맞춰야 편집이 자연스러움','편집 시 박자에 맞춰 컷 전환'],
+    tip:'음식이 바뀌어도 같은 포즈·각도 유지가 핵심.',
+    tags:['음식','먹방릴스','소품활용','클로즈업'] },
+  { id:15, title:'음식 좌우 패닝', icon:'🍜', iconBg:'#1a0f05',
+    places:['식당','카페'], styles:['소품활용'], conds:[],
+    steps:['음식 접시 옆에 카메라를 두고 테이블 높이에서 촬영','카메라를 천천히 좌→우(또는 우→좌)로 패닝','음식의 질감과 색감이 잘 보이는 각도 찾기'],
+    tip:'자연광이 들어오는 창가 자리가 가장 좋음.',
+    tags:['음식','패닝','식당','소품활용'] },
+  { id:16, title:'음식 줌인/줌아웃', icon:'🔎', iconBg:'#1a1005',
+    places:['식당','카페'], styles:['소품활용'], conds:[],
+    steps:['음식 위에서 살짝 비스듬한 하이앵글로 카메라 위치 잡기','천천히 줌인(또는 줌아웃) 실행','음식의 디테일 강조 또는 전체 테이블 공개 용도'],
+    tip:'줌인은 음식 질감/스팀 강조, 줌아웃은 테이블 전체 분위기 공개에 적합.',
+    tags:['음식','줌인줌아웃','식당','소품활용','하이앵글'] },
+  { id:17, title:'음료 짠하기 클로즈업', icon:'🥂', iconBg:'#1a1505',
+    places:['카페','식당','숙소','바다'], styles:['소품활용'], conds:['동반자있음'],
+    steps:['두 잔을 가까이 두고 후면카메라 클로즈업 구도','짠하는 순간을 촬영 (줌인 또는 줌아웃)','서로를 찍어주며 짠하면 인서트로 활용 가능'],
+    tip:'거품·색감 있는 음료가 더 잘 나옴. 역광보다 음료를 향한 자연광이 좋음.',
+    tags:['음료','짠하기','클로즈업','동반자있음','인서트'] },
+  { id:18, title:'파도 앞 달리기', icon:'🌊', iconBg:'#05101a',
+    places:['바다'], styles:['한장소'], conds:['야외','동반자있음'],
+    steps:['파도가 들어오는 방향을 등지고 달려나오게 구도 잡기','카메라맨이 앞에서 달려오는 장면 촬영 (또는 삼각대 고정)','파도가 발에 닿기 직전 점프하거나 달려나오는 타이밍'],
+    tip:'슬로모션으로 찍으면 파도와 사람의 움직임이 매우 드라마틱.',
+    actionTip:'인스타360을 발목이나 헬멧에 부착하면 파도가 덮치는 POV시점 가능.',
+    tags:['바다','파도','달리기','야외','슬로모션'] },
+  { id:19, title:'앉아서 파도 기다리기', icon:'🏖️', iconBg:'#051015',
+    places:['바다'], styles:['한장소'], conds:['야외'],
+    steps:['물가에 앉아서 발이 물에 닿도록 위치','카메라를 신발/발을 향해 낮게(로우앵글) 설정하고 옆으로 패닝','파도가 발에 닿는 순간을 포착'],
+    tip:'광각(0.5배)으로 찍으면 파도와 배경 하늘이 동시에 담김.',
+    tags:['바다','앉기','파도','야외','로우앵글','광각'] },
+  { id:20, title:'스노클링/수중 촬영', icon:'🤿', iconBg:'#051520',
+    places:['바다'], styles:['한장소'], conds:['야외','액션캠'],
+    steps:['수중 촬영 가능한 방수 케이스 또는 액션캠 준비','수면 위·아래 경계면에서 카메라 절반 잠기게 촬영','산호·물고기를 배경으로 인물과 함께 담기'],
+    tip:'맑은 날 수면 아래 햇빛이 들어올 때 가장 예쁜 샷 나옴.',
+    actionTip:'인스타360 수중 케이스 사용 시 수심 10m까지 촬영 가능. 수면 경계면 절반샷은 인스타360이 압도적으로 유리.',
+    tags:['바다','수중','스노클링','액션캠','야외'] },
+  { id:21, title:'정상 도착 세레머니', icon:'🏔️', iconBg:'#0f150a',
+    places:['산'], styles:['한장소'], conds:['야외'],
+    steps:['정상 표지판이나 뷰가 보이는 위치에 삼각대 또는 카메라 고정','카메라를 향해 걸어오거나 달려오는 장면 촬영','정상 표지판 터치 또는 두 팔 벌리기 포즈'],
+    tip:'배낭을 내려놓고 찍는 것이 깔끔함.',
+    tags:['산','정상','야외','달리기'] },
+  { id:22, title:'안개/운해 속 실루엣', icon:'🌫️', iconBg:'#15151a',
+    places:['산'], styles:['한장소'], conds:['야외'],
+    steps:['이른 아침 안개/운해가 있을 때 등산로에서 촬영','인물을 안개 쪽으로 향하게 하거나 안개 속으로 걸어가게 함','역광이나 측광으로 실루엣 효과 연출'],
+    tip:'일출 직후 1시간이 운해와 안개가 가장 풍부한 시간대.',
+    tags:['산','안개','운해','실루엣','야외'] },
+  { id:23, title:'강·호수 수면 반영', icon:'🏞️', iconBg:'#05100f',
+    places:['강'], styles:['한장소'], conds:['야외'],
+    steps:['바람이 없어 수면이 잔잔할 때 촬영','카메라를 최대한 낮게 내려 로우앵글로 수면과 같은 높이에서 촬영','인물·산·하늘이 수면에 반영된 구도 잡기'],
+    tip:'이른 아침이나 일몰 직후 수면이 가장 잔잔하고 반영이 선명함.',
+    tags:['강','호수','반영','야외','로우앵글'] },
+  { id:24, title:'카약/보트 탑승 촬영', icon:'🚣', iconBg:'#051015',
+    places:['강','레포츠'], styles:['한장소'], conds:['야외','액션캠','동반자있음'],
+    steps:['카약 앞부분이나 헬멧에 액션캠 고정','노 젓는 동작과 물보라를 함께 담기','파트너가 있으면 서로 찍어주며 교차 편집'],
+    tip:'물에 빠질 수 있으므로 방수 케이스 필수.',
+    actionTip:'인스타360을 카약 앞부분에 마운트하면 앞뒤 360도 동시 기록 가능.',
+    tags:['카약','보트','레포츠','액션캠','야외'] },
+  { id:25, title:'폭포 앞 인물 촬영', icon:'💦', iconBg:'#051520',
+    places:['폭포'], styles:['한장소'], conds:['야외'],
+    steps:['폭포를 배경으로 인물이 들어가는 구도 설정','슬로모션으로 찍으면 물줄기가 분리되어 역동적','삼각대 사용 시 느린 셔터 속도로 폭포를 부드럽게 표현 가능'],
+    tip:'폭포 근처는 물보라가 많으니 렌즈 앞에 손수건 준비.',
+    tags:['폭포','자연','슬로모션','야외'] },
+  { id:26, title:'스키/보드 활강 POV', icon:'⛷️', iconBg:'#0f1520',
+    places:['스키'], styles:['한장소'], conds:['야외','액션캠'],
+    steps:['헬멧 또는 가슴 마운트에 액션캠 고정','활강 중 촬영 — 속도감과 눈 비산이 핵심','친구가 앞에서 타며 뒤에서 촬영하거나 반대로'],
+    tip:'고글에 직접 마운트하면 시선 POV 가능.',
+    actionTip:'인스타360 헬멧 마운트 사용 시 후보정으로 360도 중 원하는 앵글 선택 가능.',
+    tags:['스키','스노보드','액션캠','야외','POV'] },
+  { id:27, title:'설원 설경 드라마틱 샷', icon:'❄️', iconBg:'#0f1520',
+    places:['스키','설원'], styles:['한장소'], conds:['야외'],
+    steps:['눈이 쌓인 넓은 설원을 배경으로 설정','인물이 화면 한쪽 작게 들어가도록 광각 구도 잡기','역광이나 눈이 내리는 타이밍에 찍으면 감성적'],
+    tip:'눈 반사가 강하므로 노출 -1 정도로 조정하면 적절한 밝기.',
+    tags:['스키','설원','설경','야외','광각','역광'] },
+  { id:28, title:'서핑 탑승 순간', icon:'🏄', iconBg:'#051020',
+    places:['레포츠','바다'], styles:['한장소'], conds:['야외','액션캠','동반자있음'],
+    steps:['방수 액션캠을 보드 앞쪽이나 헬멧에 마운트','파도를 잡아 타는 순간 집중 촬영','해변에서 동반자가 망원으로 촬영하는 방법도 병행'],
+    tip:'물보라가 렌즈를 가리므로 촬영 후 여러 컷 중 선택.',
+    actionTip:'인스타360 서프보드 마운트 사용 시 탑승자 POV + 파도 배경 동시 촬영 가능.',
+    tags:['서핑','레포츠','액션캠','야외','POV시점'] },
+  { id:29, title:'수영장 입수 순간', icon:'🏊', iconBg:'#051520',
+    places:['수영장'], styles:['한장소'], conds:['야외','동반자있음'],
+    steps:['카메라맨이 수영장 가장자리에서 로우앵글로 준비','뛰어드는 순간을 버스트 촬영 또는 슬로모션으로 촬영','물보라가 터지는 순간이 핵심'],
+    tip:'역광 피하고 카메라맨 쪽에 빛이 오도록 위치 설정.',
+    tags:['수영장','입수','슬로모션','야외','로우앵글','버스트'] },
+  { id:30, title:'풀빌라 여유 샷', icon:'🛁', iconBg:'#0a1520',
+    places:['수영장','숙소'], styles:['한장소'], conds:[],
+    steps:['풀빌라 또는 수영장 가장자리에 기대거나 앉아서 촬영','드링크·책·선글라스 소품 활용','수면 반영과 인물을 함께 담는 구도'],
+    tip:'골든아워에 촬영하면 색감이 풍부해짐.',
+    tags:['풀빌라','수영장','여유','소품활용','반영','골든아워'] },
+  { id:31, title:'놀이기구 탑승 리액션', icon:'🎢', iconBg:'#1a0f05',
+    places:['테마파크'], styles:['한장소'], conds:[],
+    steps:['기구 탑승 전 기대 표정, 탑승 중 반응, 탑승 후 소감 3파트로 구성','셀카봉으로 자신의 리액션 클로즈업 촬영','공식 탑승 사진이 있으면 함께 보여주며 비교'],
+    tip:'일부 기구는 촬영 금지이므로 사전 확인 필수.',
+    tags:['테마파크','놀이기구','리액션','클로즈업'] },
+  { id:32, title:'경기 직관 현장감 촬영', icon:'🏟️', iconBg:'#1a0f0a',
+    places:['경기장'], styles:['한장소'], conds:[],
+    steps:['경기장 전경을 담는 광각 와이드샷 먼저 촬영','응원하는 자신의 모습 + 경기장 배경 함께 담기','결정적 장면(골·점수)에서의 관중 반응 인서트 촬영'],
+    tip:'경기장 빛이 부족하면 야간 모드 또는 ISO 높이기.',
+    tags:['경기장','직관','스포츠','응원','인서트','광각'] },
+  { id:33, title:'골 세레머니 연출', icon:'⚽', iconBg:'#0f1a0f',
+    places:['축구'], styles:['한장소'], conds:['야외','동반자있음'],
+    steps:['삼각대 또는 동반자가 카메라 고정','골 넣은 후 세레머니 달리기·슬라이딩·점프 촬영','슬로모션으로 찍으면 더 드라마틱'],
+    tip:'실제 경기 중 촬영은 어려우므로 경기 후 재연 추천.',
+    tags:['축구','풋살','골','세레머니','야외','슬로모션'] },
+  { id:34, title:'동물 반응 샷', icon:'🦁', iconBg:'#1a1505',
+    places:['동물원'], styles:['한장소'], conds:[],
+    steps:['동물이 카메라(인물)을 바라보는 순간 포착','인물과 동물이 같은 방향을 바라보는 구도','아쿠아리움은 수족관 유리 앞에서 물고기 배경으로'],
+    tip:'아쿠아리움 유리 반사를 없애려면 렌즈를 유리에 최대한 밀착.',
+    tags:['동물원','아쿠아리움','동물','반응샷'] },
+  { id:35, title:'시장/기념품샵 탐방 브이로그', icon:'🛍️', iconBg:'#1a1005',
+    places:['기념품샵'], styles:['한장소'], conds:[],
+    steps:['시장 입구나 간판에서 시작해 걸어 들어가는 트래킹 샷','관심 있는 물건을 들고 카메라에 가까이 대는 클로즈업','가격 흥정하거나 먹거리 먹는 장면 자연스럽게'],
+    tip:'시장은 좌우 패닝으로 전체 분위기를 담는 컷이 효과적.',
+    tags:['시장','기념품','브이로그','클로즈업','트래킹'] },
+  { id:36, title:'체험/만들기 과정 기록', icon:'🫙', iconBg:'#1a1005',
+    places:['양조장'], styles:['한장소'], conds:[],
+    steps:['시작 전 재료 클로즈업으로 인서트 촬영','손과 재료가 함께 담기는 작업 과정 촬영','완성품을 들고 인물과 함께 찍는 마무리 샷'],
+    tip:'과정 전체를 타임랩스로 찍고 완성 순간만 슬로모션으로 찍으면 편집이 쉬움.',
+    tags:['체험','만들기','과정기록','클로즈업','인서트','타임랩스'] },
+  { id:37, title:'유적지 배경 드라마틱 구도', icon:'🏛️', iconBg:'#1a1820',
+    places:['유적지'], styles:['한장소'], conds:['야외'],
+    steps:['유적지 아치·기둥·통로를 자연 프레임으로 활용','인물을 중앙 또는 3등분선에 배치','광각으로 유적의 규모와 인물을 함께 담기'],
+    tip:'이른 아침에 관광객이 적고 골든아워 빛이 부드러워 촬영에 유리.',
+    tags:['유적지','역사','아치프레임','광각','야외','골든아워'] },
+  { id:38, title:'비행기 창문 반영/항공뷰', icon:'🛫', iconBg:'#050a15',
+    places:['비행기'], styles:['한장소'], conds:[],
+    steps:['창가 좌석에서 카메라를 창문에 밀착시켜 반사 최소화','이륙·착륙 시 도시·구름·산이 보이는 순간 촬영','창문 유리에 반영된 자신 + 외부 풍경 동시 구도'],
+    tip:'유리 반사를 없애려면 카메라를 창문에 딱 붙이기.',
+    tags:['비행기','창문','항공뷰','반영'] },
+  { id:39, title:'기차 창문 반영 + 풍경', icon:'🚃', iconBg:'#0f1015',
+    places:['기차'], styles:['한장소'], conds:[],
+    steps:['창가 자리에서 창문 유리에 얼굴 반영 + 지나가는 풍경 동시 구도','카메라를 창문에 살짝 붙이면 반영+외부 모두 담김','빠르게 지나가는 전봇대·나무가 속도감을 살려줌'],
+    tip:'맑은 날 창문 외부가 밝을 때 반영이 가장 선명하게 나옴.',
+    tags:['기차','창문','반영','속도감'] },
+  { id:40, title:'기차 터널 트랜지션', icon:'🚇', iconBg:'#0a0a0a',
+    places:['기차'], styles:['전환기법'], conds:[],
+    steps:['터널 진입 직전 인물/풍경 촬영','터널 안의 어둠이 트랜지션 편집 포인트','터널 탈출 후 새로운 풍경이 펼쳐지는 장면으로 전환'],
+    tip:'터널 진입~탈출까지 연속 촬영 후 편집에서 어두운 구간에서 컷.',
+    tags:['기차','터널','트랜지션','어둠활용'] },
+  { id:41, title:'기차 플랫폼 — 문 열리고 닫히기', icon:'🚉', iconBg:'#0f1015',
+    places:['기차'], styles:['전환기법'], conds:[],
+    steps:['기차 문이 열리는 순간부터 촬영 시작','내리거나 타는 장면을 담기','문이 닫히는 순간을 트랜지션 편집 포인트로 활용'],
+    tip:'문 닫힘 직전 손 흔들기나 작별 포즈를 취하면 감성적인 인서트.',
+    tags:['기차','플랫폼','트랜지션','인서트'] },
+  { id:42, title:'기차 내부 — 흔들림 슬로모션', icon:'🪟', iconBg:'#0f1015',
+    places:['기차'], styles:['한장소'], conds:[],
+    steps:['창가에서 바깥을 향해 슬로모션 모드로 촬영','기차의 진동과 흔들림이 영상에 담기도록 카메라를 살짝 느슨하게 잡기','빠르게 스쳐 지나가는 풍경이 슬로모션에서 독특하게 표현됨'],
+    tip:'터널 직전 밝은 풍경에서 슬로모션 찍으면 빛과 어둠의 대비 연출 가능.',
+    tags:['기차','슬로모션','창밖','흔들림'] },
+  { id:43, title:'기차 좌석 — 감성 브이로그', icon:'🎒', iconBg:'#15100f',
+    places:['기차'], styles:['한장소'], conds:[],
+    steps:['테이블이 있는 좌석에 음료·간식·책 등 소품 세팅','버즈아이뷰(위에서 내려다보기)로 소품 촬영','창밖 풍경 + 실내 소품을 함께 담는 구도'],
+    tip:'기차 여행 감성에 맞는 소품(커피·책·이어폰)이 있으면 분위기 UP.',
+    tags:['기차','브이로그','소품활용','버즈아이뷰'] },
+  { id:44, title:'차창 밖 이동 중 촬영', icon:'🚘', iconBg:'#101510',
+    places:['차량'], styles:['한장소'], conds:[],
+    steps:['창문을 열고 카메라를 밖으로 향하게 하거나 창문 프레임 활용','10~15초 정도 지나가는 풍경 촬영','창문 유리를 통해 내부 인물+외부 풍경 함께 촬영'],
+    tip:'빛이 충분한 낮에 주로 사용. 창문 반영을 활용하면 감성적.',
+    tags:['차량','이동샷','창문','풍경'] },
+  { id:45, title:'차 사이드미러 셀카', icon:'🚗', iconBg:'#101510',
+    places:['차량'], styles:['한장소'], conds:[],
+    steps:['차량 사이드미러에 얼굴이 반영되도록 각도 조정','배경(도로·풍경)도 미러에 함께 담기도록 구도 설정','후면카메라로 미러를 촬영'],
+    tip:'미러 각도를 살짝 바깥으로 조정하면 배경이 더 넓게 담김.',
+    tags:['사이드미러','차량','반영'] },
+  { id:46, title:'케이블카/곤돌라 창문 촬영', icon:'🚡', iconBg:'#0f1020',
+    places:['케이블카'], styles:['한장소'], conds:['야외'],
+    steps:['케이블카 유리창에 카메라를 밀착시켜 반사 최소화','오르고 내리는 동안 변하는 풍경을 타임랩스 또는 연속 촬영','케이블카가 지나는 탑 근처에서 내려다보는 하이앵글 구도'],
+    tip:'유리가 더럽거나 반사가 심하면 수건으로 닦은 후 촬영.',
+    tags:['케이블카','곤돌라','창문','풍경','야외','하이앵글'] },
+  { id:47, title:'전시물 + 인물 프레임 구도', icon:'🎨', iconBg:'#1a1820',
+    places:['박물관'], styles:['한장소'], conds:[],
+    steps:['큰 그림이나 조각물을 배경으로 인물을 소형으로 배치 (로우앵글 또는 아이레벨)','전시물의 색감·분위기와 인물의 옷 색을 맞추면 더 예쁨','조명이 어두운 곳은 야간 모드 또는 ISO 높이기'],
+    tip:'일부 박물관은 플래시 사용 금지이므로 플래시 끄고 촬영.',
+    tags:['박물관','전시물','프레임구도','로우앵글'] },
+  { id:48, title:'꽃밭 속 인물 로우앵글', icon:'🌸', iconBg:'#1a0f15',
+    places:['꽃밭'], styles:['한장소'], conds:['야외'],
+    steps:['카메라를 꽃 높이 또는 그보다 낮게 로우앵글로 설정','꽃이 전경에 아웃포커스로 흐릿하게 들어오고 인물이 배경에 오도록 구도','인물이 꽃 사이로 걸어오는 장면도 효과적'],
+    tip:'아웃포커스 효과를 위해 카메라와 꽃의 거리를 최대한 가깝게.',
+    tags:['꽃밭','로우앵글','아웃포커스','야외'] },
+  { id:49, title:'벽화/그라피티 배경 촬영', icon:'🎭', iconBg:'#1a1010',
+    places:['거리'], styles:['한장소'], conds:['야외'],
+    steps:['벽화의 색감이나 캐릭터와 어울리는 포즈 취하기','벽화 속 인물·동물과 같은 동작 맞추면 재미있는 연출','약간 비스듬히 서면 원근감이 살아남'],
+    tip:'벽화와 같은 방향으로 시선을 향하거나 상호작용하는 포즈가 자연스러움.',
+    tags:['벽화','그라피티','거리','야외'] },
+  { id:50, title:'골목/계단 걸어 내려오기', icon:'🏘️', iconBg:'#15100a',
+    places:['거리','유적지'], styles:['한장소'], conds:['야외'],
+    steps:['좁은 골목이나 계단 아래에서 카메라 고정','인물이 위에서 천천히 걸어 내려오는 장면 촬영','계단 끝에 카메라를 놓으면 로우앵글에서 올려다보는 구도'],
+    tip:'계단 좌우로 벽이 있는 골목은 자연스러운 프레임 효과.',
+    tags:['골목','계단','거리','야외','로우앵글'] },
+  { id:51, title:'다리 위 양팔 벌리기', icon:'🌉', iconBg:'#050a1a',
+    places:['다리'], styles:['한장소'], conds:['야외'],
+    steps:['다리 난간을 등지고 양팔을 벌리는 포즈','카메라는 로우앵글 또는 아이레벨에서 촬영','배경에 강·바다·도시 풍경이 들어오도록'],
+    tip:'역광이 되는 방향으로 서면 실루엣 효과까지 추가 가능.',
+    tags:['다리','양팔벌리기','풍경','야외','로우앵글','역광'] },
+  { id:52, title:'야경 인물 — 조명 활용 실루엣/역광', icon:'🌃', iconBg:'#0a0a18',
+    places:['거리','다리','유적지'], styles:['한장소'], conds:['야외','야간','삼각대필요'],
+    steps:['가로등·간판·건물 조명이 인물 뒤에 오도록 위치 설정','노출을 조명 기준으로 맞추면 인물이 실루엣처럼 표현됨','삼각대로 고정 후 야간 모드로 촬영 — 손떨림 시 빛 번짐이 심해짐'],
+    tip:'스마트폰 야간 모드는 셔터가 1~3초 길어지므로 피사체가 움직이면 흐려짐. 정지 포즈 권장.',
+    tags:['야경','실루엣','역광','삼각대필요','야간'] },
+  { id:53, title:'야시장/네온사인 거리 촬영', icon:'🏮', iconBg:'#1a0a10',
+    places:['거리','기념품샵'], styles:['한장소'], conds:['야외','야간'],
+    steps:['네온사인이나 조명 간판이 있는 거리에서 인물을 조명 앞에 배치','조명 색이 인물 얼굴에 비치도록 거리 조절','거리를 걸으며 트래킹 샷으로 네온 불빛이 흐르듯 촬영'],
+    tip:'노출을 약간 낮춰야(어둡게) 네온 색감이 더 선명하게 나옴. 흔들림 방지를 위해 두 손으로 폰 고정.',
+    tags:['야시장','네온사인','야경','트래킹','거리'] },
+  { id:54, title:'숙소 체크인 언박싱', icon:'🧳', iconBg:'#1a1510',
+    places:['숙소'], styles:['한장소'], conds:[],
+    steps:['방문 앞에서 문 여는 순간부터 촬영 시작','문을 열고 들어가며 트래킹 샷으로 방 전체 공개','캐리어를 침대에 올리는 장면, 창문 열어 전망 확인 순으로 마무리'],
+    tip:'문 여는 순간의 "짠" 하는 기대감이 핵심. 어두운 복도 → 밝은 방 전환이 효과적.',
+    tags:['숙소','체크인','트래킹','브이로그'] },
+  { id:55, title:'발코니/창문 뷰 공개', icon:'🪟', iconBg:'#0a1015',
+    places:['숙소'], styles:['한장소'], conds:[],
+    steps:['커튼이나 블라인드를 닫은 상태에서 시작','커튼을 여는 동작과 동시에 창밖 전망이 드러나도록 촬영','전망이 좋으면 천천히 패닝으로 전체 뷰 공개'],
+    tip:'커튼을 여는 손동작에 맞춰 줌아웃하면 더 드라마틱.',
+    tags:['숙소','발코니','전망','패닝','줌아웃'] },
+];
+
+// ── STATE ──
+let selectedPlace = '전체';
+let mainFilters = { style: null, cond: null };
+let topFilters = { 'top-style': null, 'top-cond': null };
+
+const ALL_PLACES = ['전체','공통','숙소','식당','카페','박물관','기념품샵','양조장','바다','산','강','폭포','설원','꽃밭','거리','다리','스키','레포츠','수영장','테마파크','경기장','축구','동물원','비행기','기차','차량','케이블카','유적지'];
+
+function matchMain(d) {
+  const placeOk = selectedPlace === '전체' || d.places.includes(selectedPlace);
+  const styleOk = !mainFilters.style || d.styles.includes(mainFilters.style);
+  const condOk = !mainFilters.cond || d.conds.includes(mainFilters.cond);
+  return placeOk && styleOk && condOk;
+}
+function matchTop(d) {
+  const styleOk = !topFilters['top-style'] || d.styles.includes(topFilters['top-style']);
+  const condOk = !topFilters['top-cond'] || d.conds.includes(topFilters['top-cond']);
+  return styleOk && condOk;
+}
+
+function cardHTML(d) {
+  const placeChips = d.places ? d.places.slice(0,2).map(p=>`<span class="chip chip-place">${p}</span>`).join('') : '';
+  const styleChips = d.styles.map(s=>`<span class="chip chip-style">${s}</span>`).join('');
+  const condChips = d.conds.map(c=>`<span class="chip ${c==='액션캠'?'chip-action':'chip-cond'}">${c}</span>`).join('');
+  const steps = d.steps.map((s,i)=>`<li><span class="step-num">${i+1}</span><span>${T(s)}</span></li>`).join('');
+  const actionBlock = d.actionTip ? `<div class="action-box"><strong>액션캠(인스타360)</strong> ${T(d.actionTip)}</div>` : '';
+  const tags = d.tags.map(t=>`<span class="tag">#${t}</span>`).join('');
+  return `<div class="method-card" onclick="toggleCard(this, event)">
+    <div class="card-header">
+      <div class="card-icon" style="background:${d.iconBg}">${d.icon}</div>
+      <div class="card-title-area">
+        <div class="card-title">${d.title}</div>
+        <div class="card-chips">${placeChips}${styleChips}${condChips}</div>
+      </div>
+      <div class="card-expand-icon">▶</div>
+    </div>
+    <div class="card-detail">
+      <div class="detail-section">
+        <div class="detail-label">촬영 방법</div>
+        <ul class="step-list">${steps}</ul>
+      </div>
+      <div class="detail-section">
+        <div class="tip-box"><strong>팁</strong> ${T(d.tip)}</div>
+        ${actionBlock}
+      </div>
+      <div class="detail-section"><div class="tag-list">${tags}</div></div>
+      <div class="detail-section" style="text-align:right;">
+        <button onclick="event.stopPropagation();this.closest('.method-card').classList.remove('expanded')" style="font-size:0.72rem;color:var(--text3);background:transparent;border:1px solid var(--border2);border-radius:99px;padding:0.2rem 0.7rem;cursor:pointer;">접기 ▲</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleCard(el, e) {
+  if (e && e.target.closest('.term')) return;
+  const was = el.classList.contains('expanded');
+  document.querySelectorAll('.method-card.expanded').forEach(c=>c.classList.remove('expanded'));
+  if (!was) el.classList.add('expanded');
+}
+
+function toggleTopSection() {
+  document.getElementById('top-section').classList.toggle('open');
+}
+
+function renderTop() {
+  const filtered = TOP_DATA.filter(matchTop);
+  document.getElementById('top-count').textContent = filtered.length + '개';
+  document.getElementById('top-cards').innerHTML = filtered.map(d=>cardHTML(d)).join('');
+}
+
+function renderMain() {
+  const filtered = MAIN_DATA.filter(matchMain);
+  document.getElementById('result-count').textContent = filtered.length;
+  const grid = document.getElementById('card-grid');
+  const empty = document.getElementById('empty-state');
+  if (filtered.length === 0) { grid.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  grid.innerHTML = filtered.map(d=>cardHTML(d)).join('');
+}
+
+// ── SEARCH ──
+function cardSearchText(d) {
+  const parts = [d.title, ...(d.tags||[]), ...(d.steps||[]), d.tip||'', d.actionTip||'', ...(d.places||[]), ...(d.styles||[]), ...(d.conds||[])];
+  return parts.join(' ').toLowerCase();
+}
+
+function runSearch(query) {
+  const q = query.trim().toLowerCase();
+  const searchSection = document.getElementById('search-results-section');
+  const normalView = document.getElementById('normal-view');
+  const clearBtn = document.getElementById('search-clear');
+  const tabbar = document.getElementById('place-tabbar');
+
+  if (!q) {
+    searchSection.classList.add('hidden');
+    normalView.classList.remove('hidden');
+    clearBtn.classList.add('hidden');
+    if (tabbar) tabbar.style.display = isMobile() ? 'flex' : 'none';
+    return;
+  }
+
+  clearBtn.classList.remove('hidden');
+  normalView.classList.add('hidden');
+  searchSection.classList.remove('hidden');
+  if (tabbar) tabbar.style.display = 'none';
+
+  const all = [
+    ...TOP_DATA.map(d=>({...d, _source:'여러장소'})),
+    ...MAIN_DATA.map(d=>({...d, _source:'장소별'}))
+  ];
+  const results = all.filter(d => cardSearchText(d).includes(q));
+
+  document.getElementById('search-query-display').textContent = query.trim();
+  document.getElementById('search-result-count').textContent = results.length;
+
+  const grid = document.getElementById('search-card-grid');
+  const empty = document.getElementById('search-empty-state');
+  if (results.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+  } else {
+    empty.classList.add('hidden');
+    grid.innerHTML = results.map(d => {
+      const sourceChip = `<span class="chip" style="border-color:rgba(255,200,80,0.3);color:#ffc850;background:rgba(255,200,80,0.08);">${d._source}</span>`;
+      const html = cardHTML(d);
+      return html.replace('<div class="card-chips">', `<div class="card-chips">${sourceChip}`);
+    }).join('');
+  }
+}
+
+function clearSearch() {
+  document.getElementById('search-input').value = '';
+  runSearch('');
+}
+
+document.getElementById('search-input').addEventListener('input', e => {
+  runSearch(e.target.value);
+});
+
+
+function updateCounts() {
+  ALL_PLACES.forEach(p => {
+    const el = document.getElementById('cnt-'+p);
+    if (!el) return;
+    const count = p === '전체'
+      ? MAIN_DATA.filter(d=>{ const s=!mainFilters.style||d.styles.includes(mainFilters.style); const c=!mainFilters.cond||d.conds.includes(mainFilters.cond); return s&&c; }).length
+      : MAIN_DATA.filter(d=>{ const s=!mainFilters.style||d.styles.includes(mainFilters.style); const c=!mainFilters.cond||d.conds.includes(mainFilters.cond); return d.places.includes(p)&&s&&c; }).length;
+    el.textContent = count;
+  });
+}
+
+// ── MOBILE DETECT ──
+const isMobile = () => window.innerWidth <= 600;
+
+// ── TOOLTIP (desktop) / TERM SHEET (mobile) ──
+const tooltip = document.getElementById('tooltip-popup');
+let tooltipOpen = false;
+
+function showTerm(key, targetEl) {
+  const data = TERMS[key];
+  if (!data) return;
+  if (isMobile()) {
+    document.getElementById('ts-title').textContent = key;
+    document.getElementById('ts-eng').textContent = data.eng || '';
+    document.getElementById('ts-desc').textContent = data.desc;
+    document.getElementById('ts-ex').textContent = data.ex || '';
+    document.getElementById('term-sheet-backdrop').classList.add('show');
+    document.getElementById('term-sheet').classList.add('show');
+  } else {
+    document.getElementById('tt-title').textContent = key + (data.eng ? '  (' + data.eng + ')' : '');
+    document.getElementById('tt-desc').textContent = data.desc;
+    document.getElementById('tt-ex').textContent = data.ex || '';
+    tooltip.style.visibility = 'hidden';
+    tooltip.classList.add('show');
+    const tipH = tooltip.offsetHeight;
+    const tipW = tooltip.offsetWidth;
+    tooltip.classList.remove('show');
+    tooltip.style.visibility = '';
+    const rect = targetEl.getBoundingClientRect();
+    let top = rect.top + window.scrollY - tipH - 10;
+    let left = rect.left + window.scrollX;
+    if (left + tipW > window.innerWidth - 8) left = window.innerWidth - tipW - 8;
+    if (left < 8) left = 8;
+    if (top < window.scrollY + 8) top = rect.bottom + window.scrollY + 8;
+    tooltip.style.top = top + 'px';
+    tooltip.style.left = left + 'px';
+    tooltip.classList.add('show');
+    tooltipOpen = true;
+  }
+}
+
+function closeTermSheet() {
+  document.getElementById('term-sheet-backdrop').classList.remove('show');
+  document.getElementById('term-sheet').classList.remove('show');
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('#tooltip-popup')) {
+    tooltip.classList.remove('show'); tooltipOpen = false; return;
+  }
+  const t = e.target.closest('.term');
+  if (!t) {
+    if (tooltipOpen) { tooltip.classList.remove('show'); tooltipOpen = false; }
+    return;
+  }
+  e.stopPropagation();
+  showTerm(t.dataset.term, t);
+});
+
+// ── FILTER SHEET (mobile) ──
+function openFilterSheet() {
+  document.getElementById('filter-sheet-backdrop').classList.add('show');
+  document.getElementById('filter-sheet').classList.add('show');
+  syncFilterSheet();
+}
+function closeFilterSheet() {
+  document.getElementById('filter-sheet-backdrop').classList.remove('show');
+  document.getElementById('filter-sheet').classList.remove('show');
+}
+function syncFilterSheet() {
+  // sync active states from mainFilters to filter sheet buttons
+  document.querySelectorAll('#filter-sheet .filter-btn').forEach(btn => {
+    const type = btn.dataset.filter, val = btn.dataset.value;
+    btn.classList.toggle('active', mainFilters[type] === val);
+  });
+}
+function updateFilterToggle() {
+  const btn = document.getElementById('filter-toggle-btn');
+  const hasActive = mainFilters.style || mainFilters.cond;
+  btn.classList.toggle('has-active', !!hasActive);
+}
+
+// Filter sheet buttons
+document.querySelectorAll('#filter-sheet .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const type = btn.dataset.filter, val = btn.dataset.value;
+    if (mainFilters[type] === val) {
+      mainFilters[type] = null; btn.classList.remove('active');
+    } else {
+      document.querySelectorAll(`#filter-sheet .filter-btn[data-filter="${type}"]`).forEach(b => b.classList.remove('active'));
+      mainFilters[type] = val; btn.classList.add('active');
+    }
+    // sync desktop filter row too
+    document.querySelectorAll(`#main-filter-row .filter-btn[data-filter="${type}"]`).forEach(b => b.classList.toggle('active', mainFilters[type] === val));
+    renderMain(); updateCounts(); updateFilterToggle();
+  });
+});
+
+// ── MOBILE PLACE TABBAR ──
+document.querySelectorAll('.place-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.place-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.place-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = btn.dataset.place;
+    document.querySelector(`.place-btn[data-place="${p}"]`)?.classList.add('active');
+    selectedPlace = p;
+    renderMain(); updateCounts();
+  });
+});
+
+// ── GLOSSARY RENDER ──
+function renderGlossary() {
+  const container = document.getElementById('glossary-content');
+  container.innerHTML = GLOSSARY_SECTIONS.map(sec => {
+    const cards = sec.keys.map(k => {
+      const d = TERMS[k];
+      if (!d) return '';
+      return `<div class="glossary-card">
+        <div class="g-title">${k}</div>
+        <div class="g-eng">${d.eng}</div>
+        <div class="g-desc">${d.desc}</div>
+        ${d.ex ? `<div class="g-ex">${d.ex}</div>` : ''}
+      </div>`;
+    }).join('');
+    return `<div class="glossary-section">
+      <div class="glossary-section-title">${sec.title}</div>
+      <div class="glossary-grid">${cards}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── TAB SWITCH ──
+function switchTab(tab, e) {
+  document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if (e) e.target.classList.add('active');
+  const filterRow = document.getElementById('main-filter-row');
+  const filterToggle = document.getElementById('filter-toggle-btn');
+  const tabbar = document.getElementById('place-tabbar');
+  const searchRow = document.getElementById('search-row');
+  const isGuide = tab === 'guide';
+  filterRow.style.display = (!isMobile() && isGuide) ? 'flex' : 'none';
+  filterToggle.style.display = (isMobile() && isGuide) ? 'flex' : 'none';
+  if (tabbar) tabbar.style.display = (isMobile() && isGuide) ? 'flex' : 'none';
+  searchRow.style.display = isGuide ? 'flex' : 'none';
+  if (!isGuide) clearSearch();
+}
+
+// ── FILTER EVENTS ──
+document.querySelectorAll('#main-filter-row .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const type = btn.dataset.filter, val = btn.dataset.value;
+    if (mainFilters[type] === val) { mainFilters[type]=null; btn.classList.remove('active'); }
+    else { document.querySelectorAll(`#main-filter-row .filter-btn[data-filter="${type}"]`).forEach(b=>b.classList.remove('active')); mainFilters[type]=val; btn.classList.add('active'); }
+    renderMain(); updateCounts();
+  });
+});
+document.querySelectorAll('#top-filter-bar .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const type = btn.dataset.filter, val = btn.dataset.value;
+    if (topFilters[type] === val) { topFilters[type]=null; btn.classList.remove('active'); }
+    else { document.querySelectorAll(`#top-filter-bar .filter-btn[data-filter="${type}"]`).forEach(b=>b.classList.remove('active')); topFilters[type]=val; btn.classList.add('active'); }
+    renderTop();
+  });
+});
+document.querySelectorAll('.place-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.place-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedPlace = btn.dataset.place;
+    renderMain(); updateCounts();
+  });
+});
+
+function resetAll() {
+  selectedPlace='전체'; mainFilters={style:null,cond:null};
+  document.querySelectorAll('.place-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('[data-place="전체"]')?.classList.add('active');
+  document.querySelectorAll('.place-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.place-tab-btn[data-place="전체"]')?.classList.add('active');
+  document.querySelectorAll('#main-filter-row .filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#filter-sheet .filter-btn').forEach(b=>b.classList.remove('active'));
+  updateFilterToggle();
+  renderMain(); updateCounts();
+}
+function resetTop() {
+  topFilters={'top-style':null,'top-cond':null};
+  document.querySelectorAll('#top-filter-bar .filter-btn').forEach(b=>b.classList.remove('active'));
+  renderTop();
+}
+
+renderGlossary();
+renderTop();
+renderMain();
+updateCounts();
+
+// ── MOBILE INIT ──
+(function initMobile() {
+  if (!isMobile()) return;
+  // measure header height and set tabbar sticky top
+  const h = document.getElementById('main-header').offsetHeight;
+  document.getElementById('place-tabbar').style.top = h + 'px';
+  // show filter toggle, hide filter row
+  document.getElementById('filter-toggle-btn').style.display = 'flex';
+  document.getElementById('main-filter-row').style.display = 'none';
+})();
+
+window.addEventListener('resize', () => {
+  const filterRow = document.getElementById('main-filter-row');
+  const filterToggle = document.getElementById('filter-toggle-btn');
+  const tabbar = document.getElementById('place-tabbar');
+  if (isMobile()) {
+    filterRow.style.display = 'none';
+    filterToggle.style.display = 'flex';
+    if (tabbar) tabbar.style.display = 'flex';
+  } else {
+    filterRow.style.display = 'flex';
+    filterToggle.style.display = 'none';
+    if (tabbar) tabbar.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인 인스타 영상 제작 가이드</title>
+<style>
+:root {
+  --bg:#0f0f0f; --bg2:#1a1a1a; --bg3:#242424;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.14);
+  --text:#f0ede8; --text2:#a09c96; --text3:#6b6760;
+  --accent:#e8c97e; --accent2:#c8a84e;
+  --tag-bg:rgba(232,201,126,0.1); --tag-text:#e8c97e;
+  --card-bg:#1c1c1c;
+  --type1:#7eb8f0;   /* 정보형 - 파랑 */
+  --type2:#f07eb8;   /* 트렌드형 - 핑크 */
+  --type3:#a8d8a8;   /* 일상형 - 연두 */
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Pretendard','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+header{padding:1.2rem 1.5rem 0.8rem;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;background:var(--bg);}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.7rem;}
+.header-left{display:flex;align-items:baseline;gap:0.75rem;}
+h1{font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;color:var(--accent);}
+.subtitle{font-size:0.72rem;color:var(--text3);}
+
+/* TAB NAV */
+.tab-nav{display:flex;gap:0.25rem;}
+.tab-btn{padding:0.32rem 0.9rem;font-size:0.78rem;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s;min-height:32px;}
+.tab-btn:hover{color:var(--text);border-color:var(--accent2);}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#0f0f0f;font-weight:600;}
+
+/* TAB PAGES */
+.tab-page{display:none;}
+.tab-page.active{display:block;}
+
+/* PAGE LAYOUT */
+.page-layout{display:flex;min-height:calc(100vh - 120px);}
+
+/* SIDEBAR */
+.sidebar{width:190px;flex-shrink:0;border-right:1px solid var(--border);padding:1rem 0;position:sticky;top:120px;height:calc(100vh - 120px);overflow-y:auto;}
+.sidebar-group{margin-bottom:1.2rem;}
+.sidebar-group-title{font-size:0.58rem;font-weight:600;letter-spacing:0.08em;color:var(--text3);text-transform:uppercase;padding:0 1rem;margin-bottom:0.35rem;}
+.sidebar-group-title.toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding-right:1rem;user-select:none;}
+.sidebar-group-title.toggle:hover{color:var(--text2);}
+.sg-arrow{font-size:0.6rem;transition:transform 0.18s;}
+.sidebar-group.collapsed .sg-arrow{transform:rotate(-90deg);}
+.sidebar-group.collapsed .sg-body{display:none;}
+.sg-active-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);margin-left:0.3rem;display:none;}
+.sidebar-group.has-active .sg-active-dot{display:inline-block;}
+.nav-btn{display:block;width:100%;text-align:left;padding:0.38rem 1rem;font-size:0.78rem;color:var(--text2);background:transparent;border:none;cursor:pointer;transition:all 0.12s;border-left:2px solid transparent;}
+.nav-btn:hover{color:var(--text);background:rgba(255,255,255,0.03);}
+.nav-btn.active{color:var(--accent);border-left-color:var(--accent);background:rgba(232,201,126,0.05);}
+.cnt{float:right;font-size:0.63rem;color:var(--text3);background:var(--bg3);padding:0.07rem 0.38rem;border-radius:99px;}
+
+/* MOBILE TABBAR */
+.mobile-tabbar{display:none;}
+
+/* CONTENT */
+.content{flex:1;padding:1.2rem;overflow:hidden;}
+
+/* SECTION HEADER */
+.section-header{margin-bottom:1.2rem;}
+.section-title-row{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.35rem;}
+.section-badge{font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.18rem 0.6rem;border-radius:99px;white-space:nowrap;}
+.badge-info{color:var(--type1);background:rgba(126,184,240,0.12);border:1px solid rgba(126,184,240,0.25);}
+.badge-trend{color:var(--type2);background:rgba(240,126,184,0.12);border:1px solid rgba(240,126,184,0.25);}
+.badge-daily{color:var(--type3);background:rgba(168,216,168,0.12);border:1px solid rgba(168,216,168,0.25);}
+.section-title{font-size:1rem;font-weight:600;color:var(--text);}
+.section-desc{font-size:0.77rem;color:var(--text3);line-height:1.6;}
+
+/* FILTER ROW */
+.filter-row{display:flex;gap:0.3rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;}
+.filter-label{font-size:0.67rem;color:var(--text3);margin-right:0.1rem;white-space:nowrap;}
+.filter-btn{padding:0.22rem 0.6rem;font-size:0.68rem;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.filter-btn:hover{border-color:var(--accent2);color:var(--accent);}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#0f0f0f;font-weight:600;}
+.reset-btn{padding:0.22rem 0.6rem;font-size:0.68rem;border:1px solid var(--border);border-radius:99px;background:transparent;color:var(--text3);cursor:pointer;}
+.reset-btn:hover{color:var(--text);}
+
+/* CARD GRID */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0.75rem;}
+
+/* CARD */
+.v-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:all 0.18s;}
+.v-card:hover{border-color:var(--border2);}
+.v-card.expanded{border-color:var(--accent2);}
+.card-header{padding:0.9rem;display:flex;align-items:flex-start;gap:0.65rem;}
+.card-icon{width:36px;height:36px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.card-title-area{flex:1;min-width:0;}
+.card-title{font-size:0.88rem;font-weight:600;line-height:1.35;color:var(--text);margin-bottom:0.28rem;}
+.card-chips{display:flex;flex-wrap:wrap;gap:0.22rem;}
+.chip{font-size:0.6rem;padding:0.1rem 0.42rem;border-radius:99px;border:1px solid;white-space:nowrap;}
+.chip-cat{border-color:rgba(126,184,240,0.3);color:var(--type1);background:rgba(126,184,240,0.08);}
+.chip-platform{border-color:rgba(240,126,184,0.3);color:var(--type2);background:rgba(240,126,184,0.08);}
+.chip-tag{border-color:rgba(168,216,168,0.3);color:#a8d8a8;background:rgba(168,216,168,0.08);}
+.chip-diff{border-color:rgba(255,160,80,0.3);color:#ffab60;background:rgba(255,160,80,0.08);}
+.card-expand-icon{font-size:0.7rem;color:var(--text3);transition:transform 0.2s;margin-top:3px;flex-shrink:0;}
+.v-card.expanded .card-expand-icon{transform:rotate(90deg);}
+
+/* DETAIL */
+.card-detail{display:none;padding:0 0.9rem 1rem;border-top:1px solid var(--border);}
+.v-card.expanded .card-detail{display:block;}
+.detail-section{margin-top:0.85rem;}
+.detail-label{font-size:0.62rem;font-weight:700;letter-spacing:0.07em;color:var(--text3);text-transform:uppercase;margin-bottom:0.38rem;}
+
+/* SHOOT LIST */
+.shoot-list{list-style:none;}
+.shoot-list li{font-size:0.82rem;color:var(--text2);line-height:1.6;padding:0.28rem 0;border-bottom:1px solid var(--border);display:flex;gap:0.5rem;align-items:flex-start;}
+.shoot-list li:last-child{border-bottom:none;}
+.shoot-num{font-size:0.68rem;font-weight:700;color:var(--accent);min-width:1.1rem;margin-top:3px;flex-shrink:0;}
+.shoot-label{font-size:0.6rem;padding:0.08rem 0.4rem;border-radius:4px;background:rgba(255,255,255,0.05);color:var(--text3);flex-shrink:0;margin-top:4px;}
+
+/* BOX STYLES */
+.tip-box{background:rgba(232,201,126,0.06);border:1px solid rgba(232,201,126,0.16);border-radius:7px;padding:0.55rem 0.8rem;font-size:0.8rem;color:var(--text2);line-height:1.6;}
+.tip-box strong{color:var(--accent);}
+.edit-box{background:rgba(126,184,240,0.05);border:1px solid rgba(126,184,240,0.18);border-radius:7px;padding:0.55rem 0.8rem;font-size:0.8rem;color:#b0d0f0;line-height:1.6;}
+.edit-box strong{color:var(--type1);}
+.trend-box{background:rgba(240,126,184,0.05);border:1px solid rgba(240,126,184,0.18);border-radius:7px;padding:0.55rem 0.8rem;font-size:0.8rem;color:#f0b0d0;line-height:1.6;}
+.trend-box strong{color:var(--type2);}
+.daily-box{background:rgba(168,216,168,0.05);border:1px solid rgba(168,216,168,0.2);border-radius:7px;padding:0.55rem 0.8rem;font-size:0.8rem;color:#c0e8c0;line-height:1.6;}
+.daily-box strong{color:var(--type3);}
+
+.tag-list{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.tag{font-size:0.67rem;padding:0.18rem 0.55rem;border-radius:99px;background:var(--tag-bg);color:var(--tag-text);border:1px solid rgba(232,201,126,0.18);}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:3rem 1.5rem;color:var(--text3);}
+.empty-state p{font-size:0.88rem;line-height:2;}
+.empty-reset{margin-top:0.8rem;padding:0.4rem 1rem;font-size:0.8rem;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--text2);cursor:pointer;}
+
+/* RESULT INFO */
+.result-info{font-size:0.73rem;color:var(--text3);margin-bottom:0.8rem;}
+.result-info span{color:var(--accent);font-weight:600;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  header{padding:0.9rem 1rem 0.7rem;}
+  h1{font-size:1.1rem;}
+  .subtitle{display:none;}
+  .tab-btn{padding:0.38rem 0.85rem;font-size:0.8rem;}
+  .sidebar{display:none;}
+  .mobile-tabbar{
+    display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    gap:0;border-bottom:1px solid var(--border);background:var(--bg);
+    position:sticky;top:108px;z-index:150;scrollbar-width:none;
+  }
+  .mobile-tabbar::-webkit-scrollbar{display:none;}
+  .mob-tab-group{display:flex;flex-direction:column;}
+  .mob-tab-label{font-size:0.55rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);padding:0.3rem 0.8rem 0.1rem;white-space:nowrap;}
+  .mob-tab-btns{display:flex;}
+  .mob-tab-btn{padding:0.4rem 0.85rem 0.5rem;font-size:0.75rem;color:var(--text2);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.12s;min-height:38px;}
+  .mob-tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .page-layout{flex-direction:column;}
+  .content{padding:0.85rem;}
+  .card-grid{grid-template-columns:1fr;}
+  .card-header{padding:0.95rem;}
+}
+
+/* ── 즐겨찾기 / 검색 ── */
+.fav-btn{position:absolute;top:0.7rem;right:0.75rem;background:none;border:none;cursor:pointer;font-size:1rem;z-index:2;padding:0.2rem;line-height:1;}
+.fav-btn.active{opacity:1;}
+.card-header{position:relative;padding-right:2.2rem;}
+.search-bar{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.85rem;}
+.search-input{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:0.45rem 0.8rem;font-size:0.82rem;color:var(--text);outline:none;}
+.search-input::placeholder{color:var(--text3);}
+.search-input:focus{border-color:var(--accent2);}
+.fav-tab{display:none;}
+.fav-tab.active{display:block;}
+/* 즐겨찾기 탭 버튼 */
+.fav-toggle-btn{padding:0.32rem 0.9rem;font-size:0.78rem;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--text2);cursor:pointer;white-space:nowrap;min-height:32px;transition:all 0.15s;}
+.fav-toggle-btn:hover{color:var(--accent);border-color:var(--accent2);}
+.fav-toggle-btn.active{background:var(--accent);border-color:var(--accent);color:#0f0f0f;font-weight:600;}
+.fav-count{font-size:0.65rem;background:rgba(232,201,126,0.2);border-radius:99px;padding:0.05rem 0.4rem;margin-left:0.3rem;}
+</style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="header-top">
+    <div class="header-left">
+      <h1>개인 인스타 영상 제작 가이드</h1>
+      <span class="subtitle">완성본 기준 촬영 계획</span>
+    </div>
+  </div>
+  <div class="tab-nav" style="display:flex;align-items:center;gap:0.25rem;flex-wrap:wrap;">
+    <button class="tab-btn active" onclick="switchTab('info',this)">📍 정보형 영상</button>
+    <button class="tab-btn" onclick="switchTab('trend',this)">🔥 트렌드형 영상</button>
+    <button class="tab-btn" onclick="switchTab('daily',this)">🛋️ 일상 영상</button>
+    <button class="fav-toggle-btn" id="fav-tab-btn" onclick="switchTab('fav',this)">⭐ 즐겨찾기 <span class="fav-count" id="fav-count-badge">0</span></button>
+  </div>
+  <div style="padding:0.5rem 0 0.2rem;">
+    <input class="search-input" id="global-search" placeholder="🔍  제목·태그 검색..." oninput="handleSearch(this.value)" />
+  </div>
+</header>
+
+<!-- ══════════ 정보형 탭 ══════════ -->
+<div class="tab-page active" id="tab-info">
+  <nav class="mobile-tabbar" id="info-mobile-tabbar">
+    <div class="mob-tab-group">
+      <div class="mob-tab-label">전체</div>
+      <div class="mob-tab-btns">
+        <button class="mob-tab-btn active" data-section="info" data-cat="전체">전체</button>
+      </div>
+    </div>
+    <div class="mob-tab-group">
+      <div class="mob-tab-label">카테고리</div>
+      <div class="mob-tab-btns">
+        <button class="mob-tab-btn" data-section="info" data-cat="여행지">여행지</button>
+        <button class="mob-tab-btn" data-section="info" data-cat="맛집">맛집</button>
+        <button class="mob-tab-btn" data-section="info" data-cat="숙소">숙소</button>
+      </div>
+    </div>
+  </nav>
+  <div class="page-layout">
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">카테고리</div>
+        <button class="nav-btn active" data-section="info" data-cat="전체">전체 <span class="cnt" id="info-cnt-전체">0</span></button>
+        <button class="nav-btn" data-section="info" data-cat="여행지">여행지 소개 <span class="cnt" id="info-cnt-여행지">0</span></button>
+        <button class="nav-btn" data-section="info" data-cat="맛집">맛집 소개 <span class="cnt" id="info-cnt-맛집">0</span></button>
+        <button class="nav-btn" data-section="info" data-cat="숙소">숙소 소개 <span class="cnt" id="info-cnt-숙소">0</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">필터</div>
+        <button class="nav-btn" data-filter-type="info" data-filter="혼자" id="info-f-혼자">혼자 촬영</button>
+        <button class="nav-btn" data-filter-type="info" data-filter="동반자" id="info-f-동반자">동반자 있음</button>
+        <button class="nav-btn" data-filter-type="info" data-filter="삼각대" id="info-f-삼각대">삼각대 필요</button>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="section-header">
+        <div class="section-title-row">
+          <span class="section-badge badge-info">정보형</span>
+          <span class="section-title">여행지·맛집·숙소 소개 영상</span>
+        </div>
+        <p class="section-desc">인서트 위주로 현장 촬영 → 후시녹음 → 자막으로 정보를 전달하는 영상. 무엇을 찍어야 하는지, 어떻게 편집할지 정리.</p>
+      </div>
+      <div class="result-info" style="display:flex;align-items:center;justify-content:space-between;">
+        <span>총 <span id="info-result-count">0</span>개의 촬영 가이드</span>
+        <button class="reset-btn" onclick="resetInfo()" id="info-reset-btn" style="display:none;">필터 초기화</button>
+      </div>
+      <div class="card-grid" id="info-card-grid"></div>
+      <div class="empty-state" id="info-empty" style="display:none;">
+        <p>선택한 조건에 맞는 가이드가 없습니다.</p>
+        <button class="empty-reset" onclick="resetInfo()">전체 보기</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══════════ 트렌드형 탭 ══════════ -->
+<div class="tab-page" id="tab-trend">
+  <nav class="mobile-tabbar" id="trend-mobile-tabbar">
+    <div class="mob-tab-group">
+      <div class="mob-tab-label">전체</div>
+      <div class="mob-tab-btns">
+        <button class="mob-tab-btn active" data-section="trend" data-cat="전체">전체</button>
+      </div>
+    </div>
+    <div class="mob-tab-group">
+      <div class="mob-tab-label">포맷</div>
+      <div class="mob-tab-btns">
+        <button class="mob-tab-btn" data-section="trend" data-cat="소환">소환/등장</button>
+        <button class="mob-tab-btn" data-section="trend" data-cat="비교">비교/반전</button>
+        <button class="mob-tab-btn" data-section="trend" data-cat="반응">반응/리액션</button>
+        <button class="mob-tab-btn" data-section="trend" data-cat="전환">장면전환</button>
+        <button class="mob-tab-btn" data-section="trend" data-cat="루틴">루틴/일상</button>
+        <button class="mob-tab-btn" data-section="trend" data-cat="챌린지">챌린지</button>
+        <button class="mob-tab-btn" data-section="trend" data-cat="스토리텔링">스토리텔링</button>
+        <button class="mob-tab-btn" data-section="trend" data-cat="자막편집">자막/편집</button>
+      </div>
+    </div>
+  </nav>
+  <div class="page-layout">
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">포맷 유형</div>
+        <button class="nav-btn active" data-section="trend" data-cat="전체">전체 <span class="cnt" id="trend-cnt-전체">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="소환">소환/등장 <span class="cnt" id="trend-cnt-소환">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="비교">비교/반전 <span class="cnt" id="trend-cnt-비교">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="반응">반응/리액션 <span class="cnt" id="trend-cnt-반응">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="전환">장면전환 <span class="cnt" id="trend-cnt-전환">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="루틴">루틴/일상 <span class="cnt" id="trend-cnt-루틴">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="챌린지">챌린지 <span class="cnt" id="trend-cnt-챌린지">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="스토리텔링">스토리텔링 <span class="cnt" id="trend-cnt-스토리텔링">0</span></button>
+        <button class="nav-btn" data-section="trend" data-cat="자막편집">자막/편집 <span class="cnt" id="trend-cnt-자막편집">0</span></button>
+      </div>
+      <div class="sidebar-group collapsed" data-group="time">
+        <div class="sidebar-group-title toggle" onclick="toggleSidebarGroup(this)">
+          <span>상황 — 시간대 <span class="sg-active-dot"></span></span><span class="sg-arrow">▾</span>
+        </div>
+        <div class="sg-body">
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="time" data-filter="낮">낮</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="time" data-filter="밤">밤</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="time" data-filter="낮+밤">낮+밤 모두</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="time" data-filter="골든아워">골든아워</button>
+        </div>
+      </div>
+      <div class="sidebar-group collapsed" data-group="stay">
+        <div class="sidebar-group-title toggle" onclick="toggleSidebarGroup(this)">
+          <span>상황 — 체류방식 <span class="sg-active-dot"></span></span><span class="sg-arrow">▾</span>
+        </div>
+        <div class="sg-body">
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="stay" data-filter="잠깐방문">잠깐 방문</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="stay" data-filter="장기체류">오래 머묾</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="stay" data-filter="이동고정">이동 중 고정</button>
+        </div>
+      </div>
+      <div class="sidebar-group collapsed" data-group="noise">
+        <div class="sidebar-group-title toggle" onclick="toggleSidebarGroup(this)">
+          <span>상황 — 소음/동반 <span class="sg-active-dot"></span></span><span class="sg-arrow">▾</span>
+        </div>
+        <div class="sg-body">
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="noise" data-filter="조용한곳">조용한 곳</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="noise" data-filter="소음무관">소음 무관</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="companion" data-filter="혼자">혼자</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="companion" data-filter="동반자필요">동반자 필요</button>
+        </div>
+      </div>
+      <div class="sidebar-group collapsed" data-group="weather">
+        <div class="sidebar-group-title toggle" onclick="toggleSidebarGroup(this)">
+          <span>상황 — 날씨/빛 <span class="sg-active-dot"></span></span><span class="sg-arrow">▾</span>
+        </div>
+        <div class="sg-body">
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="weather" data-filter="맑음">맑음</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="weather" data-filter="흐림">흐림</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="weather" data-filter="비">비</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="weather" data-filter="눈">눈</button>
+        </div>
+      </div>
+      <div class="sidebar-group collapsed" data-group="place">
+        <div class="sidebar-group-title toggle" onclick="toggleSidebarGroup(this)">
+          <span>장소 <span class="sg-active-dot"></span></span><span class="sg-arrow">▾</span>
+        </div>
+        <div class="sg-body">
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="어디서나">어디서나</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="집">집/실내</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="숙소">숙소</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="식당카페">식당/카페</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="길거리음식">길거리음식</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="여행지">관광지/여행지</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="야외일반">야외/거리</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="place" data-filter="이동중">이동중</button>
+        </div>
+      </div>
+      <div class="sidebar-group collapsed" data-group="diff">
+        <div class="sidebar-group-title toggle" onclick="toggleSidebarGroup(this)">
+          <span>난이도 <span class="sg-active-dot"></span></span><span class="sg-arrow">▾</span>
+        </div>
+        <div class="sg-body">
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="diff" data-filter="쉬움">쉬움</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="diff" data-filter="보통">보통</button>
+          <button class="nav-btn" data-filter-type="trend" data-filter-key="diff" data-filter="어려움">어려움</button>
+        </div>
+      </div>
+
+    </aside>
+    <main class="content">
+      <div class="section-header">
+        <div class="section-title-row">
+          <span class="section-badge badge-trend">트렌드형</span>
+          <span class="section-title">SNS 밈·포맷 영상</span>
+        </div>
+        <p class="section-desc">특이한 촬영법·편집 포맷으로 영상 자체가 흥미로운 콘텐츠. 여행지나 일상 소재로 적용 가능한 SNS 트렌드 포맷 정리.</p>
+      </div>
+      <div class="result-info" style="display:flex;align-items:center;justify-content:space-between;">
+        <span>총 <span id="trend-result-count">0</span>개의 포맷</span>
+        <button class="reset-btn" onclick="resetTrend()" id="trend-reset-btn" style="display:none;">필터 초기화</button>
+      </div>
+      <div class="card-grid" id="trend-card-grid"></div>
+      <div class="empty-state" id="trend-empty" style="display:none;">
+        <p>선택한 조건에 맞는 포맷이 없습니다.</p>
+        <button class="empty-reset" onclick="resetTrend()">전체 보기</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══════════ 일상 영상 탭 ══════════ -->
+<div class="tab-page" id="tab-daily">
+  <nav class="mobile-tabbar" id="daily-mobile-tabbar">
+    <div class="mob-tab-group">
+      <div class="mob-tab-label">전체</div>
+      <div class="mob-tab-btns">
+        <button class="mob-tab-btn active" data-section="daily" data-cat="전체">전체</button>
+      </div>
+    </div>
+    <div class="mob-tab-group">
+      <div class="mob-tab-label">포맷</div>
+      <div class="mob-tab-btns">
+        <button class="mob-tab-btn" data-section="daily" data-cat="음악댄스">음악/댄스</button>
+        <button class="mob-tab-btn" data-section="daily" data-cat="표정반응">표정/반응</button>
+        <button class="mob-tab-btn" data-section="daily" data-cat="거울셀카">거울/셀카</button>
+        <button class="mob-tab-btn" data-section="daily" data-cat="변신전환">변신/전환</button>
+        <button class="mob-tab-btn" data-section="daily" data-cat="라이프스타일">라이프스타일</button>
+        <button class="mob-tab-btn" data-section="daily" data-cat="반려동물">반려동물</button>
+      </div>
+    </div>
+  </nav>
+  <div class="page-layout">
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">포맷 유형</div>
+        <button class="nav-btn active" data-section="daily" data-cat="전체">전체 <span class="cnt" id="daily-cnt-전체">0</span></button>
+        <button class="nav-btn" data-section="daily" data-cat="음악댄스">음악/댄스 <span class="cnt" id="daily-cnt-음악댄스">0</span></button>
+        <button class="nav-btn" data-section="daily" data-cat="표정반응">표정/반응 <span class="cnt" id="daily-cnt-표정반응">0</span></button>
+        <button class="nav-btn" data-section="daily" data-cat="거울셀카">거울/셀카 <span class="cnt" id="daily-cnt-거울셀카">0</span></button>
+        <button class="nav-btn" data-section="daily" data-cat="변신전환">변신/전환 <span class="cnt" id="daily-cnt-변신전환">0</span></button>
+        <button class="nav-btn" data-section="daily" data-cat="라이프스타일">라이프스타일 <span class="cnt" id="daily-cnt-라이프스타일">0</span></button>
+        <button class="nav-btn" data-section="daily" data-cat="반려동물">반려동물 <span class="cnt" id="daily-cnt-반려동물">0</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">장소</div>
+        <button class="nav-btn" data-filter-type="daily" data-filter-key="place" data-filter="집안">집 안</button>
+        <button class="nav-btn" data-filter-type="daily" data-filter-key="place" data-filter="집근처">집 근처/밖</button>
+        <button class="nav-btn" data-filter-type="daily" data-filter-key="place" data-filter="둘다">둘 다 가능</button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">난이도</div>
+        <button class="nav-btn" data-filter-type="daily" data-filter-key="diff" data-filter="쉬움">쉬움</button>
+        <button class="nav-btn" data-filter-type="daily" data-filter-key="diff" data-filter="보통">보통</button>
+        <button class="nav-btn" data-filter-type="daily" data-filter-key="diff" data-filter="어려움">어려움</button>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="section-header">
+        <div class="section-title-row">
+          <span class="section-badge badge-daily">일상형</span>
+          <span class="section-title">집·일상 밈/챌린지 영상</span>
+        </div>
+        <p class="section-desc">여행 없이 집이나 집 근처에서 가볍게 찍을 수 있는 SNS 밈·챌린지 모음. 음악 댄스, 표정 밈, 변신 트랜지션 등.</p>
+      </div>
+      <div class="result-info" style="display:flex;align-items:center;justify-content:space-between;">
+        <span>총 <span id="daily-result-count">0</span>개의 포맷</span>
+        <button class="reset-btn" onclick="resetDaily()" id="daily-reset-btn" style="display:none;">필터 초기화</button>
+      </div>
+      <div class="card-grid" id="daily-card-grid"></div>
+      <div class="empty-state" id="daily-empty" style="display:none;">
+        <p>선택한 조건에 맞는 포맷이 없습니다.</p>
+        <button class="empty-reset" onclick="resetDaily()">전체 보기</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══════════ 즐겨찾기 탭 ══════════ -->
+<div class="tab-page" id="tab-fav">
+  <div style="padding:1.2rem;">
+    <div class="section-header">
+      <div class="section-title-row">
+        <span class="section-badge" style="color:#e8c97e;background:rgba(232,201,126,0.12);border:1px solid rgba(232,201,126,0.25);">즐겨찾기</span>
+        <span class="section-title">저장한 포맷</span>
+      </div>
+      <p class="section-desc">카드 오른쪽 상단 ⭐를 눌러 저장합니다. 앱을 새로고침해도 유지됩니다.</p>
+    </div>
+    <div class="result-info"><span>총 <span id="fav-result-count">0</span>개 저장됨</span></div>
+    <div class="card-grid" id="fav-card-grid"></div>
+    <div class="empty-state" id="fav-empty" style="display:none;">
+      <p>아직 저장한 포맷이 없습니다.<br>카드 오른쪽 상단 ⭐를 눌러 저장해보세요.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+// 정보형 데이터
+// ════════════════════════════════════════
+const INFO_DATA = [
+  // ─── 여행지 ───
+  { id:'i1', cat:'여행지', title:'랜드마크/외관 소개', icon:'🏛️', iconBg:'#0f1020',
+    conds:['혼자'],
+    shoots:[
+      {label:'전경', text:'랜드마크 전체가 담기는 광각 와이드샷 (가능하면 인물 없이 공간만)'},
+      {label:'디테일', text:'건물·조각·간판 등 특징적인 부분 클로즈업 인서트 2~3컷'},
+      {label:'인물', text:'랜드마크를 배경으로 인물이 걸어 들어오거나 앞에 서는 장면'},
+      {label:'주변', text:'주변 거리·사람들 분위기를 담는 패닝 샷'},
+    ],
+    editTip:'광각 와이드 → 디테일 클로즈업 → 인물 순서. 후시녹음은 "~에 도착했습니다" 한 마디로 시작. 자막에 장소명+국가+이동 방법 표기.',
+    tip:'이른 아침 촬영 시 사람이 적어서 깔끔한 전경 샷 얻기 쉬움.',
+    tags:['랜드마크','야외','광각','인서트'] },
+
+  { id:'i2', cat:'여행지', title:'관광지 내부 투어', icon:'🗺️', iconBg:'#151020',
+    conds:['혼자'],
+    shoots:[
+      {label:'입구', text:'입장 티켓·입구 간판 클로즈업 인서트'},
+      {label:'전체', text:'내부 전체 공간을 담는 패닝 또는 틸트 샷'},
+      {label:'포인트', text:'가장 특징적인 전시물·공간 2~3곳 클로즈업'},
+      {label:'인물', text:'전시물·공간 앞에서 인물이 바라보거나 이동하는 장면'},
+      {label:'디테일', text:'안내판·설명문 촬영 (자막 작성 참고용)'},
+    ],
+    editTip:'빠른 컷 편집보다 공간의 분위기를 살리는 느린 트랜지션. 후시녹음으로 입장료·운영시간·특이사항 언급. 자막에 영어 표기 병기.',
+    tip:'플래시 금지 구역 많음. 야간 모드 또는 ISO 높여서 손떨림 최소화.',
+    tags:['관광지','실내','인서트','브이로그'] },
+
+  { id:'i3', cat:'여행지', title:'현지 시장/야시장', icon:'🏮', iconBg:'#1a0f05',
+    conds:['혼자'],
+    shoots:[
+      {label:'전경', text:'시장 입구·간판·전체 분위기 와이드샷'},
+      {label:'상품', text:'진열된 상품·음식 클로즈업 인서트 여러 컷'},
+      {label:'사람', text:'상인·손님 오가는 활기찬 분위기 (허락받거나 풍경으로)'},
+      {label:'구매', text:'물건 고르고 계산하는 장면 (자연스럽게)'},
+      {label:'가격', text:'가격표 클로즈업 — 자막으로 환율 표기할 참고용'},
+    ],
+    editTip:'빠른 컷으로 에너지감 살리기. 현지 소리(상인 목소리, 음악)를 배경음으로 살리고 후시녹음 볼륨 조절. 자막에 ₩ 환산 가격 표기.',
+    tip:'핸드헬드 약간의 흔들림이 오히려 현장감을 살림. 짐벌보다 자연스럽게.',
+    tags:['시장','야시장','핸드헬드','현장감'] },
+
+  { id:'i4', cat:'여행지', title:'이동 수단 탑승 기록', icon:'🚌', iconBg:'#050f1a',
+    conds:['혼자'],
+    shoots:[
+      {label:'탑승전', text:'정류장·역·터미널 외관 또는 안내판 인서트'},
+      {label:'탑승', text:'승차하는 순간 (문 열리고 타는 장면)'},
+      {label:'창밖', text:'이동 중 차창 밖 풍경 10~15초'},
+      {label:'도착', text:'내리는 장면 또는 도착지 첫 모습'},
+    ],
+    editTip:'이동 → 도착의 구조로 편집. 중간 창밖 풍경은 타임랩스 처리해도 좋음. 후시녹음으로 요금·소요시간 언급.',
+    tip:'대중교통 내부는 흔들림이 많으므로 손목 고정에 집중. 차창 반영 활용.',
+    tags:['이동','교통','타임랩스','인서트'] },
+
+  { id:'i5', cat:'여행지', title:'야경/일몰 촬영', icon:'🌆', iconBg:'#0a0515',
+    conds:['삼각대'],
+    shoots:[
+      {label:'전경', text:'도시 야경 또는 일몰 와이드샷 — 삼각대 고정'},
+      {label:'타임랩스', text:'일몰 30분~1시간 타임랩스 촬영 (삼각대 필수)'},
+      {label:'인물', text:'일몰 방향 실루엣 또는 야경을 배경으로 인물'},
+      {label:'디테일', text:'빛이 반영되는 수면·유리·도로 반영 인서트'},
+    ],
+    editTip:'타임랩스를 메인으로, 인물샷을 앞뒤에 배치. 후시녹음으로 장소 설명. 자막에 해당 뷰포인트 이름+접근 방법 표기.',
+    tip:'골든아워(일몰 전 30분)가 가장 예쁜 색감. 노출 -1 설정.',
+    tags:['야경','일몰','타임랩스','삼각대','골든아워'] },
+
+  // ─── 맛집 ───
+  { id:'i6', cat:'맛집', title:'식당 외관 + 메뉴판 인서트', icon:'🪧', iconBg:'#1a1005',
+    conds:['혼자'],
+    shoots:[
+      {label:'외관', text:'식당 간판·외관 와이드샷 (가게 이름 선명하게)'},
+      {label:'메뉴판', text:'메뉴판 전체 촬영 + 주문할 메뉴 클로즈업'},
+      {label:'내부', text:'식당 내부 분위기 패닝 샷'},
+      {label:'대기', text:'웨이팅 줄이나 번호표 인서트 (있다면)'},
+    ],
+    editTip:'외관 → 메뉴판 → 입장 순서. 후시녹음으로 가게명·영업시간·예약 여부 언급. 자막에 구글맵 이름 표기.',
+    tip:'간판이 잘 안 보이는 경우 지도 앱 스크린샷을 자막으로 대체 가능.',
+    tags:['맛집','외관','메뉴판','인서트'] },
+
+  { id:'i7', cat:'맛집', title:'음식 서빙 순간 + 클로즈업', icon:'🍽️', iconBg:'#1a0f05',
+    conds:['혼자'],
+    shoots:[
+      {label:'서빙', text:'음식이 테이블에 올려지는 순간 — 가장 중요한 컷'},
+      {label:'전체', text:'테이블 전체 구성 하이앵글 버즈아이뷰'},
+      {label:'클로즈업', text:'음식 디테일·단면·색감 클로즈업 2~3컷'},
+      {label:'먹기', text:'첫 한 입 먹는 순간 + 반응 표정'},
+      {label:'인서트', text:'젓가락·수저·소스 찍는 장면 인서트'},
+    ],
+    editTip:'서빙 순간부터 시작. 클로즈업 → 먹기 → 반응 리듬. 후시녹음으로 맛 묘사. 자막에 메뉴명·가격·추천 여부.',
+    tip:'자연광 창가 자리 선택. 플래시 대신 테이블 위 밝기 조절. 서빙 직후 김이 날 때 바로 찍기.',
+    tags:['음식','서빙','클로즈업','맛집','하이앵글'] },
+
+  { id:'i8', cat:'맛집', title:'길거리 음식/푸드코트', icon:'🍢', iconBg:'#1a1005',
+    conds:['혼자'],
+    shoots:[
+      {label:'노점', text:'노점상 전체 분위기 + 조리 과정'},
+      {label:'조리', text:'굽고·끓이고·담는 과정 인서트 (불·연기·움직임 포착)'},
+      {label:'결제', text:'현금 또는 카드 결제 장면 (가격 자막용)'},
+      {label:'시식', text:'받아서 첫 한 입 먹는 장면'},
+    ],
+    editTip:'조리 과정을 보여주는 것이 핵심. 빠른 컷 편집. 후시녹음으로 재료·가격 설명. 현지 소리 살리기.',
+    tip:'조리 중 화면이 어두우면 HDR 모드. 기름·소스 번짐 방지로 거리 유지.',
+    tags:['길거리음식','조리','인서트','현장감'] },
+
+  { id:'i9', cat:'맛집', title:'카페 + 음료 소개', icon:'☕', iconBg:'#150f05',
+    conds:['혼자'],
+    shoots:[
+      {label:'외관', text:'카페 외관·인테리어 분위기 와이드샷'},
+      {label:'음료', text:'음료 클로즈업 — 거품·층·색감'},
+      {label:'패닝', text:'음료를 테이블에서 좌우 패닝 (배경 포함)'},
+      {label:'인물', text:'음료 들고 창가 앉아있는 인물 + 배경'},
+      {label:'디저트', text:'디저트·사이드 메뉴 인서트 (있다면)'},
+    ],
+    editTip:'외관 → 음료 등장 → 마시는 인물 흐름. 자막에 메뉴명·가격·인스타그램 계정 표기.',
+    tip:'음료에 얼음 있으면 빛 굴절이 예쁨. 카페 BGM 살려두면 분위기 연출.',
+    tags:['카페','음료','소품활용','분위기'] },
+
+  { id:'i10', cat:'맛집', title:'맛집 총정리 영상 구성', icon:'📋', iconBg:'#1a1a05',
+    conds:[],
+    shoots:[
+      {label:'오프닝', text:'가는 길 / 찾아가는 과정 인서트'},
+      {label:'외관', text:'도착 + 간판 클로즈업'},
+      {label:'메뉴', text:'메뉴판 or 추천 메뉴 자막'},
+      {label:'음식', text:'서빙·클로즈업·먹는 장면'},
+      {label:'총평', text:'본인 반응 + 한 줄 총평 카메라 바라보기'},
+      {label:'마무리', text:'가게 외관 또는 영수증 클로즈업 마무리'},
+    ],
+    editTip:'전체 구성은 2~3분 이내. 오프닝 15초 안에 결론(맛있다/아니다) 먼저 언급. 총평 자막 필수.',
+    tip:'방문 전에 구글리뷰·영업시간 확인하고 자막 내용 미리 준비해두면 후시녹음이 편함.',
+    tags:['맛집총정리','편집구성','후시녹음'] },
+
+  // ─── 숙소 ───
+  { id:'i11', cat:'숙소', title:'숙소 외관 + 체크인', icon:'🏨', iconBg:'#0f1020',
+    conds:['혼자'],
+    shoots:[
+      {label:'외관', text:'호텔·숙소 외관 와이드샷 (간판 포함)'},
+      {label:'로비', text:'로비 분위기 패닝 샷'},
+      {label:'체크인', text:'프런트에서 키 받는 장면 인서트'},
+      {label:'복도', text:'방으로 걸어가는 복도 트래킹 샷'},
+    ],
+    editTip:'도착 설렘을 살리는 편집. 후시녹음으로 위치·가격대·예약 플랫폼 언급. 자막에 숙소 이름+별점.',
+    tip:'체크인 직후 방 공개 전에 복도 트래킹 샷을 끊으면 다음 장면 기대감 높아짐.',
+    tags:['숙소','호텔','체크인','인서트'] },
+
+  { id:'i12', cat:'숙소', title:'객실 내부 투어', icon:'🛏️', iconBg:'#15101a',
+    conds:['혼자'],
+    shoots:[
+      {label:'전경', text:'문 열고 들어가는 순간부터 시작 — 실내 전체 광각 와이드샷'},
+      {label:'침실', text:'침대·베딩 클로즈업 + 뷰 창문'},
+      {label:'욕실', text:'욕실 전체 + 욕조·샤워부스 인서트'},
+      {label:'어메니티', text:'어메니티·비품 클로즈업 인서트'},
+      {label:'뷰', text:'창문 밖 뷰 — 도시·바다·산 등'},
+    ],
+    editTip:'문 열리는 순간 → 와이드 → 부분별 클로즈업 순서. 후시녹음으로 방 타입·면적·가격 언급. 자막에 체크인~체크아웃 시간.',
+    tip:'들어가자마자 커튼 열어 자연광 확보 후 촬영 시작. 침대 위 짐 내려놓기 전 먼저 찍기.',
+    tags:['객실','호텔투어','인서트','광각'] },
+
+  { id:'i13', cat:'숙소', title:'풀빌라/특수 숙소 하이라이트', icon:'🌊', iconBg:'#051520',
+    conds:[],
+    shoots:[
+      {label:'전경', text:'숙소 전체 드라마틱 와이드샷 (풀+건물 함께)'},
+      {label:'수영장', text:'수면 반영 + 물에 들어가는 인서트'},
+      {label:'뷰', text:'뷰 포인트에서 골든아워 또는 일몰 촬영'},
+      {label:'소품', text:'드링크·책·선글라스 등 여유 소품 배치 후 버즈아이뷰'},
+      {label:'야간', text:'야간 풀 조명 + 야경 분위기'},
+    ],
+    editTip:'분위기·감성 위주 영상. 빠른 컷보다 느린 트랜지션. BGM 의존도 높고 후시녹음 짧게. 자막에 숙소명+가격+예약방법.',
+    tip:'수영장 반영 샷은 이른 아침 수면이 잔잔할 때 가장 좋음.',
+    tags:['풀빌라','감성','골든아워','소품'] },
+
+  { id:'i14', cat:'숙소', title:'조식/조식 라운지 소개', icon:'🍳', iconBg:'#1a1005',
+    conds:[],
+    shoots:[
+      {label:'라운지', text:'조식 라운지 전체 분위기 와이드샷'},
+      {label:'뷔페', text:'뷔페 음식 진열 패닝 또는 각 섹션 인서트'},
+      {label:'접시', text:'담아온 음식 하이앵글 버즈아이뷰'},
+      {label:'뷰', text:'창밖 뷰와 함께 먹는 인물 장면'},
+    ],
+    editTip:'조식 내용보다 "이런 뷰에서 먹었다"는 경험 전달이 핵심. 후시녹음으로 포함 여부·시간 언급.',
+    tip:'조식 첫 날이 가장 깔끔. 사람 많을 때는 일찍 가서 찍고 나서 먹기.',
+    tags:['조식','호텔뷰페','하이앵글','브이로그'] },
+];
+
+// ════════════════════════════════════════
+// 장소 키 전체 목록
+// ════════════════════════════════════════
+const ALL_PLACES_TREND = ['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'];
+
+// ════════════════════════════════════════
+// 트렌드형 데이터
+// ════════════════════════════════════════
+const TREND_DATA = [
+  // ─── 소환/등장 ───
+  { id:'t1', cat:'소환', title:'음식 소환 마법 (음식 등장)', icon:'✨', iconBg:'#1a0520',
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    concept:'빈 테이블에서 손을 올리거나 손가락을 튕기면 음식이 "소환"되듯 등장하는 편집 효과.',
+    where:'식당/카페, 길거리 노점, 숙소 룸서비스, 집',
+    shoots:[
+      {label:'컷A', text:'빈 테이블/손 위에서 카메라 고정 후 손 동작 (손 올리기·손가락 튕기기)'},
+      {label:'컷B', text:'정확히 같은 카메라 각도에서 음식이 차려진 장면 촬영'},
+    ],
+    editTip:'컷A 끝 → 컷B 시작을 같은 프레임에서 이어붙이면 소환 효과. CapCut "스마트컷" 또는 수동 컷 편집. 사운드이펙트 "마법 소리" 추가.',
+    tip:'두 컷의 카메라 위치가 1mm도 다르면 티가 남. 삼각대 또는 핸드폰 고정 필수.',
+    tags:['음식소환','소환마법','맛집','릴스','편집효과'] },
+
+  { id:'t2', cat:'소환', title:'여행지 순간이동 (장소 소환)', icon:'🌀', iconBg:'#050a1a',
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    places:['집','이동중','여행지','숙소'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    concept:'집/공항에서 무언가를 향해 걸어가면 순간이동하여 여행지에 도착하는 편집.',
+    where:'집 → 공항 게이트, 숙소 복도, 여행지 입구',
+    shoots:[
+      {label:'컷A', text:'출발지에서 카메라를 향해 걸어오거나 문을 여는 장면'},
+      {label:'컷B', text:'여행지에서 같은 방향으로 걸어나오거나 문에서 나오는 장면'},
+    ],
+    editTip:'걷는 발걸음 리듬에서 컷 연결. 음악 박자에 맞추면 더 자연스러움. 컷 연결 지점에 whoosh 사운드이펙트.',
+    tip:'옷·표정을 일부러 다르게 해야 "이동했다"는 것이 명확히 전달됨.',
+    tags:['순간이동','여행지등장','공항','트랜지션'] },
+
+  { id:'t3', cat:'소환', title:'아이템/소품 소환', icon:'🎩', iconBg:'#1a1005',
+    platforms:['릴스'], diff:'쉬움',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    concept:'손에서 아이템(선글라스·모자·음료)이 갑자기 등장하는 편집 효과.',
+    where:'어디서나 — 여행지·카페·숙소·집',
+    shoots:[
+      {label:'컷A', text:'빈 손 또는 소품 없는 상태에서 특정 동작 (머리 위로 손 올리기)'},
+      {label:'컷B', text:'완전히 같은 자세에서 소품이 있는 상태'},
+    ],
+    editTip:'손이 화면 위로 빠져나가는 순간에 컷 연결. 프레임 경계를 활용.',
+    tip:'선글라스·모자처럼 머리에 쓰는 아이템이 가장 자연스럽게 연결됨.',
+    tags:['소품소환','아이템등장','릴스','편집'] },
+
+  // ─── 비교/반전 ───
+  { id:'t4', cat:'비교', title:'Before/After 여행지 비교', icon:'🔄', iconBg:'#0f1a10',
+    places:['여행지','야외일반','식당카페'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'"Before: 기대", "After: 현실" 또는 "기대 vs 실제" 두 장면 나란히 비교하는 포맷.',
+    where:'여행지 어디서든',
+    shoots:[
+      {label:'기대', text:'인터넷에서 본 것처럼 완벽하게 세팅한 장면 (또는 상상 연기)'},
+      {label:'현실', text:'실제 현장의 솔직한 장면 (예상과 다른 부분 강조)'},
+    ],
+    editTip:'화면 분할 (CapCut 스플릿스크린) 또는 전환 컷. "기대" 자막 → "현실" 자막으로 대비. 밈 사운드 활용.',
+    tip:'기대와 현실 차이가 클수록 웃김. 숙소·음식·날씨·풍경 소재가 반응 좋음.',
+    tags:['기대현실','비포애프터','밈','비교'] },
+
+  { id:'t5', cat:'비교', title:'혼자 vs 동반자 여행 비교', icon:'👤', iconBg:'#1a1a10',
+    places:['여행지','야외일반','식당카페','숙소'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'같은 상황에서 혼자일 때와 동반자가 있을 때의 행동 차이를 코믹하게 비교.',
+    where:'식당·관광지·숙소',
+    shoots:[
+      {label:'혼자', text:'혼자 밥 먹기·사진 찍기·구경하기 장면 (덜덜하거나 어색한 연기)'},
+      {label:'동반자', text:'같은 상황에서 동반자와 함께하는 장면 (왁자지껄)'},
+    ],
+    editTip:'두 버전을 번갈아 가며 빠른 컷 편집. 자막으로 "혼자일 때" vs "친구랑" 대비.',
+    tip:'과장된 연기가 웃음 포인트. 너무 리얼하면 감동이 되고 코믹함이 사라짐.',
+    tags:['혼자여행','동반자','비교','코믹'] },
+
+  { id:'t6', cat:'비교', title:'가격 대비 반응 (가성비/가심비)', icon:'💸', iconBg:'#1a0f05',
+    places:['식당카페','길거리음식','여행지','숙소'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'가격을 먼저 공개 → 음식·숙소·경험 공개 → 표정 반응으로 가성비를 보여주는 포맷.',
+    where:'맛집·시장·숙소·체험',
+    shoots:[
+      {label:'가격', text:'가격표·영수증·결제 화면 클로즈업'},
+      {label:'공개', text:'실제 음식·숙소·경험 등장 장면'},
+      {label:'반응', text:'가격 대비 놀라운 반응 표정 클로즈업'},
+    ],
+    editTip:'가격 자막 먼저 → "이걸로?" 사운드 or 음악 → 공개 장면 순서. 반응이 핵심.',
+    tip:'너무 저렴하거나 너무 비싼 극단적인 경우가 조회수 높음.',
+    tags:['가성비','가격공개','반응','맛집'] },
+
+  // ─── 반응/리액션 ───
+  { id:'t7', cat:'반응', title:'첫 방문 리액션 (처음 봤을 때 반응)', icon:'😱', iconBg:'#1a0a10',
+    places:['여행지','야외일반'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문','장기체류'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'유명 여행지·음식·숙소를 처음 보거나 맛보는 순간의 진짜 반응을 담는 포맷.',
+    where:'랜드마크·음식 첫 한 입·호텔 방 입장 순간',
+    shoots:[
+      {label:'접근', text:'아직 보기 전 — 걸어가거나 기다리는 장면'},
+      {label:'등장', text:'처음 보이는 순간 (돌아서거나 가림막이 치워지는 순간)'},
+      {label:'반응', text:'표정·행동·말 — 진짜 첫 반응 클로즈업'},
+    ],
+    editTip:'편집 없이 연속 촬영이 가장 진짜 같음. 반응 자막 추가. 느린 음악 → 반응 순간 비트 드랍.',
+    tip:'연출하지 말고 진짜로 처음 보는 순간 찍는 게 핵심. 미리 카메라 켜두기.',
+    tags:['첫반응','리액션','감동','여행지'] },
+
+  { id:'t8', cat:'반응', title:'음식 먹는 반응 ASMR + 표정', icon:'😋', iconBg:'#1a1005',
+    places:['식당카페','여행지','야외일반','숙소'],
+    situations:{time:['낮'],stay:['잠깐방문'],noise:['조용한곳','소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'음식을 먹는 소리(ASMR)와 맛있어하는 표정을 함께 담는 포맷. 말보다 표정+소리가 전달력 높음.',
+    where:'맛집·길거리음식·카페',
+    shoots:[
+      {label:'음식', text:'음식 클로즈업 — 소리가 살아있게 (바삭·촉촉·풍성)'},
+      {label:'먹기', text:'한 입 베어무는 순간 클로즈업'},
+      {label:'반응', text:'씹으면서 눈을 감거나 고개를 끄덕이는 표정'},
+    ],
+    editTip:'BGM 없이 현장 소리만 살리기. 느린 편집. 마지막에 별점 자막이나 한 줄 총평.',
+    tip:'후면 카메라로 음식과 얼굴을 함께 담거나 전면+후면 동시 앱 활용.',
+    tags:['ASMR','먹방','표정','맛집','반응'] },
+
+  { id:'t9', cat:'반응', title:'현지인에게 물어보기 리액션', icon:'🗣️', iconBg:'#0f1a1a',
+    places:['식당카페','길거리음식','여행지','야외일반'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'현지인에게 길·음식·추천을 물어보는 상황 + 그 반응을 담는 포맷. 소통 콘텐츠.',
+    where:'시장·거리·식당',
+    shoots:[
+      {label:'질문', text:'현지인에게 말을 거는 장면 (카메라는 자연스럽게)'},
+      {label:'반응', text:'현지인 반응 + 대화 장면'},
+      {label:'결과', text:'추천받은 것을 실제로 가거나 먹는 장면'},
+    ],
+    editTip:'자막으로 번역 필수. 현지인 동의 받아야 함. 친근하고 훈훈한 결말 구성.',
+    tip:'간단한 현지어 인사 + 영어 혼합으로 접근. 스마트폰 번역기 화면도 인서트로 활용 가능.',
+    tags:['현지인','소통','길찾기','언어'] },
+
+  // ─── 장면전환 ───
+  { id:'t10', cat:'전환', title:'기둥/문/벽 뒤로 사라지기', icon:'🚪', iconBg:'#0a0a10',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'기둥·문틀·나무 뒤로 걸어 들어가면 장소가 바뀌어 반대편에서 나오는 트랜지션.',
+    where:'어디서든 — 기둥·나무·건물 모서리 있는 곳',
+    shoots:[
+      {label:'컷A', text:'장소 A에서 기둥·벽 뒤로 들어가 완전히 가려지는 순간까지'},
+      {label:'컷B', text:'장소 B에서 기둥·벽 뒤에서 나오는 순간부터'},
+    ],
+    editTip:'완전히 가려지는 프레임에서 컷 연결. CapCut 수동 컷. 사운드이펙트 whoosh.',
+    tip:'기둥 또는 벽 모서리를 중심선에 두면 가장 자연스럽게 이어짐.',
+    tags:['기둥전환','트랜지션','장면전환','쉬움'] },
+
+  { id:'t11', cat:'전환', title:'손바닥/물건으로 렌즈 막기', icon:'🤚', iconBg:'#1a1510',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'손바닥이나 물건으로 렌즈를 완전히 가린 순간에 장소가 전환되는 트랜지션.',
+    where:'어디서든',
+    shoots:[
+      {label:'컷A', text:'장소 A에서 카메라 앞으로 손바닥·책·가방 등을 가져와 완전히 가리기'},
+      {label:'컷B', text:'장소 B에서 가린 물건을 천천히 치우며 시작'},
+    ],
+    editTip:'완전히 까맣게 또는 물체로 가려지는 순간에 컷. 속도를 일정하게 유지해야 자연스러움.',
+    tip:'0.5배 광각으로 촬영하면 손바닥이 화면 전체를 더 빨리 커버함.',
+    tags:['렌즈막기','손바닥전환','트랜지션','광각'] },
+
+  { id:'t12', cat:'전환', title:'카메라 빠르게 돌리기 (모션블러 전환)', icon:'💨', iconBg:'#151a10',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'보통',
+    concept:'카메라를 수평으로 빠르게 회전시켜 모션블러가 생기는 구간에서 장면을 전환하는 기법.',
+    where:'어디서든 — 삼각대 권장',
+    shoots:[
+      {label:'컷A', text:'장소 A를 촬영 중 카메라를 수평으로 빠르게 회전 (블러 시작)'},
+      {label:'컷B', text:'장소 B에서 블러 상태로 시작해 천천히 안정'},
+    ],
+    editTip:'블러가 최대인 구간에서 컷 연결. CapCut "속도 곡선" 기능으로 부드럽게. 전환 구간에 드럼 사운드.',
+    tip:'회전 속도가 빠를수록 블러가 강해 편집이 자연스러움. 삼각대 헤드를 살짝 느슨하게.',
+    tags:['모션블러','빠른회전','트랜지션','삼각대'] },
+
+  // ─── 루틴/일상 ───
+  { id:'t13', cat:'루틴', title:'하루 여행 브이로그 (Morning to Night)', icon:'🌅', iconBg:'#0f1020',
+    places:['여행지','야외일반','숙소','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문','장기체류'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'여행 하루를 아침→점심→저녁으로 압축해서 보여주는 루틴형 브이로그.',
+    where:'숙소·관광지·맛집·이동',
+    shoots:[
+      {label:'아침', text:'일어나서 커튼 열기·조식·숙소 뷰 — 3~5컷'},
+      {label:'이동', text:'이동 중 차창·지하철·걷는 장면 — 2~3컷'},
+      {label:'관광', text:'핵심 랜드마크·관광지 — 3~5컷'},
+      {label:'식사', text:'점심·저녁 음식 — 각 2~3컷'},
+      {label:'야간', text:'야경 또는 저녁 분위기 마무리 — 2~3컷'},
+    ],
+    editTip:'"아침", "점심", "저녁" 자막 구분. 전체 1분~1분30초 목표. 시간대별로 BGM 바꾸면 리듬감.',
+    tip:'하루 모든 걸 다 담으려 하면 안 됨. 핵심 3~5곳만 선별해서 깊게.',
+    tags:['브이로그','하루여행','루틴','아침저녁'] },
+
+  { id:'t14', cat:'루틴', title:'짐 싸기/풀기 루틴', icon:'🧳', iconBg:'#1a1005',
+    places:['집','숙소'],
+    situations:{time:['낮'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'여행 출발 전 짐 싸는 과정 또는 호텔 도착 후 짐 푸는 과정을 빠르게 압축한 영상.',
+    where:'집·숙소 침대',
+    shoots:[
+      {label:'준비물', text:'짐 목록 하나씩 화면에 올려놓는 장면 (하이앵글)'},
+      {label:'싸기', text:'가방에 넣는 과정 빠르게 (타임랩스 또는 빠른 컷)'},
+      {label:'완성', text:'가방 닫고 완성 장면'},
+    ],
+    editTip:'타임랩스 또는 x2 배속 편집. 자막에 "꼭 챙겨야 하는 것" 리스트 표기. 도움되는 정보형 콘텐츠로 만들기.',
+    tip:'짐 정리가 깔끔하고 예쁠수록 조회수 높음. 미니멀 짐 vs 대용량 짐 대비도 소재.',
+    tags:['짐싸기','여행준비','루틴','하이앵글'] },
+
+  { id:'t15', cat:'루틴', title:'여행지 산책/걷기 ASMR', icon:'🚶', iconBg:'#0f1a15',
+    places:['여행지','야외일반'],
+    situations:{time:['낮','골든아워'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음']},
+    platforms:['릴스'], diff:'쉬움',
+    concept:'말 없이 여행지를 걷는 소리·풍경만 담는 힐링 ASMR 영상. 조용하지만 조회수 잘 나옴.',
+    where:'골목·시장·바닷가·공원',
+    shoots:[
+      {label:'발소리', text:'바닥을 걷는 발 클로즈업 — 자갈·나무·모래 등 소재별'},
+      {label:'풍경', text:'걸으면서 보이는 풍경 패닝 또는 핸드헬드'},
+      {label:'소리', text:'주변 소리 그대로 — 파도·새·사람 목소리'},
+    ],
+    editTip:'배경음악 없이 현장 소리만. 자막 최소화. 느린 편집. "이런 곳에 다녀왔습니다" 한 줄 자막이면 충분.',
+    tip:'이어폰으로 들을 때 입체감 있도록 마이크 방향 다양하게 변경.',
+    tags:['ASMR','산책','힐링','걷기','골목'] },
+
+  // ─── 챌린지 ───
+  { id:'t16', cat:'챌린지', title:'댄스/동작 챌린지 (여행지 버전)', icon:'💃', iconBg:'#1f0f1f',
+    places:['여행지','야외일반'],
+    situations:{time:['낮','골든아워'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음']},
+    platforms:['릴스','틱톡'], diff:'보통',
+    concept:'유행하는 댄스·동작 챌린지를 여행지 배경으로 찍는 것. 배경이 특이하면 원래 챌린지보다 주목받음.',
+    where:'랜드마크·해변·광장',
+    shoots:[
+      {label:'전신', text:'여행지 배경이 보이도록 전신이 들어오는 구도 세팅'},
+      {label:'댄스', text:'챌린지 동작 정확하게 (배경은 못지않게 중요)'},
+    ],
+    editTip:'원곡 사용 필수. 박자에 맞춰 편집. 장소 자막 표기. 여러 장소 돌아다니며 같은 챌린지 반복도 가능.',
+    tip:'챌린지는 트렌드 주기가 짧음. 현재 유행 중인 것 확인 후 즉시 촬영.',
+    tags:['댄스챌린지','틱톡','여행지배경','박자편집'] },
+
+  { id:'t17', cat:'챌린지', title:'"몇 초 안에" 챌린지 (관광지 이동)', icon:'⏱️', iconBg:'#1a0a05',
+    places:['여행지','야외일반'],
+    situations:{time:['낮'],stay:['잠깐방문'],noise:['소음무관'],companion:['동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'보통',
+    concept:'"30초 안에 3곳 돌기" 등 시간 제한 + 이동을 조합한 챌린지형 콘텐츠.',
+    where:'근거리 관광지 여러 곳',
+    shoots:[
+      {label:'카운트', text:'카운트다운 자막 또는 직접 외치는 오프닝'},
+      {label:'이동', text:'각 장소로 달려가거나 이동하는 장면'},
+      {label:'인증', text:'각 장소에서 1~2초 인증 샷'},
+      {label:'결과', text:'성공/실패 반응 마무리'},
+    ],
+    editTip:'타이머 자막을 화면에 계속 표시. 빠른 컷 편집. BGM 빠른 비트. 성공하면 효과음.',
+    tip:'실패해도 콘텐츠가 됨. 타이머는 카메라 밖에서 확인할 수 있게 준비.',
+    tags:['타이머챌린지','이동','빠른편집','관광지'] },
+
+  { id:'t18', cat:'챌린지', title:'현지 음식 처음 먹어보기 챌린지', icon:'🦑', iconBg:'#1a0f05',
+    places:['식당카페','길거리음식','여행지'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'생소하거나 특이한 현지 음식을 처음 먹어보는 반응을 담는 챌린지. 반응이 클수록 조회수 높음.',
+    where:'맛집·시장·길거리',
+    shoots:[
+      {label:'소개', text:'음식 클로즈업 + 이름 자막'},
+      {label:'결심', text:'먹기 전 결심·각오 표정'},
+      {label:'한입', text:'한 입 넣는 순간 클로즈업'},
+      {label:'반응', text:'씹으면서 나오는 진짜 반응 (좋아도, 싫어도 그대로)'},
+    ],
+    editTip:'자막에 음식 이름+국가 표기. 반응은 편집하지 말고 날것 그대로. 싫다고 뱉어도 콘텐츠.',
+    tip:'너무 일반적인 음식보다 외관이 특이하거나 조합이 이상한 것이 반응 좋음.',
+    tags:['처음먹기','현지음식','반응','챌린지','맛집'] },
+
+  // ─── 소환 추가 ───
+  { id:'t19', cat:'소환', title:'옷 갈아입기 소환 (아웃핏 체인지)', icon:'👗', iconBg:'#1a051a',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'화면 전환 순간 옷이 바뀌어 있는 아웃핏 체인지 포맷. 여행지 배경과 함께하면 장소도 함께 전환 가능.',
+    where:'어디서든 — 거울 있는 곳, 숙소, 여행지',
+    shoots:[
+      {label:'컷A', text:'첫 번째 옷 입고 특정 동작 (제자리 돌기, 점프, 화면 가리기)'},
+      {label:'컷B', text:'동작의 끝 프레임에서 두 번째 옷으로 정확히 같은 자세'},
+    ],
+    editTip:'제자리 돌기의 경우 카메라 앞을 지나치는 순간에 컷. CapCut "스마트컷" 활용. 배경도 동시에 바꾸면 아웃핏+장소 동시 전환.',
+    tip:'옷 색상 대비가 클수록 효과가 명확. 신발까지 바꾸면 완성도 UP.',
+    tags:['아웃핏체인지','옷갈아입기','릴스','전환'] },
+
+  { id:'t20', cat:'소환', title:'카메라 향해 뛰어오기 → 클로즈업 전환', icon:'🏃', iconBg:'#0f0a1a',
+    places:['여행지','야외일반'],
+    situations:{time:['낮'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'멀리서 카메라를 향해 달려오다가 렌즈 가까이에서 얼굴이 가득 차는 순간으로 전환하는 포맷.',
+    where:'광장·해변·들판·거리',
+    shoots:[
+      {label:'전신', text:'멀리서 카메라를 향해 달려오는 전신 샷'},
+      {label:'클로즈업', text:'얼굴이 렌즈를 거의 덮을 정도로 가까워진 순간'},
+    ],
+    editTip:'달려오다 렌즈가 가득 차는 프레임에서 컷. 다음 장면이 클로즈업 표정 또는 다른 장소로 전환. 속도감 있는 BGM.',
+    tip:'배경이 넓고 열린 공간일수록 달려오는 장면의 원근감이 살아남.',
+    tags:['달려오기','클로즈업전환','원근감','릴스'] },
+
+  { id:'t21', cat:'소환', title:'손가락 튕기기 → 장소/상황 전환', icon:'🫰', iconBg:'#0a1a10',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'손가락을 튕기는(snap) 동작을 기점으로 배경이나 상황이 바뀌는 마법 같은 포맷.',
+    where:'어디서든',
+    shoots:[
+      {label:'컷A', text:'카메라 앞에서 손가락 튕기기 동작 — 손가락이 화면 중앙에 오도록'},
+      {label:'컷B', text:'손가락 튕긴 직후 같은 손 위치에서 시작, 배경만 바뀐 상태'},
+    ],
+    editTip:'손가락이 완전히 접힌 프레임에서 컷. 사운드이펙트 snap 소리 필수. CapCut 기본 제공 효과음 활용 가능.',
+    tip:'손 위치가 두 컷에서 동일해야 함. 손목에 마커 테이프 살짝 붙여두면 위치 맞추기 쉬움.',
+    tags:['손가락튕기기','snap','마법전환','틱톡'] },
+
+  // ─── 비교 추가 ───
+  { id:'t22', cat:'비교', title:'SNS 사진 vs 실제 영상 비교', icon:'📸', iconBg:'#1a1510',
+    places:['여행지','식당카페'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'인스타그램·구글에서 본 완벽한 사진과 실제 현장의 영상을 나란히 비교하는 포맷. 공감 폭발.',
+    where:'유명 포토스팟·맛집·숙소',
+    shoots:[
+      {label:'SNS', text:'해당 장소·음식의 인스타 사진 스크린샷 (또는 직접 찍은 "완벽한 척" 사진)'},
+      {label:'현실', text:'실제 현장 영상 — 사람 많음, 날씨 나쁨, 음식 작음 등'},
+    ],
+    editTip:'화면 분할 또는 전환 컷. 사진 → 영상 전환 시 "두구두구" 효과음. 자막 "SNS" vs "현실".',
+    tip:'너무 부정적으로 만들면 해당 가게·장소에 악영향. 유머로 마무리하는 것이 중요.',
+    tags:['SNS현실','비교','포토스팟','공감밈'] },
+
+  { id:'t23', cat:'비교', title:'여행 전 짐 vs 여행 후 짐', icon:'🧳', iconBg:'#1a1005',
+    places:['집','숙소'],
+    situations:{time:['낮'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'쉬움',
+    concept:'출발 전 완벽하게 정리된 짐과 여행 후 엉망이 된 짐을 비교하는 공감 포맷.',
+    where:'숙소·집',
+    shoots:[
+      {label:'출발전', text:'깔끔하게 정리된 가방 하이앵글'},
+      {label:'귀국후', text:'완전히 뒤집어진 가방 또는 산더미처럼 쌓인 짐 하이앵글'},
+    ],
+    editTip:'같은 각도에서 촬영 후 나란히 편집. 전환 효과음. 여행 중 짐이 늘어나는 과정을 중간에 삽입하면 스토리가 생김.',
+    tip:'"출발 前 vs 귀국 後" 자막만 있어도 충분. 추가 구매 물건이 많을수록 웃김.',
+    tags:['짐비교','여행전후','공감','하이앵글'] },
+
+  { id:'t24', cat:'비교', title:'저가 vs 고가 같은 경험 비교', icon:'💰', iconBg:'#0f1a05',
+    places:['숙소','식당카페','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문','장기체류'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'보통',
+    concept:'같은 종류의 경험(숙소·음식·교통)을 저가와 고가로 각각 체험하고 비교하는 포맷. 정보성과 흥미 모두.',
+    where:'숙소·식당·교통수단',
+    shoots:[
+      {label:'저가', text:'저렴한 옵션 체험 장면 + 가격 자막'},
+      {label:'고가', text:'비싼 옵션 체험 장면 + 가격 자막'},
+      {label:'반응', text:'각각에 대한 솔직한 반응'},
+    ],
+    editTip:'화면 분할 또는 교차 편집. "₩XX,000" 자막 필수. 마지막에 "결론: OO이 더 가성비" 한 줄 자막.',
+    tip:'차이가 클수록 좋음. 비슷한 퀄리티면 콘텐츠가 약해짐.',
+    tags:['저가고가비교','가성비','숙소','정보형'] },
+
+  // ─── 반응 추가 ───
+  { id:'t25', cat:'반응', title:'가족·친구에게 여행지 영상 보여주는 반응', icon:'👨‍👩‍👧', iconBg:'#1a100f',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'쉬움',
+    concept:'여행 중 찍은 영상을 집에 있는 가족·친구에게 보여줬을 때의 반응을 영상으로 담는 포맷. 감동·훈훈.',
+    where:'어디서든 (전화·영상통화)',
+    shoots:[
+      {label:'영상통화', text:'폰 화면에 가족·친구 얼굴 + 배경에 여행지 보이게'},
+      {label:'반응', text:'여행지 영상 보고 놀라거나 부러워하는 반응'},
+      {label:'대화', text:'짧은 대화 — "거기 어때?" "너무 좋아" 등'},
+    ],
+    editTip:'화면 분할로 여행지 영상 + 반응 동시 표시. 또는 순차 편집. 배경음 낮추고 대화 볼륨 높이기.',
+    tip:'미리 말 맞추지 않은 진짜 반응이 훨씬 자연스럽고 감동적.',
+    tags:['가족반응','영상통화','훈훈','감동'] },
+
+  { id:'t26', cat:'반응', title:'현지어 말해보기 반응', icon:'🗣️', iconBg:'#1a0a15',
+    places:['식당카페','길거리음식','여행지','야외일반'],
+    situations:{time:['낮','밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'현지어로 인사·주문·감사 표현을 해봤을 때 현지인의 반응을 담는 포맷. 따뜻하고 공감 높음.',
+    where:'식당·카페·시장·거리',
+    shoots:[
+      {label:'준비', text:'현지어 배우는 장면 (번역 앱 또는 메모)'},
+      {label:'시도', text:'현지인에게 직접 현지어로 말하는 순간'},
+      {label:'반응', text:'현지인 반응 — 놀라거나 웃거나 칭찬하는 모습'},
+    ],
+    editTip:'자막으로 현지어 + 발음 표기. 현지인 반응 전 잠깐 멈추는 편집 효과로 긴장감 연출.',
+    tip:'틀려도 시도하는 모습 자체가 콘텐츠. 완벽하게 발음하면 감동, 망해도 웃김.',
+    tags:['현지어','외국어도전','현지인반응','공감'] },
+
+  { id:'t27', cat:'반응', title:'"이거 얼마예요?" 가격 예측 게임', icon:'🎯', iconBg:'#151a05',
+    places:['식당카페','길거리음식','여행지','야외일반'],
+    situations:{time:['낮','밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'관광지·식당·숙소 가격을 관객이 맞추도록 유도하는 퀴즈형 포맷. 댓글 참여 유도에 효과적.',
+    where:'시장·맛집·관광 입장권·숙소',
+    shoots:[
+      {label:'문제', text:'상품·음식·숙소 클로즈업 + "얼마일까요?" 자막'},
+      {label:'힌트', text:'장소·분위기 힌트 영상 1~2컷'},
+      {label:'정답', text:'가격 공개 + 반응'},
+    ],
+    editTip:'"정답은..." 직전 잠깐 멈추는 편집으로 긴장감. 가격 공개 시 효과음. "댓글에 예상 가격 써주세요" 자막으로 참여 유도.',
+    tip:'너무 뻔한 가격보다 의외로 비싸거나 싼 것이 반응 좋음.',
+    tags:['가격퀴즈','댓글참여','예측게임','참여형'] },
+
+  // ─── 장면전환 추가 ───
+  { id:'t28', cat:'전환', title:'점프 착지 순간 장소 전환', icon:'🦘', iconBg:'#0a1515',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'보통',
+    concept:'점프해서 공중에 있는 순간 또는 착지하는 순간에 배경이 완전히 바뀌는 포맷.',
+    where:'어디서든 — 점프 가능한 공간',
+    shoots:[
+      {label:'컷A', text:'장소 A에서 점프하는 장면 — 공중에서 최고점'},
+      {label:'컷B', text:'장소 B에서 착지하는 순간부터 시작'},
+    ],
+    editTip:'공중 최고점 프레임에서 컷. 착지 충격음(쿵) 효과음 추가. 공중 프레임이 겹치도록 타이밍 맞추기.',
+    tip:'같은 높이에서 같은 방향으로 점프해야 자연스럽게 이어짐. 슬로모션으로 공중 구간 늘리는 것도 방법.',
+    tags:['점프전환','착지전환','공중','트랜지션'] },
+
+  { id:'t29', cat:'전환', title:'선글라스 쓰기 → 장소 전환', icon:'😎', iconBg:'#1a1510',
+    places:['야외일반','여행지'],
+    situations:{time:['낮','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'선글라스를 끼는 순간 렌즈가 어두워지면서 장소가 전환되는 포맷. 선글라스 렌즈 반영 활용.',
+    where:'야외 어디서든',
+    shoots:[
+      {label:'컷A', text:'장소 A에서 선글라스를 손에 들고 얼굴에 가져가는 동작'},
+      {label:'컷B', text:'장소 B에서 선글라스가 이미 낀 상태에서 시작'},
+    ],
+    editTip:'선글라스 렌즈가 눈을 완전히 가리는 프레임에서 컷. 또는 선글라스 렌즈에 반영된 이미지를 다음 장면 시작으로 활용.',
+    tip:'미러 렌즈 선글라스일수록 반영 효과가 강해 더 자연스러운 전환 가능.',
+    tags:['선글라스전환','미러렌즈','야외','트랜지션'] },
+
+  { id:'t30', cat:'전환', title:'카메라 바닥에 놓고 뛰어넘기', icon:'🤸', iconBg:'#10150a',
+    places:['야외일반','여행지'],
+    situations:{time:['낮'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'카메라를 바닥에 놓고 그 위를 뛰어넘는 시점(로우앵글)을 활용한 전환. 하늘 배경이 화면을 채우는 순간을 편집 포인트로 활용.',
+    where:'야외 어디서든',
+    shoots:[
+      {label:'컷A', text:'장소 A에서 바닥에 카메라 놓고 위를 뛰어넘기 — 하늘이 가득 차는 순간'},
+      {label:'컷B', text:'장소 B에서 바닥에서 하늘 찍다가 인물이 내려오는 장면'},
+    ],
+    editTip:'하늘로 화면이 가득 차는 순간에 컷. 두 장소의 하늘 색감이 비슷하면 더 자연스러움.',
+    tip:'광각(0.5배)으로 촬영하면 뛰어넘는 인물과 하늘이 극적으로 담김.',
+    tags:['바닥카메라','로우앵글','뛰어넘기','광각전환'] },
+
+  { id:'t31', cat:'전환', title:'터널·동굴·문 통과 전환', icon:'🚇', iconBg:'#0a0a0f',
+    places:['이동중','여행지','야외일반'],
+    situations:{time:['낮','밤','낮+밤'],stay:['이동고정'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'터널·동굴·건물 문 등 어두워지는 구간을 활용해 장면을 전환하는 포맷.',
+    where:'터널·동굴·입구 게이트·지하도',
+    shoots:[
+      {label:'컷A', text:'장소 A에서 터널·문 안으로 들어가며 점점 어두워지는 장면'},
+      {label:'컷B', text:'장소 B의 터널·문에서 밝아지며 나오는 장면'},
+    ],
+    editTip:'완전히 어두워진 프레임에서 컷. 블랙 프레임이 자연스러운 전환 역할. 어두워지는 속도를 일정하게.',
+    tip:'지하철·기차 터널이 가장 활용하기 쉬움. 두 컷의 밝기 변화 속도 비슷하게.',
+    tags:['터널전환','어둠활용','지하도','자연전환'] },
+
+  // ─── 루틴 추가 ───
+  { id:'t32', cat:'루틴', title:'"혼자 여행 브이로그" 솔직 버전', icon:'🧍', iconBg:'#1a1a15',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'혼자 여행의 현실 — 어색한 식사, 셀카 실패, 길 헤매기 등을 솔직하게 담는 포맷. 공감 높음.',
+    where:'혼자 여행 어디서든',
+    shoots:[
+      {label:'혼밥', text:'혼자 식당에서 밥 먹는 장면 (어색한 표정 그대로)'},
+      {label:'셀카실패', text:'셀카 각도 맞추다 실패하는 장면들'},
+      {label:'길헤매기', text:'지도 보며 헤매는 장면'},
+      {label:'좋은순간', text:'그럼에도 불구하고 혼자라 좋은 순간'},
+    ],
+    editTip:'"혼자 여행의 현실" 자막 구조. 마지막에 반전으로 좋은 점 보여주는 구성. 자기 비하 유머 톤.',
+    tip:'너무 부정적으로만 끝내지 말 것. "근데 또 오고 싶다"는 결말이 공감 최고.',
+    tags:['혼자여행','솔직브이로그','공감','현실'] },
+
+  { id:'t33', cat:'루틴', title:'여행 예산 공개 브이로그', icon:'💳', iconBg:'#1a0f0a',
+    places:['여행지','야외일반','숙소'],
+    situations:{time:['낮','밤','낮+밤'],stay:['장기체류'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'여행 전체 예산을 공개하고 실제로 얼마 썼는지 날마다 기록하는 포맷. 정보성 + 공감.',
+    where:'전체 여행',
+    shoots:[
+      {label:'예산공개', text:'출발 전 총 예산 자막 공개'},
+      {label:'지출', text:'숙소·식사·교통·관광 각 지출 장면 + 가격 자막'},
+      {label:'결산', text:'마지막 날 총 지출 계산 + 남은 금액 공개'},
+    ],
+    editTip:'날짜별로 나누어 편집. "Day 1: ₩XX 사용" 자막 구조. 마지막에 카테고리별 지출 파이차트 삽입하면 정보 완성도 UP.',
+    tip:'절약형과 사치형 둘 다 콘텐츠가 됨. 예산 초과해도 콘텐츠.',
+    tags:['예산공개','여행경비','정보형','브이로그'] },
+
+  { id:'t34', cat:'루틴', title:'여행지 아침 루틴', icon:'🌄', iconBg:'#0f100a',
+    places:['숙소'],
+    situations:{time:['낮','골든아워'],stay:['장기체류'],noise:['소음무관'],companion:['혼자'],weather:['맑음']},
+    platforms:['릴스'], diff:'쉬움',
+    concept:'여행지에서의 아침 — 기상·샤워·조식·출발 준비를 감성적으로 담는 포맷. 일상의 특별함을 보여줌.',
+    where:'숙소·호텔',
+    shoots:[
+      {label:'기상', text:'커튼 열기 → 창밖 뷰 첫 공개'},
+      {label:'준비', text:'세면·옷 입기 빠른 컷'},
+      {label:'조식', text:'조식 또는 카페 첫 커피'},
+      {label:'출발', text:'가방 들고 나가는 장면'},
+    ],
+    editTip:'"오늘도 여행 시작" 감성 BGM. 느린 편집. 자막 최소화. 전체 45초~1분 이내.',
+    tip:'조명이 좋은 아침이 핵심. 일어나자마자 커튼 여는 순간이 가장 예쁜 컷.',
+    tags:['아침루틴','숙소','감성','기상'] },
+
+  // ─── 챌린지 추가 ───
+  { id:'t35', cat:'챌린지', title:'"이것만 먹기" 챌린지 (한 메뉴 집착)', icon:'🍜', iconBg:'#1a0805',
+    places:['식당카페','길거리음식','여행지'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문','장기체류'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'여행 기간 동안 특정 음식 하나만 계속 먹어보는 챌린지. 같은 음식의 다른 버전 비교.',
+    where:'현지 식당 여러 곳',
+    shoots:[
+      {label:'선언', text:'"이번 여행은 OO만 먹겠다" 선언 장면'},
+      {label:'반복', text:'매 끼니 같은 음식 먹는 장면 (장소·버전 다르게)'},
+      {label:'비교', text:'가장 맛있었던 것 vs 실망한 것 비교'},
+    ],
+    editTip:'"Day 1", "Day 2" 자막으로 날짜 구분. 마지막에 최고·최악 순위 자막. 같은 음식이 반복될수록 유머 포인트 생김.',
+    tip:'쌀국수·팟타이·딤섬 등 현지 대표 음식으로 하면 여행지 정보도 함께 전달됨.',
+    tags:['한메뉴챌린지','음식집착','비교','현지음식'] },
+
+  { id:'t36', cat:'챌린지', title:'낯선 사람에게 사진 부탁하기', icon:'📷', iconBg:'#1a1015',
+    places:['여행지','야외일반'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'보통',
+    concept:'여행지에서 지나가는 사람에게 사진 찍어달라고 부탁하고 결과물을 비교하는 포맷. 의외의 명사진 탄생.',
+    where:'관광지·랜드마크·해변',
+    shoots:[
+      {label:'부탁', text:'낯선 사람에게 폰 건네며 사진 부탁하는 장면'},
+      {label:'결과', text:'찍힌 사진 공개 + 반응'},
+      {label:'반복', text:'여러 명에게 반복 — 결과물 비교'},
+    ],
+    editTip:'"낯선 사람 사진 실력 비교" 포맷. 의외로 잘 찍어준 것 vs 엉망인 것 대비. 최고의 사진은 마지막에 공개.',
+    tip:'자기 카메라 각도 설명을 미리 해줄수록 성공률 높아짐. 실패도 콘텐츠.',
+    tags:['낯선사람','사진부탁','비교','여행지'] },
+
+  { id:'t37', cat:'챌린지', title:'여행지에서 현지인처럼 행동하기', icon:'🎭', iconBg:'#0f1a0f',
+    places:['식당카페','길거리음식','야외일반','여행지','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'보통',
+    concept:'관광객처럼 보이지 않고 현지인처럼 행동하려는 시도와 그 결과를 담는 챌린지. 문화 차이도 담김.',
+    where:'시장·식당·대중교통·거리',
+    shoots:[
+      {label:'계획', text:'"현지인처럼 해보겠다" 선언 + 조사한 내용'},
+      {label:'시도', text:'현지 대중교통 타기, 현지 방식으로 주문하기 등'},
+      {label:'결과', text:'성공·실패 반응. 현지인이 이상하게 보는 장면도 포함'},
+    ],
+    editTip:'"성공" vs "실패" 장면 교차 편집. 문화 차이 자막 설명 추가하면 정보도 됨.',
+    tip:'무례하거나 현지 문화를 희화화하지 않도록 주의. 유머는 자기 자신에게.',
+    tags:['현지인챌린지','문화체험','현지식','코믹'] },
+
+  // ─── 스토리텔링 ───
+  { id:'t38', cat:'스토리텔링', title:'"이 여행을 가게 된 이유" 오프닝', icon:'📖', iconBg:'#0f0a1a',
+    places:['집','여행지'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'단순 여행 브이로그가 아닌, 왜 이 여행을 가게 됐는지 스토리로 시작하는 포맷. 감정 이입 유도.',
+    where:'여행 전 + 여행지',
+    shoots:[
+      {label:'계기', text:'여행 계기가 된 순간 — 사진·SNS 포스트·대화 장면'},
+      {label:'준비', text:'예약·짐싸기·공항 출발'},
+      {label:'도착', text:'첫 도착 순간 감정'},
+    ],
+    editTip:'"왜 여기 왔냐면..." 내레이션(후시녹음)으로 시작. 스토리 자막. 감성 BGM. 오프닝 30초로 시청자 잡기.',
+    tip:'이유가 특이하거나 감동적일수록 시청 지속률 높아짐. 평범한 이유도 감성적으로 표현 가능.',
+    tags:['스토리오프닝','여행계기','내레이션','감성'] },
+
+  { id:'t39', cat:'스토리텔링', title:'"여행 중 일어난 일" 에피소드', icon:'🎬', iconBg:'#1a0f15',
+    places:['여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'여행 중 예상 못 했던 사건·사고·만남을 스토리 형식으로 재구성하는 포맷.',
+    where:'여행지 어디서든',
+    shoots:[
+      {label:'발단', text:'사건이 시작되는 상황 (길 잃기, 우연한 만남, 계획 취소 등)'},
+      {label:'전개', text:'대처하는 과정'},
+      {label:'결말', text:'어떻게 해결되었는지 또는 예상 밖 결과'},
+    ],
+    editTip:'내레이션 + 자막으로 상황 설명. 실제 영상이 없는 부분은 관련 인서트로 대체. "그때 이런 일이 있었어요" 회상 구성.',
+    tip:'실수·당황한 순간이 오히려 가장 기억에 남는 콘텐츠. 솔직하게 공유.',
+    tags:['여행에피소드','스토리','사건사고','예상밖'] },
+
+  { id:'t40', cat:'스토리텔링', title:'"처음 vs 지금" 여행 성장기', icon:'🌱', iconBg:'#0a150a',
+    places:['여행지','야외일반'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'어려움',
+    concept:'첫 여행 때와 지금의 차이 — 짐 싸는 법, 이동 방법, 태도 등을 비교하며 성장을 보여주는 포맷.',
+    where:'여러 여행지',
+    shoots:[
+      {label:'과거', text:'첫 여행 당시 영상 또는 사진 (없으면 재연)'},
+      {label:'현재', text:'현재 같은 상황에서의 능숙한 모습'},
+      {label:'변화', text:'달라진 점 설명'},
+    ],
+    editTip:'과거 영상은 의도적으로 필름 느낌 필터로 구분. 현재는 선명하게. "그때 vs 지금" 자막.',
+    tip:'오래 여행을 다닌 사람이라면 실제 과거 영상 활용 가능. 없으면 재연도 콘텐츠.',
+    tags:['성장스토리','여행경험','과거현재','자기계발'] },
+
+  { id:'t41', cat:'스토리텔링', title:'"마지막 날" 감성 마무리', icon:'🌇', iconBg:'#1a0f05',
+    places:['숙소','이동중','여행지'],
+    situations:{time:['낮','골든아워'],stay:['장기체류','이동고정'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'쉬움',
+    concept:'여행 마지막 날의 감정 — 아쉬움, 추억 회상, 귀국 준비를 감성적으로 담는 포맷.',
+    where:'숙소·공항·여행지 마지막 방문지',
+    shoots:[
+      {label:'아침', text:'마지막 날 아침 뷰 + 감성 장면'},
+      {label:'회상', text:'여행 중 찍은 영상 짧게 플래시백'},
+      {label:'짐', text:'짐 싸는 장면'},
+      {label:'공항', text:'출국장·비행기 창밖'},
+    ],
+    editTip:'"마지막 날" 자막으로 시작. 플래시백에 이번 여행 하이라이트 삽입. 내레이션으로 "또 오고 싶다" 마무리.',
+    tip:'공항에서 찍은 창밖 야경·구름이 가장 감성적인 마무리 컷.',
+    tags:['마지막날','마무리','플래시백','아쉬움','감성'] },
+
+  // ─── 자막/편집 ───
+  { id:'t42', cat:'자막편집', title:'가사 싱크 편집 (노래 가사 = 상황)', icon:'🎵', iconBg:'#1a0520',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'어려움',
+    concept:'BGM 가사 내용과 영상 장면이 정확히 일치하도록 편집하는 포맷. 가사가 상황 설명을 대신함.',
+    where:'어디서든',
+    shoots:[
+      {label:'매칭', text:'가사 "I\'m on vacation" → 해변 장면 / "Eating good" → 음식 장면 식으로 가사별 장면 촬영'},
+    ],
+    editTip:'먼저 사용할 노래 구간의 가사를 전부 정리. 각 가사에 맞는 장면 매칭 후 편집. 가사 자막 표시하면 더 명확.',
+    tip:'가사를 먼저 고르고 여행 중 그 가사에 맞는 장면을 의식해서 촬영. 역순으로 하면 편집이 불가능에 가까워짐.',
+    tags:['가사싱크','뮤직비디오','편집','BGM매칭'] },
+
+  { id:'t43', cat:'자막편집', title:'텍스트 자막이 주인공인 영상', icon:'📝', iconBg:'#0f1020',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['조용한곳','소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'말(후시녹음) 없이 화면 자막만으로 스토리와 정보를 전달하는 포맷. 조용한 환경에서도 시청 가능.',
+    where:'어디서든',
+    shoots:[
+      {label:'영상', text:'자막을 읽을 시간을 고려해 각 장면을 3~5초씩 여유 있게 촬영'},
+    ],
+    editTip:'자막이 화면의 핵심이므로 폰트·크기·위치에 신경. 배경음악은 낮게. CapCut 자막 애니메이션 활용. 핵심 단어는 크게·굵게.',
+    tip:'자막 영상은 소리 없이도 시청 가능해 도달률이 높음. 자막 길이는 한 화면에 최대 2줄 이내.',
+    tags:['자막영상','텍스트','무음시청','정보전달'] },
+
+  { id:'t44', cat:'자막편집', title:'POV 자막 포맷 ("POV: 혼자 파리에 도착했을 때")', icon:'👁️', iconBg:'#1a1a05',
+    places:['어디서나','집','숙소','식당카페','길거리음식','여행지','야외일반','이동중'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문'],noise:['조용한곳','소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스','틱톡'], diff:'쉬움',
+    concept:'"POV: ~했을 때" 형식 자막으로 시청자를 상황에 몰입시키는 포맷. 제목 자막 하나로 완성.',
+    where:'어디서든',
+    shoots:[
+      {label:'상황', text:'"POV: OO했을 때" 상황에 맞는 장면. 1인칭 시점 또는 관찰 시점으로 촬영'},
+    ],
+    editTip:'첫 프레임에 "POV: ~~~" 자막 필수. 나머지는 자막 없어도 됨. BGM만으로 분위기. 영상 자체가 그 상황이어야 함.',
+    tip:'"POV: 처음 혼자 해외여행 갔을 때", "POV: 5성급 호텔 처음 가봤을 때" 등 공감 또는 로망 자극하는 상황 선택.',
+    tags:['POV','공감자막','몰입','1인칭'] },
+
+  { id:'t45', cat:'자막편집', title:'타임스탬프 자막 ("오전 7:00 공항 도착")', icon:'🕐', iconBg:'#101a10',
+    places:['여행지','야외일반','이동중','숙소'],
+    situations:{time:['낮','밤','낮+밤'],stay:['잠깐방문','이동고정'],noise:['소음무관'],companion:['혼자'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'쉬움',
+    concept:'시간 자막을 붙여 하루 여행 일정을 다큐멘터리처럼 구성하는 포맷.',
+    where:'전체 여행 하루',
+    shoots:[
+      {label:'타임스탬프', text:'각 활동 장면을 실제 시간에 맞춰 촬영 (오전 7시 공항, 오전 11시 체크인 등)'},
+    ],
+    editTip:'각 컷 시작에 "오전 7:00", "오후 2:30" 형식 자막. 같은 폰트·위치 유지. 빠른 컷으로 하루 압축. 다큐 느낌의 BGM.',
+    tip:'실제 시간과 너무 다르면 어색함. 대략적인 시간대를 기록해두었다가 편집 시 맞추기.',
+    tags:['타임스탬프','다큐','하루일정','시간자막'] },
+
+  { id:'t46', cat:'자막편집', title:'여행지 정보 자막 카드 형식', icon:'📋', iconBg:'#151010',
+    places:['식당카페','여행지','숙소'],
+    situations:{time:['낮','밤'],stay:['잠깐방문'],noise:['소음무관'],companion:['혼자','동반자필요'],weather:['맑음','흐림']},
+    platforms:['릴스'], diff:'보통',
+    concept:'화면 한쪽에 장소 정보 카드(이름·가격·별점·추천여부)를 항상 표시하는 포맷. 정보성 최고.',
+    where:'맛집·관광지·숙소',
+    shoots:[
+      {label:'장소', text:'각 장소의 분위기를 보여주는 영상 촬영'},
+    ],
+    editTip:'CapCut 또는 캔바에서 정보 카드 템플릿 만들어 영상 위에 오버레이. "장소명 / 가격 / 별점 / 추천?" 구성. 일관된 디자인 유지.',
+    tip:'정보 카드 디자인을 시리즈로 통일하면 채널 브랜딩이 됨. 내 계정만의 시그니처 포맷 구축 가능.',
+    tags:['정보카드','자막오버레이','정보형','브랜딩'] },
+
+  { id:'t47', cat:'자막편집', title:'슬로모션 + 감성 자막 조합', icon:'🌊', iconBg:'#050a1a',
+    places:['야외일반','여행지'],
+    situations:{time:['낮','골든아워'],stay:['장기체류'],noise:['소음무관'],companion:['혼자'],weather:['맑음']},
+    platforms:['릴스'], diff:'쉬움',
+    concept:'슬로모션 영상 위에 감성적인 짧은 자막을 올리는 포맷. 음악+슬로모+자막의 3요소 조합.',
+    where:'야외·바다·자연·거리',
+    shoots:[
+      {label:'슬로모션', text:'240fps 이상으로 파도·머리카락·달리기·음식 등 움직임이 큰 장면 촬영'},
+    ],
+    editTip:'슬로모션 구간에 짧은 감성 자막 (예: "이 순간이 좋았다", "또 오고 싶어"). 배경음악은 피아노·어쿠스틱. 자막 페이드인 타이밍이 핵심.',
+    tip:'자막 내용은 짧고 함축적일수록 좋음. 길게 설명하면 슬로모션의 감성이 깨짐.',
+    tags:['슬로모션','감성자막','분위기','야외'] },
+];
+
+// ════════════════════════════════════════
+// 일상형 데이터 (집/일상 밈)
+// ════════════════════════════════════════
+const DAILY_DATA = [
+  // ─── 음악/댄스 ───
+  { id:'d1', cat:'음악댄스', title:'누워서 음악에 맞춰 얼굴 돌리기', icon:'🛏️', iconBg:'#1a1015',
+    place:'집안', diff:'쉬움',
+    concept:'침대에 누운 상태로 음악 비트에 맞춰 고개만 좌우로 돌리는 미니멀 밈. 표정 변화나 조명 변화와 결합하면 더 재밌음.',
+    where:'침대 위, 누운 자세',
+    shoots:[
+      {label:'구도', text:'천장 또는 측면에서 카메라 고정 (거치대 또는 핸드폰 세워두기)'},
+      {label:'동작', text:'비트마다 고개를 좌→우로 돌리며 표정 변화 (무표정→미소 등)'},
+      {label:'반복', text:'후렴구 등 비트가 강한 구간에서 반복'},
+    ],
+    editTip:'원곡 그대로 사용. 편집 거의 없이 한 컷 그대로 가는 경우가 많음. 비트 싱크가 핵심이라 음악을 들으며 동작 타이밍 미리 연습.',
+    tip:'조명을 옆에서 비추면 고개 돌릴 때 빛과 그림자 대비가 생겨 더 임팩트 있음.',
+    tags:['침대밈','비트싱크','표정','미니멀'] },
+
+  { id:'d2', cat:'음악댄스', title:'사카나쿠션 "밤의 무희" 안무 챌린지', icon:'💃', iconBg:'#0a0a1a',
+    place:'둘다', diff:'보통',
+    concept:'사카나쿠션(サカナクション)의 "夜の踊り子(밤의 무희)" 곡에 맞춘 특정 안무를 따라하는 챌린지. 곡 특유의 절제된 손동작이 포인트.',
+    where:'방, 거실, 또는 야외 평평한 공간',
+    shoots:[
+      {label:'전신', text:'전신이 다 들어오는 구도로 카메라 고정'},
+      {label:'안무', text:'곡의 특정 구간 안무를 정확히 따라하기 (손동작 디테일이 중요)'},
+      {label:'반복', text:'필요시 같은 구간 여러 테이크 촬영 후 가장 동작 맞은 것 선택'},
+    ],
+    editTip:'원곡 그대로 사용, 별도 편집 최소화. 안무 영상(원본)을 미리 찾아 동작을 충분히 익힌 후 촬영. 거울 보면서 연습 추천.',
+    tip:'곡 특성상 정확한 박자보다 손끝의 절제된 느낌이 더 중요. 과하게 크게 움직이지 않기.',
+    tags:['사카나쿠션','밤의무희','안무챌린지','J-POP'] },
+
+  { id:'d3', cat:'음악댄스', title:'의자에 앉아 상체만 움직이는 챌린지', icon:'🪑', iconBg:'#10151a',
+    place:'집안', diff:'쉬움',
+    concept:'의자나 바닥에 앉은 채로 상체와 손동작만으로 표현하는 댄스 챌린지. 좁은 공간에서도 가능.',
+    where:'책상 의자, 바닥',
+    shoots:[
+      {label:'구도', text:'상반신이 잘 보이는 정면 또는 약간 측면 구도로 고정'},
+      {label:'동작', text:'음악 비트에 맞춰 손·어깨·고개 동작 위주로 표현'},
+    ],
+    editTip:'한 테이크로 촬영 후 최소 편집. 곡 전환 부분에서 동작 강약 조절.',
+    tip:'앉은 자세라 동작이 작아 보일 수 있어 손동작을 크고 명확하게.',
+    tags:['상체댄스','의자','좁은공간','미니멀'] },
+
+  { id:'d4', cat:'음악댄스', title:'욕실 거울 앞 립싱크', icon:'🚿', iconBg:'#0a1520',
+    place:'집안', diff:'쉬움',
+    concept:'욕실 거울 앞에서 노래를 립싱크하며 과장된 표정·제스처로 연기하는 클래식 밈 포맷.',
+    where:'욕실, 화장대',
+    shoots:[
+      {label:'구도', text:'거울에 비친 모습을 폰으로 촬영 (거울 셀카 형태)'},
+      {label:'립싱크', text:'가사에 맞춰 입모양과 표정을 과장되게 연기'},
+      {label:'소품', text:'헤어브러시를 마이크처럼 들면 클래식 느낌 추가'},
+    ],
+    editTip:'원곡 그대로. 빠른 컷 전환보다 한 테이크 롱테이크가 더 자연스러움.',
+    tip:'욕실 조명이 어두우면 화장대 조명이나 링라이트 추가하면 화질 개선.',
+    tags:['립싱크','거울','욕실','클래식밈'] },
+
+  // ─── 표정/반응 ───
+  { id:'d5', cat:'표정반응', title:'"시간에 따른 텐션 변화" 밈', icon:'⏳', iconBg:'#1a0f05',
+    place:'집안', diff:'쉬움',
+    concept:'아침/점심/저녁/새벽 등 시간대별로 텐션과 표정이 달라지는 모습을 비교하는 밈.',
+    where:'침대, 책상, 어디서든',
+    shoots:[
+      {label:'아침', text:'활기찬 또는 피곤한 아침 표정'},
+      {label:'점심', text:'무난한 일상 텐션'},
+      {label:'밤', text:'풀린 눈, 늘어진 텐션'},
+      {label:'새벽', text:'완전히 맛이 간 텐션 (가장 웃긴 포인트)'},
+    ],
+    editTip:'각 시간대 자막 표시. 빠른 컷 전환으로 텐션 낙폭을 극적으로. BGM 템포를 점점 느리게.',
+    tip:'실제 그 시간에 찍을 필요 없음. 하루 동안 자연스럽게 나오는 표정을 캡처해두기.',
+    tags:['텐션변화','시간대','과장연기','공감밈'] },
+
+  { id:'d6', cat:'표정반응', title:'좋아하는 거 vs 싫어하는 거 보여줄 때 표정', icon:'😐', iconBg:'#15101a',
+    place:'둘다', diff:'쉬움',
+    concept:'좋아하는 것(음식·콘텐츠·사람)과 싫어하는 것을 마주했을 때 표정 차이를 비교하는 밈.',
+    where:'어디서든',
+    shoots:[
+      {label:'무표정', text:'기본 무표정 상태에서 시작'},
+      {label:'좋아함', text:'좋아하는 대상 등장 시 환해지는 표정'},
+      {label:'싫어함', text:'싫어하는 대상 등장 시 굳는 표정'},
+    ],
+    editTip:'빠른 컷으로 무표정→반응 전환. "Before / After" 자막 또는 대상 이름 자막.',
+    tip:'표정 변화가 클수록 효과적. 과장 연기 추천.',
+    tags:['표정대비','호불호','과장연기','공감밈'] },
+
+  { id:'d7', cat:'표정반응', title:'"이 노래 나오면" 반응 밈', icon:'🎧', iconBg:'#1a1505',
+    place:'둘다', diff:'쉬움',
+    concept:'특정 노래(인생곡, 추억의 곡 등)가 나왔을 때의 본능적인 반응을 보여주는 밈.',
+    where:'어디서든 — 이어폰 끼고 있을 때',
+    shoots:[
+      {label:'평온', text:'이어폰 끼고 평범하게 있는 모습'},
+      {label:'반응', text:'노래가 시작되는 순간 갑자기 텐션 올라가는 반응 (헤드뱅잉, 눈 감기, 손짓 등)'},
+    ],
+    editTip:'노래 시작 지점에 정확히 컷 전환. 원곡 그대로 사용해야 효과적.',
+    tip:'본인만의 "인생곡" 포인트를 정확히 알고 있어야 타이밍이 자연스러움.',
+    tags:['노래반응','인생곡','이어폰','공감밈'] },
+
+  { id:'d8', cat:'표정반응', title:'혼자 있을 때 vs 카메라 켜질 때', icon:'📱', iconBg:'#0f1a15',
+    place:'집안', diff:'쉬움',
+    concept:'혼자 멍하니 있다가 카메라가 켜지는 순간 자세를 바로잡고 텐션을 올리는 반전 밈.',
+    where:'집 어디서든',
+    shoots:[
+      {label:'평소', text:'늘어진 자세, 무표정으로 있는 모습'},
+      {label:'전환', text:'카메라 켜지는 소리 또는 신호와 함께 급격히 자세·표정 바뀜'},
+    ],
+    editTip:'카메라 셔터음 효과음으로 전환 신호. 두 모습을 빠른 컷으로 대비.',
+    tip:'평소 모습이 더 늘어질수록, 전환 후 모습이 더 멀쩡할수록 웃김 포인트 커짐.',
+    tags:['반전밈','텐션전환','공감','솔직함'] },
+
+  // ─── 거울/셀카 ───
+  { id:'d9', cat:'거울셀카', title:'거울 앞 OOTD (오늘의 옷) 소개', icon:'👔', iconBg:'#1a101a',
+    place:'집안', diff:'쉬움',
+    concept:'거울 앞에서 오늘 입은 옷을 소개하는 클래식 포맷. 자기소개·정보 전달용으로도 활용 가능.',
+    where:'전신 거울 앞',
+    shoots:[
+      {label:'전신', text:'전신이 거울에 다 비치는 구도'},
+      {label:'회전', text:'제자리에서 한 바퀴 돌며 옷 전체 보여주기'},
+      {label:'디테일', text:'액세서리·신발 등 클로즈업'},
+    ],
+    editTip:'자막으로 브랜드·가격 정보 추가 가능. 음악 비트에 맞춰 회전 타이밍.',
+    tip:'거울 각도를 살짝 낮춰서 찍으면 다리가 길어 보이는 효과.',
+    tags:['OOTD','거울셀카','옷소개','패션'] },
+
+  { id:'d10', cat:'거울셀카', title:'거울 셀카 포즈 변천사', icon:'🪞', iconBg:'#1a0f1a',
+    place:'집안', diff:'쉬움',
+    concept:'과거 유행했던 셀카 포즈들을 시대순으로 재연하는 향수 밈 (브이 포즈 → 셀카봉 → 거울샷 등).',
+    where:'전신 거울 앞',
+    shoots:[
+      {label:'각 시대', text:'연도별 유행 포즈를 순서대로 재연 (예: 2010년대 → 2015년대 → 지금)'},
+    ],
+    editTip:'각 컷에 연도 자막. 빠른 컷 전환. 추억 소환용 BGM 활용.',
+    tip:'옛날 사진을 참고하면 포즈 디테일을 정확히 재현 가능.',
+    tags:['셀카포즈','추억밈','시대별','거울'] },
+
+  { id:'d11', cat:'거울셀카', title:'거울 속 나와 대화하는 밈', icon:'🗨️', iconBg:'#0f0f1a',
+    place:'집안', diff:'보통',
+    concept:'거울 속 자신과 대화하는 컨셉으로 1인 2역을 연기하는 코미디 포맷.',
+    where:'전신 거울 앞',
+    shoots:[
+      {label:'질문', text:'거울 보고 질문하는 장면'},
+      {label:'답변', text:'거울 속 "나"가 답하는 것처럼 다른 톤으로 연기 (자막 또는 음성 변조로 구분)'},
+    ],
+    editTip:'두 역할의 목소리 톤을 다르게. 자막으로 "현실 나" vs "거울 속 나" 구분.',
+    tip:'과장된 리액션과 텀이 코미디 포인트. 너무 길게 끌지 않기 (15초 이내 권장).',
+    tags:['1인2역','거울','코미디','대화밈'] },
+
+  // ─── 변신/전환 ───
+  { id:'d12', cat:'변신전환', title:'잠옷 → 외출룩 변신 트랜지션', icon:'🔄', iconBg:'#1a0510',
+    place:'집안', diff:'쉬움',
+    concept:'잠옷 차림에서 손가락 튕기기나 점프 등의 동작으로 순식간에 외출룩으로 바뀌는 변신 포맷.',
+    where:'방, 거실',
+    shoots:[
+      {label:'컷A', text:'잠옷 차림으로 변신 동작 시작 (점프, 회전, 손가락 튕기기)'},
+      {label:'컷B', text:'동작 끝나는 순간 외출룩으로 갈아입은 상태'},
+    ],
+    editTip:'동작의 정점 프레임에서 컷 연결. CapCut 스마트컷 기능 활용. 변신 효과음 추가.',
+    tip:'두 컷에서 카메라 위치·구도가 완전히 동일해야 자연스러움. 삼각대 고정 필수.',
+    tags:['변신챌린지','아웃핏체인지','트랜지션','집'] },
+
+  { id:'d13', cat:'변신전환', title:'화장 전/후 트랜지션', icon:'💄', iconBg:'#1a0a15',
+    place:'집안', diff:'보통',
+    concept:'쌩얼에서 화장 후 모습으로 순식간에 전환되는 변신 영상. 메이크업 과정을 타임랩스로 압축하는 버전도 가능.',
+    where:'화장대',
+    shoots:[
+      {label:'전', text:'쌩얼 상태에서 손으로 얼굴 가리는 동작'},
+      {label:'과정(선택)', text:'화장 과정을 타임랩스로 압축'},
+      {label:'후', text:'손을 떼며 화장 완성된 얼굴 공개'},
+    ],
+    editTip:'손으로 가렸다 떼는 프레임에서 컷. 또는 전체 과정을 빠른 배속으로 보여주는 방식 선택 가능.',
+    tip:'조명을 일정하게 유지해야 전/후 비교가 자연스러움.',
+    tags:['화장변신','GRWM','트랜지션','뷰티'] },
+
+  { id:'d14', cat:'변신전환', title:'이불 속에서 옷 갈아입고 나오기', icon:'🛌', iconBg:'#10101a',
+    place:'집안', diff:'쉬움',
+    concept:'이불을 뒤집어쓰고 들어갔다가 다른 옷으로 갈아입고 나오는 코믹한 변신 트랜지션.',
+    where:'침대',
+    shoots:[
+      {label:'들어감', text:'이불 속으로 들어가는 장면'},
+      {label:'꿈틀', text:'이불 안에서 꿈틀거리는 모습 (코믹 효과)'},
+      {label:'나옴', text:'다른 옷차림으로 이불 박차고 나오는 장면'},
+    ],
+    editTip:'이불 속 꿈틀거리는 구간에 빠른 배속 + 코믹 효과음. 나오는 순간 정상 속도로 복귀.',
+    tip:'이불 안에서 옷 갈아입는 시간 동안 영상이 끊기지 않게 길게 촬영 후 편집에서 가속.',
+    tags:['이불변신','코믹','침대','옷갈아입기'] },
+
+  // ─── 라이프스타일 ───
+  { id:'d15', cat:'라이프스타일', title:'주말 집콕 루틴 브이로그', icon:'🏠', iconBg:'#0f150f',
+    place:'집안', diff:'쉬움',
+    concept:'아무것도 안 하는 집콕 하루를 보여주는 잔잔한 루틴 영상. 화려하지 않아도 공감대 형성.',
+    where:'집 전체',
+    shoots:[
+      {label:'기상', text:'늦잠 자고 일어나는 모습'},
+      {label:'먹기', text:'배달음식 또는 간단한 집밥'},
+      {label:'휴식', text:'넷플릭스, 게임, 독서 등 널브러진 모습'},
+      {label:'저녁', text:'야식 또는 마무리 루틴'},
+    ],
+    editTip:'잔잔한 Lo-fi BGM. 빠른 컷보다 여유 있는 호흡으로 편집. 자막 최소화.',
+    tip:'완벽하게 꾸미지 않은 자연스러운 모습이 오히려 공감을 얻음.',
+    tags:['집콕','주말루틴','Lofi','공감브이로그'] },
+
+  { id:'d16', cat:'라이프스타일', title:'미니멀 책상 정리 타임랩스', icon:'🗂️', iconBg:'#0a151a',
+    place:'집안', diff:'쉬움',
+    concept:'어지러운 책상을 정리하는 과정을 타임랩스로 압축한 힐링/정보성 영상.',
+    where:'책상',
+    shoots:[
+      {label:'전', text:'정리 전 어지러운 책상 모습'},
+      {label:'과정', text:'정리하는 전 과정을 타임랩스로 촬영 (삼각대 고정 필수)'},
+      {label:'후', text:'깔끔해진 책상 완성 샷'},
+    ],
+    editTip:'타임랩스 구간에 경쾌한 BGM. "전/후" 비교 컷을 마지막에 다시 보여주면 만족감 상승.',
+    tip:'하이앵글(위에서 내려다보는 구도)로 찍으면 정리 과정이 더 명확하게 보임.',
+    tags:['책상정리','타임랩스','미니멀','힐링'] },
+
+  { id:'d17', cat:'라이프스타일', title:'홈카페 음료 만들기 ASMR', icon:'☕', iconBg:'#1a1005',
+    place:'집안', diff:'쉬움',
+    concept:'집에서 커피·음료를 만드는 과정을 소리 중심으로 담는 ASMR 스타일 영상.',
+    where:'주방',
+    shoots:[
+      {label:'재료', text:'재료 클로즈업 (얼음 붓는 소리, 시럽 따르는 소리 등)'},
+      {label:'과정', text:'만드는 과정 클로즈업 — 흔들기, 젓기, 따르기'},
+      {label:'완성', text:'완성된 음료 비주얼 클로즈업'},
+    ],
+    editTip:'배경음악 없이 현장 소리만. 마이크 가까이 대고 소리 선명하게. 느린 편집.',
+    tip:'얼음과 탄산 소리가 ASMR 반응이 가장 좋음.',
+    tags:['홈카페','ASMR','음료','소리중심'] },
+
+  { id:'d18', cat:'라이프스타일', title:'"한 끼 식사" 미니멀 브이로그', icon:'🍳', iconBg:'#1a0f05',
+    place:'집안', diff:'쉬움',
+    concept:'집에서 간단한 한 끼를 만들고 먹는 과정을 담백하게 담는 영상. 자취/1인 가구 공감 콘텐츠.',
+    where:'주방, 식탁',
+    shoots:[
+      {label:'재료', text:'재료 준비 클로즈업'},
+      {label:'조리', text:'요리 과정 빠른 컷'},
+      {label:'플레이팅', text:'완성된 음식 하이앵글'},
+      {label:'식사', text:'먹는 장면'},
+    ],
+    editTip:'잔잔한 BGM. 자막 거의 없이 영상미 위주. 조리 과정은 빠른 배속 가능.',
+    tip:'자연광 들어오는 시간대(낮)에 찍으면 음식이 훨씬 먹음직스럽게 나옴.',
+    tags:['집밥','자취','미니멀','한끼'] },
+
+  // ─── 반려동물 ───
+  { id:'d19', cat:'반려동물', title:'반려동물 표정 반응 모음', icon:'🐱', iconBg:'#1a1510',
+    place:'집안', diff:'쉬움',
+    concept:'특정 소리(간식 봉지, 산책줄 소리 등)에 반응하는 반려동물의 표정 변화를 모으는 포맷.',
+    where:'집 안',
+    shoots:[
+      {label:'평소', text:'평온한 상태의 반려동물'},
+      {label:'트리거', text:'특정 소리/단어에 반응하는 순간 (귀 쫑긋, 고개 돌림 등)'},
+      {label:'반응', text:'흥분하거나 달려오는 모습'},
+    ],
+    editTip:'반응 직전 살짝 멈췄다가 슬로모션으로 강조. 효과음 또는 자막으로 트리거 상황 설명.',
+    tip:'반려동물이 가장 좋아하는 단어·소리를 미리 파악해두고 카메라 켜둔 채로 자연스럽게 유도.',
+    tags:['반려동물','반응샷','귀여움','공감'] },
+
+  { id:'d20', cat:'반려동물', title:'반려동물과 함께 거울 셀카', icon:'🐶', iconBg:'#15101a',
+    place:'집안', diff:'쉬움',
+    concept:'반려동물을 안고 거울 앞에서 함께 셀카 찍는 포맷. 일상 공유용으로 자연스러움.',
+    where:'전신 거울 앞',
+    shoots:[
+      {label:'준비', text:'반려동물을 안거나 옆에 앉히기'},
+      {label:'촬영', text:'거울 보며 함께 포즈 (반려동물 표정이 핵심)'},
+    ],
+    editTip:'반려동물이 카메라 보는 순간을 노려서 여러 장 연속 촬영 후 선택.',
+    tip:'간식을 카메라 렌즈 옆에 두면 반려동물 시선이 카메라 쪽으로 향함.',
+    tags:['반려동물','거울셀카','일상','귀여움'] },
+
+  { id:'d21', cat:'반려동물', title:'반려동물 POV (반려동물 시점)', icon:'🐾', iconBg:'#0a1a15',
+    place:'둘다', diff:'보통',
+    concept:'반려동물 목에 액션캠을 달거나 낮은 각도로 촬영해 반려동물이 보는 세상을 보여주는 포맷.',
+    where:'집 안 또는 산책로',
+    shoots:[
+      {label:'장착', text:'소형 액션캠을 목줄이나 하네스에 고정 (안전 확인 필수)'},
+      {label:'촬영', text:'반려동물이 자유롭게 움직이며 자연스럽게 촬영'},
+    ],
+    editTip:'흔들림이 많아 보정 또는 빠른 컷 편집 필요. 반려동물 숨소리 등 현장음 살리기.',
+    tip:'무게가 가벼운 카메라 사용, 반려동물이 스트레스 받지 않는지 먼저 짧게 테스트.',
+    tags:['반려동물','POV','액션캠','산책'] },
+];
+
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+let infoState = { cat:'전체', filter:null };
+let trendState = { cat:'전체', filters:{ diff:null, place:null, time:null, stay:null, noise:null, companion:null, weather:null } };
+let dailyState = { cat:'전체', filters:{ place:null, diff:null } };
+
+// ════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════
+function renderInfoCard(d) {
+  const condChips = d.conds.map(c => `<span class="chip chip-tag">${c}</span>`).join('');
+  const catChip = `<span class="chip chip-cat">${d.cat}</span>`;
+  const shoots = d.shoots.map((s,i) =>
+    `<li><span class="shoot-num">${i+1}</span><span class="shoot-label">${s.label}</span><span>${s.text}</span></li>`
+  ).join('');
+  const tags = d.tags.map(t=>`<span class="tag">#${t}</span>`).join('');
+  return `<div class="v-card" onclick="toggleCard(this,event)">
+    <div class="card-header">
+      <div class="card-icon" style="background:${d.iconBg}">${d.icon}</div>
+      <div class="card-title-area">
+        <div class="card-title">${d.title}</div>
+        <div class="card-chips">${catChip}${condChips}</div>
+      </div>
+      <div class="card-expand-icon">▶</div>
+    </div>
+    <div class="card-detail">
+      <div class="detail-section">
+        <div class="detail-label">필수 촬영 컷</div>
+        <ul class="shoot-list">${shoots}</ul>
+      </div>
+      <div class="detail-section">
+        <div class="edit-box"><strong>편집 방법</strong> ${d.editTip}</div>
+      </div>
+      <div class="detail-section">
+        <div class="tip-box"><strong>팁</strong> ${d.tip}</div>
+      </div>
+      <div class="detail-section"><div class="tag-list">${tags}</div></div>
+    </div>
+  </div>`;
+}
+
+function renderTrendCard(d) {
+  const diffChip = `<span class="chip chip-diff">${d.diff}</span>`;
+  const catChip = `<span class="chip chip-cat">${d.cat}</span>`;
+  const sitLabels = {
+    '낮':'☀️낮','밤':'🌙밤','낮+밤':'🌗낮+밤','골든아워':'🌅골든아워',
+    '잠깐방문':'⚡잠깐방문','장기체류':'🕐오래머묾','이동고정':'🚗이동고정',
+    '조용한곳':'🤫조용한곳','소음무관':'🔊소음무관',
+    '혼자':'🧍혼자','동반자필요':'👥동반자필요',
+    '맑음':'☀맑음','흐림':'☁흐림','비':'🌧비','눈':'❄눈'
+  };
+  const sit = d.situations || {};
+  const sitAll = [...(sit.time||[]),...(sit.stay||[]),...(sit.noise||[]),...(sit.companion||[]),...(sit.weather||[])];
+  // 필터링 중인 상황 태그는 강조
+  const activeFilters = Object.values(trendState.filters).filter(Boolean);
+  const sitChips = sitAll.map(s => {
+    const isActive = activeFilters.includes(s);
+    const style = isActive
+      ? 'border-color:rgba(232,201,126,0.6);color:#e8c97e;background:rgba(232,201,126,0.15);font-weight:600;'
+      : 'border-color:rgba(255,255,255,0.1);color:var(--text3);background:rgba(255,255,255,0.03);';
+    return `<span class="chip" style="font-size:0.57rem;${style}">${sitLabels[s]||s}</span>`;
+  }).join('');
+  const placeLabel = {
+    '어디서나':'어디서나','집':'집/실내','숙소':'숙소','식당카페':'식당·카페',
+    '길거리음식':'길거리음식','여행지':'여행지','야외일반':'야외·거리','이동중':'이동중'
+  };
+  const placeChips = (d.places||[]).includes('어디서나')
+    ? `<span class="chip" style="border-color:rgba(168,216,168,0.4);color:#a8d8a8;background:rgba(168,216,168,0.1);">어디서나</span>`
+    : (d.places||[]).map(p=>`<span class="chip" style="border-color:rgba(200,200,200,0.2);color:var(--text3);background:rgba(255,255,255,0.04);font-size:0.58rem;">${placeLabel[p]||p}</span>`).join('');
+  const shoots = d.shoots.map((s,i) =>
+    `<li><span class="shoot-num">${i+1}</span><span class="shoot-label">${s.label}</span><span>${s.text}</span></li>`
+  ).join('');
+  const tags = d.tags.map(t=>`<span class="tag">#${t}</span>`).join('');
+  return `<div class="v-card" onclick="toggleCard(this,event)">
+    <div class="card-header">
+      <div class="card-icon" style="background:${d.iconBg}">${d.icon}</div>
+      <div class="card-title-area">
+        <div class="card-title">${d.title}</div>
+        <div class="card-chips">${catChip}${diffChip}</div>
+        <div class="card-chips" style="margin-top:0.2rem;">${placeChips}</div>
+        <div class="card-chips" style="margin-top:0.18rem;">${sitChips}</div>
+      </div>
+      <div class="card-expand-icon">▶</div>
+    </div>
+    <div class="card-detail">
+      <div class="detail-section">
+        <div class="trend-box"><strong>포맷 개념</strong> ${d.concept}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">적합한 장소</div>
+        <div style="font-size:0.82rem;color:var(--text2);padding:0.3rem 0;">${d.where}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">촬영 컷 구성</div>
+        <ul class="shoot-list">${shoots}</ul>
+      </div>
+      <div class="detail-section">
+        <div class="edit-box"><strong>편집 방법</strong> ${d.editTip}</div>
+      </div>
+      <div class="detail-section">
+        <div class="tip-box"><strong>팁</strong> ${d.tip}</div>
+      </div>
+      <div class="detail-section"><div class="tag-list">${tags}</div></div>
+    </div>
+  </div>`;
+}
+
+function filterInfo() {
+  return INFO_DATA.filter(d => {
+    const catOk = infoState.cat === '전체' || d.cat === infoState.cat;
+    const filtOk = !infoState.filter || d.conds.includes(infoState.filter);
+    return catOk && filtOk;
+  });
+}
+
+function filterTrend() {
+  return TREND_DATA.filter(d => {
+    const catOk = trendState.cat === '전체' || d.cat === trendState.cat;
+    const diffOk = !trendState.filters.diff || d.diff === trendState.filters.diff;
+    const placeOk = !trendState.filters.place || (d.places && d.places.includes(trendState.filters.place));
+    const timeOk = !trendState.filters.time || (d.situations && d.situations.time && d.situations.time.includes(trendState.filters.time));
+    const stayOk = !trendState.filters.stay || (d.situations && d.situations.stay && d.situations.stay.includes(trendState.filters.stay));
+    const noiseOk = !trendState.filters.noise || (d.situations && d.situations.noise && d.situations.noise.includes(trendState.filters.noise));
+    const compOk = !trendState.filters.companion || (d.situations && d.situations.companion && d.situations.companion.includes(trendState.filters.companion));
+    const weatherOk = !trendState.filters.weather || (d.situations && d.situations.weather && d.situations.weather.includes(trendState.filters.weather));
+    return catOk && diffOk && placeOk && timeOk && stayOk && noiseOk && compOk && weatherOk;
+  });
+}
+
+function renderInfo() {
+  const data = filterInfo();
+  const grid = document.getElementById('info-card-grid');
+  const empty = document.getElementById('info-empty');
+  document.getElementById('info-result-count').textContent = data.length;
+  const hasFilter = infoState.cat !== '전체' || infoState.filter;
+  document.getElementById('info-reset-btn').style.display = hasFilter ? 'inline-block' : 'none';
+  if (data.length === 0) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = data.map(renderInfoCard).join('');
+  updateInfoCounts();
+}
+
+function renderTrend() {
+  const data = filterTrend();
+  const grid = document.getElementById('trend-card-grid');
+  const empty = document.getElementById('trend-empty');
+  document.getElementById('trend-result-count').textContent = data.length;
+  const hasFilter = trendState.cat !== '전체' || Object.values(trendState.filters).some(Boolean);
+  document.getElementById('trend-reset-btn').style.display = hasFilter ? 'inline-block' : 'none';
+  updateSidebarGroupActiveState();
+  if (data.length === 0) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = data.map(renderTrendCard).join('');
+  updateTrendCounts();
+}
+
+function updateInfoCounts() {
+  ['전체','여행지','맛집','숙소'].forEach(cat => {
+    const el = document.getElementById('info-cnt-'+cat);
+    if (!el) return;
+    const n = cat === '전체' ? INFO_DATA.filter(d => !infoState.filter || d.conds.includes(infoState.filter)).length
+      : INFO_DATA.filter(d => d.cat === cat && (!infoState.filter || d.conds.includes(infoState.filter))).length;
+    el.textContent = n;
+  });
+}
+
+function updateTrendCounts() {
+  function matchSituation(d) {
+    return (!trendState.filters.diff || d.diff === trendState.filters.diff)
+      && (!trendState.filters.place || (d.places && d.places.includes(trendState.filters.place)))
+      && (!trendState.filters.time || (d.situations && d.situations.time && d.situations.time.includes(trendState.filters.time)))
+      && (!trendState.filters.stay || (d.situations && d.situations.stay && d.situations.stay.includes(trendState.filters.stay)))
+      && (!trendState.filters.noise || (d.situations && d.situations.noise && d.situations.noise.includes(trendState.filters.noise)))
+      && (!trendState.filters.companion || (d.situations && d.situations.companion && d.situations.companion.includes(trendState.filters.companion)))
+      && (!trendState.filters.weather || (d.situations && d.situations.weather && d.situations.weather.includes(trendState.filters.weather)));
+  }
+  ['전체','소환','비교','반응','전환','루틴','챌린지','스토리텔링','자막편집'].forEach(cat => {
+    const el = document.getElementById('trend-cnt-'+cat);
+    if (!el) return;
+    const n = cat === '전체'
+      ? TREND_DATA.filter(d => matchSituation(d)).length
+      : TREND_DATA.filter(d => d.cat === cat && matchSituation(d)).length;
+    el.textContent = n;
+  });
+}
+
+function toggleCard(el, e) {
+  const was = el.classList.contains('expanded');
+  document.querySelectorAll('.v-card.expanded').forEach(c => c.classList.remove('expanded'));
+  if (!was) el.classList.add('expanded');
+}
+
+// ════════════════════════════════════════
+// EVENTS
+// ════════════════════════════════════════
+
+// 카테고리 네비게이션 (사이드바 + 모바일탭)
+document.querySelectorAll('[data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const section = btn.dataset.section;
+    const cat = btn.dataset.cat;
+    if (section === 'info') {
+      infoState.cat = cat;
+      document.querySelectorAll('[data-section="info"][data-cat]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`[data-section="info"][data-cat="${cat}"]`).forEach(b => b.classList.add('active'));
+      renderInfo();
+    } else {
+      trendState.cat = cat;
+      document.querySelectorAll('[data-section="trend"][data-cat]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`[data-section="trend"][data-cat="${cat}"]`).forEach(b => b.classList.add('active'));
+      renderTrend();
+    }
+  });
+});
+
+// 사이드바 필터 (info)
+document.querySelectorAll('[data-filter-type="info"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    if (infoState.filter === f) {
+      infoState.filter = null;
+      btn.classList.remove('active');
+    } else {
+      document.querySelectorAll('[data-filter-type="info"]').forEach(b => b.classList.remove('active'));
+      infoState.filter = f;
+      btn.classList.add('active');
+    }
+    renderInfo();
+  });
+});
+
+// 사이드바 필터 (trend) - filter-key 기반
+document.querySelectorAll('[data-filter-type="trend"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.filterKey;
+    const val = btn.dataset.filter;
+    if (trendState.filters[key] === val) {
+      trendState.filters[key] = null;
+      btn.classList.remove('active');
+    } else {
+      document.querySelectorAll(`[data-filter-type="trend"][data-filter-key="${key}"]`).forEach(b => b.classList.remove('active'));
+      trendState.filters[key] = val;
+      btn.classList.add('active');
+    }
+    renderTrend();
+  });
+});
+
+function resetInfo() {
+  infoState = { cat:'전체', filter:null };
+  document.querySelectorAll('[data-section="info"][data-cat]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-section="info"][data-cat="전체"]').forEach(b => b.classList.add('active'));
+  document.querySelectorAll('[data-filter-type="info"]').forEach(b => b.classList.remove('active'));
+  renderInfo();
+}
+
+function resetTrend() {
+  trendState = { cat:'전체', filters:{diff:null, place:null, time:null, stay:null, noise:null, companion:null, weather:null} };
+  document.querySelectorAll('[data-section="trend"][data-cat]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-section="trend"][data-cat="전체"]').forEach(b => b.classList.add('active'));
+  document.querySelectorAll('[data-filter-type="trend"]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sidebar-group[data-group]').forEach(g => g.classList.remove('has-active'));
+  renderTrend();
+}
+
+// 사이드바 그룹 접기/펼치기
+function toggleSidebarGroup(titleEl) {
+  titleEl.parentElement.classList.toggle('collapsed');
+}
+
+// 필터 활성 시 해당 그룹에 점(dot) 표시 + 자동으로 펼치기
+function updateSidebarGroupActiveState() {
+  document.querySelectorAll('.sidebar-group[data-group]').forEach(g => {
+    const key = g.dataset.group;
+    const isActive = !!trendState.filters[key];
+    g.classList.toggle('has-active', isActive);
+  });
+}
+
+// ════════════════════════════════════════
+// 일상형 렌더링/필터
+// ════════════════════════════════════════
+function renderDailyCard(d) {
+  const catChip = `<span class="chip chip-cat">${d.cat}</span>`;
+  const diffChip = `<span class="chip chip-diff">${d.diff}</span>`;
+  const placeLabelD = { '집안':'🏠집 안', '집근처':'🚶집 근처/밖', '둘다':'🏠🚶집+근처 둘다' };
+  const placeChip = `<span class="chip" style="border-color:rgba(168,216,168,0.3);color:#a8d8a8;background:rgba(168,216,168,0.08);">${placeLabelD[d.place]||d.place}</span>`;
+  const shoots = d.shoots.map((s,i) =>
+    `<li><span class="shoot-num">${i+1}</span><span class="shoot-label">${s.label}</span><span>${s.text}</span></li>`
+  ).join('');
+  const tags = d.tags.map(t=>`<span class="tag">#${t}</span>`).join('');
+  return `<div class="v-card" onclick="toggleCard(this,event)">
+    <div class="card-header">
+      <div class="card-icon" style="background:${d.iconBg}">${d.icon}</div>
+      <div class="card-title-area">
+        <div class="card-title">${d.title}</div>
+        <div class="card-chips">${catChip}${diffChip}${placeChip}</div>
+      </div>
+      <div class="card-expand-icon">▶</div>
+    </div>
+    <div class="card-detail">
+      <div class="detail-section">
+        <div class="daily-box"><strong>포맷 개념</strong> ${d.concept}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">촬영 장소</div>
+        <div style="font-size:0.82rem;color:var(--text2);padding:0.3rem 0;">${d.where}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">촬영 구성</div>
+        <ul class="shoot-list">${shoots}</ul>
+      </div>
+      <div class="detail-section">
+        <div class="edit-box"><strong>편집 방법</strong> ${d.editTip}</div>
+      </div>
+      <div class="detail-section">
+        <div class="tip-box"><strong>팁</strong> ${d.tip}</div>
+      </div>
+      <div class="detail-section"><div class="tag-list">${tags}</div></div>
+    </div>
+  </div>`;
+}
+
+function filterDaily() {
+  return DAILY_DATA.filter(d => {
+    const catOk = dailyState.cat === '전체' || d.cat === dailyState.cat;
+    const placeOk = !dailyState.filters.place || d.place === dailyState.filters.place || d.place === '둘다';
+    const diffOk = !dailyState.filters.diff || d.diff === dailyState.filters.diff;
+    return catOk && placeOk && diffOk;
+  });
+}
+
+function renderDaily() {
+  const data = filterDaily();
+  const grid = document.getElementById('daily-card-grid');
+  const empty = document.getElementById('daily-empty');
+  document.getElementById('daily-result-count').textContent = data.length;
+  const hasFilter = dailyState.cat !== '전체' || Object.values(dailyState.filters).some(Boolean);
+  document.getElementById('daily-reset-btn').style.display = hasFilter ? 'inline-block' : 'none';
+  if (data.length === 0) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = data.map(renderDailyCard).join('');
+  updateDailyCounts();
+}
+
+function updateDailyCounts() {
+  ['전체','음악댄스','표정반응','거울셀카','변신전환','라이프스타일','반려동물'].forEach(cat => {
+    const el = document.getElementById('daily-cnt-'+cat);
+    if (!el) return;
+    const match = d => {
+      const placeOk = !dailyState.filters.place || d.place === dailyState.filters.place || d.place === '둘다';
+      const diffOk = !dailyState.filters.diff || d.diff === dailyState.filters.diff;
+      return placeOk && diffOk;
+    };
+    const n = cat === '전체'
+      ? DAILY_DATA.filter(match).length
+      : DAILY_DATA.filter(d => d.cat === cat && match(d)).length;
+    el.textContent = n;
+  });
+}
+
+function resetDaily() {
+  dailyState = { cat:'전체', filters:{ place:null, diff:null } };
+  document.querySelectorAll('[data-section="daily"][data-cat]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-section="daily"][data-cat="전체"]').forEach(b => b.classList.add('active'));
+  document.querySelectorAll('[data-filter-type="daily"]').forEach(b => b.classList.remove('active'));
+  renderDaily();
+}
+
+// daily 카테고리 네비게이션
+document.querySelectorAll('[data-section="daily"][data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    dailyState.cat = btn.dataset.cat;
+    document.querySelectorAll('[data-section="daily"][data-cat]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll(`[data-section="daily"][data-cat="${btn.dataset.cat}"]`).forEach(b => b.classList.add('active'));
+    renderDaily();
+  });
+});
+
+// daily 필터
+document.querySelectorAll('[data-filter-type="daily"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.filterKey;
+    const val = btn.dataset.filter;
+    if (dailyState.filters[key] === val) {
+      dailyState.filters[key] = null;
+      btn.classList.remove('active');
+    } else {
+      document.querySelectorAll(`[data-filter-type="daily"][data-filter-key="${key}"]`).forEach(b => b.classList.remove('active'));
+      dailyState.filters[key] = val;
+      btn.classList.add('active');
+    }
+    renderDaily();
+  });
+});
+
+// 탭 전환
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  el.classList.add('active');
+}
+
+// ════════════════════════════════════════
+// 즐겨찾기
+// ════════════════════════════════════════
+const ALL_DATA_MAP = {};
+[...INFO_DATA, ...TREND_DATA, ...DAILY_DATA].forEach(d => { ALL_DATA_MAP[d.id] = d; });
+
+let favorites = JSON.parse(localStorage.getItem('vg_favorites') || '[]');
+
+function saveFavorites() {
+  localStorage.setItem('vg_favorites', JSON.stringify(favorites));
+  updateFavBadge();
+}
+
+function updateFavBadge() {
+  document.getElementById('fav-count-badge').textContent = favorites.length;
+}
+
+function isFav(id) { return favorites.includes(id); }
+
+function toggleFav(id, e) {
+  e.stopPropagation();
+  if (isFav(id)) {
+    favorites = favorites.filter(f => f !== id);
+  } else {
+    favorites.push(id);
+  }
+  saveFavorites();
+  // 버튼 상태 즉시 갱신 (열려있는 모든 카드)
+  document.querySelectorAll(`.fav-btn[data-id="${id}"]`).forEach(btn => {
+    btn.classList.toggle('active', isFav(id));
+    btn.textContent = isFav(id) ? '⭐' : '☆';
+    btn.title = isFav(id) ? '즐겨찾기 해제' : '즐겨찾기 추가';
+  });
+  // 즐겨찾기 탭이 열려 있으면 바로 갱신
+  if (document.getElementById('tab-fav').classList.contains('active')) renderFav();
+}
+
+function favBtnHTML(id) {
+  return `<button class="fav-btn${isFav(id)?' active':''}" data-id="${id}" title="${isFav(id)?'즐겨찾기 해제':'즐겨찾기 추가'}" onclick="toggleFav('${id}',event)">${isFav(id)?'⭐':'☆'}</button>`;
+}
+
+function renderFav() {
+  const grid = document.getElementById('fav-card-grid');
+  const empty = document.getElementById('fav-empty');
+  document.getElementById('fav-result-count').textContent = favorites.length;
+  if (favorites.length === 0) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = favorites.map(id => {
+    const d = ALL_DATA_MAP[id];
+    if (!d) return '';
+    if (id.startsWith('i')) return renderInfoCard(d);
+    if (id.startsWith('t')) return renderTrendCard(d);
+    if (id.startsWith('d')) return renderDailyCard(d);
+    return '';
+  }).filter(Boolean).join('');
+}
+
+// ════════════════════════════════════════
+// 검색
+// ════════════════════════════════════════
+let searchQuery = '';
+
+function handleSearch(val) {
+  searchQuery = val.trim().toLowerCase();
+  // 현재 활성 탭 렌더 갱신
+  const activeTab = document.querySelector('.tab-page.active');
+  if (!activeTab) return;
+  const tabId = activeTab.id;
+  if (tabId === 'tab-info') renderInfo();
+  else if (tabId === 'tab-trend') renderTrend();
+  else if (tabId === 'tab-daily') renderDaily();
+  else if (tabId === 'tab-fav') renderSearchFav();
+}
+
+function matchSearch(d) {
+  if (!searchQuery) return true;
+  const hay = [d.title, ...(d.tags||[]), d.cat, d.concept||'', d.editTip||''].join(' ').toLowerCase();
+  return hay.includes(searchQuery);
+}
+
+function renderSearchFav() {
+  const grid = document.getElementById('fav-card-grid');
+  const empty = document.getElementById('fav-empty');
+  const data = favorites.map(id => ALL_DATA_MAP[id]).filter(d => d && matchSearch(d));
+  document.getElementById('fav-result-count').textContent = data.length;
+  if (data.length === 0) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = data.map(d => {
+    if (d.id.startsWith('i')) return renderInfoCard(d);
+    if (d.id.startsWith('t')) return renderTrendCard(d);
+    if (d.id.startsWith('d')) return renderDailyCard(d);
+    return '';
+  }).join('');
+}
+
+// ════════════════════════════════════════
+// 카드에 즐겨찾기 버튼 주입 (렌더 후 처리)
+// ════════════════════════════════════════
+function injectFavButtons() {
+  document.querySelectorAll('.v-card').forEach(card => {
+    const header = card.querySelector('.card-header');
+    if (!header || header.querySelector('.fav-btn')) return;
+    const id = card.dataset.id;
+    if (!id) return;
+    const btn = document.createElement('button');
+    btn.className = 'fav-btn' + (isFav(id) ? ' active' : '');
+    btn.dataset.id = id;
+    btn.title = isFav(id) ? '즐겨찾기 해제' : '즐겨찾기 추가';
+    btn.textContent = isFav(id) ? '⭐' : '☆';
+    btn.onclick = (e) => toggleFav(id, e);
+    header.appendChild(btn);
+  });
+}
+
+// ════════════════════════════════════════
+// 렌더 함수에 검색 필터 + 즐겨찾기 버튼 주입 연결
+// ════════════════════════════════════════
+const _origRenderInfo = renderInfo;
+renderInfo = function() { _origRenderInfo(); document.querySelectorAll('#info-card-grid .v-card').forEach(c => { const d = INFO_DATA.find(x => c.outerHTML.includes("'"+x.id+"'")); }); injectFavButtons(); };
+
+// 카드 HTML에 data-id 삽입을 위해 각 render 함수 래핑
+const _baseInfoCard = renderInfoCard;
+renderInfoCard = function(d) { return _baseInfoCard(d).replace('<div class="v-card"', `<div class="v-card" data-id="${d.id}"`); };
+const _baseTrendCard = renderTrendCard;
+renderTrendCard = function(d) { return _baseTrendCard(d).replace('<div class="v-card"', `<div class="v-card" data-id="${d.id}"`); };
+const _baseDailyCard = renderDailyCard;
+renderDailyCard = function(d) { return _baseDailyCard(d).replace('<div class="v-card"', `<div class="v-card" data-id="${d.id}"`); };
+
+// 검색 필터를 각 filterXxx 앞에 적용
+const _origFilterInfo = filterInfo;
+filterInfo = function() { return _origFilterInfo().filter(matchSearch); };
+const _origFilterTrend = filterTrend;
+filterTrend = function() { return _origFilterTrend().filter(matchSearch); };
+const _origFilterDaily = filterDaily;
+filterDaily = function() { return _origFilterDaily().filter(matchSearch); };
+
+// render 후 즐겨찾기 버튼 주입
+['info','trend','daily'].forEach(t => {
+  const gridId = t + '-card-grid';
+  const origRender = t === 'info' ? renderInfo : t === 'trend' ? renderTrend : renderDaily;
+});
+
+// switchTab에서 즐겨찾기 탭 처리
+const _origSwitchTab = switchTab;
+switchTab = function(tab, el) {
+  _origSwitchTab(tab, el);
+  if (tab === 'fav') {
+    searchQuery ? renderSearchFav() : renderFav();
+  }
+  // 탭 전환 후 즐겨찾기 버튼 재주입
+  setTimeout(injectFavButtons, 0);
+};
+
+// 초기화
+updateFavBadge();
+renderInfo();
+renderTrend();
+renderDaily();
+setTimeout(injectFavButtons, 0);
+</script>
+</body>
+</html>
