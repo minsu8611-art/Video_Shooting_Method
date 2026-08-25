@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여행지 유형별 촬영법 가이드</title>
+<style>
+:root {
+  --bg:#0f0f0f; --bg2:#1a1a1a; --bg3:#242424;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.14);
+  --text:#f0ede8; --text2:#a09c96; --text3:#6b6760;
+  --accent:#e8c97e; --accent2:#c8a84e;
+  --card-bg:#1c1c1c;
+  --expr:#e8c97e; --expr-bg:rgba(232,201,126,0.08);
+  --shoot:#7eb8f0; --shoot-bg:rgba(126,184,240,0.08);
+  --src-old:#7eb8f0; --src-old-bg:rgba(126,184,240,0.1); --src-old-border:rgba(126,184,240,0.3);
+  --src-fun:#c4a0ff; --src-fun-bg:rgba(196,160,255,0.1); --src-fun-border:rgba(196,160,255,0.3);
+  --src-new:#70dba0; --src-new-bg:rgba(112,219,160,0.1); --src-new-border:rgba(112,219,160,0.3);
+  --seal:#c1443a; --seal-bg:rgba(193,68,58,0.1); --seal-border:rgba(193,68,58,0.3);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Pretendard','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+header{padding:1.2rem 1.5rem 0.8rem;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;background:var(--bg);}
+.header-top{display:flex;align-items:baseline;gap:0.7rem;flex-wrap:wrap;margin-bottom:0.6rem;}
+h1{font-size:1.15rem;font-weight:700;letter-spacing:-0.02em;color:var(--accent);}
+.subtitle{font-size:0.72rem;color:var(--text3);}
+.legend{display:flex;gap:0.6rem;flex-wrap:wrap;font-size:0.68rem;color:var(--text3);align-items:center;}
+.legend-dot{display:inline-flex;align-items:center;gap:0.3rem;}
+.legend-dot span.sw{width:8px;height:8px;border-radius:50%;}
+
+.search-row{margin-top:0.65rem;}
+.search-input{width:100%;max-width:340px;padding:0.5rem 0.9rem;font-size:0.8rem;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;color:var(--text);}
+.search-input::placeholder{color:var(--text3);}
+
+/* MOBILE CAT TABBAR */
+.cat-tabbar{display:none;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;gap:0.4rem;padding:0.6rem 1rem;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:98px;z-index:150;scrollbar-width:none;}
+.cat-tabbar::-webkit-scrollbar{display:none;}
+.cat-tab-btn{padding:0.4rem 0.8rem;font-size:0.75rem;color:var(--text2);background:var(--bg2);border:1px solid var(--border2);border-radius:99px;cursor:pointer;white-space:nowrap;flex-shrink:0;scroll-snap-align:start;}
+.cat-tab-btn.active{color:#0f0f0f;background:var(--accent);border-color:var(--accent);font-weight:600;}
+
+.layout{display:flex;max-width:1200px;margin:0 auto;}
+.sidebar{width:210px;flex-shrink:0;border-right:1px solid var(--border);padding:1rem 0;position:sticky;top:112px;height:calc(100vh - 112px);overflow-y:auto;}
+.cat-btn{display:flex;align-items:center;gap:0.5rem;width:100%;text-align:left;padding:0.5rem 1rem;font-size:0.82rem;color:var(--text2);background:transparent;border:none;cursor:pointer;border-left:2px solid transparent;transition:all 0.12s;}
+.cat-btn:hover{color:var(--text);background:rgba(255,255,255,0.03);}
+.cat-btn.active{color:var(--accent);border-left-color:var(--accent);background:rgba(232,201,126,0.05);font-weight:600;}
+.cat-num{font-size:0.68rem;color:var(--text3);min-width:1.1rem;}
+.cat-icon{font-size:0.95rem;}
+
+.content{flex:1;padding:1.2rem 1.5rem 4rem;min-width:0;}
+.cat-page{display:none;}
+.cat-page.active{display:block;}
+.cat-page-title{display:flex;align-items:center;gap:0.55rem;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:0.9rem;}
+
+.sub-grid{display:grid;grid-template-columns:1fr;gap:0.65rem;}
+.sub-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.sub-head{padding:0.85rem 1rem;display:flex;align-items:center;gap:0.6rem;cursor:pointer;user-select:none;}
+.sub-name{font-size:0.9rem;font-weight:600;color:var(--text);flex:1;}
+.sub-count{font-size:0.68rem;color:var(--text3);}
+.sub-arrow{font-size:0.7rem;color:var(--text3);transition:transform 0.2s;}
+.sub-card.open .sub-arrow{transform:rotate(90deg);}
+.sub-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--border);}
+.sub-card.open .sub-body{display:block;}
+
+.tech-row{padding:0.75rem 0;border-bottom:1px solid var(--border);}
+.tech-row:last-child{border-bottom:none;}
+.tech-top{display:flex;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.4rem;}
+.tech-title{font-size:0.83rem;font-weight:600;color:var(--text);}
+.src-tag{font-size:0.6rem;padding:0.08rem 0.42rem;border-radius:99px;border:1px solid;font-weight:600;white-space:nowrap;}
+.src-tag.old{color:var(--src-old);border-color:var(--src-old-border);background:var(--src-old-bg);}
+.src-tag.fun{color:var(--src-fun);border-color:var(--src-fun-border);background:var(--src-fun-bg);}
+.src-tag.new{color:var(--src-new);border-color:var(--src-new-border);background:var(--src-new-bg);}
+
+.dual-row{display:flex;flex-direction:column;gap:0.4rem;}
+.dual-item{display:flex;gap:0.5rem;align-items:flex-start;padding:0.42rem 0.6rem;border-radius:6px;}
+.dual-item.expr{background:var(--expr-bg);}
+.dual-item.shoot{background:var(--shoot-bg);}
+.dual-label{font-size:0.62rem;font-weight:700;letter-spacing:0.03em;min-width:2.6rem;flex-shrink:0;padding-top:0.05rem;}
+.dual-item.expr .dual-label{color:var(--expr);}
+.dual-item.shoot .dual-label{color:var(--shoot);}
+.dual-text{font-size:0.78rem;color:var(--text2);line-height:1.55;}
+
+.sub-note{margin-top:0.6rem;background:var(--seal-bg);border:1px solid var(--seal-border);border-radius:7px;padding:0.5rem 0.7rem;font-size:0.75rem;color:#e8a09a;line-height:1.55;}
+.sub-note strong{color:var(--seal);}
+
+.empty-msg{text-align:center;padding:3rem 1rem;color:var(--text3);font-size:0.85rem;}
+.hidden{display:none!important;}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+@media (max-width: 700px) {
+  header{padding:0.9rem 1rem 0.7rem;}
+  h1{font-size:1.02rem;}
+  .subtitle{display:none;}
+  .sidebar{display:none;}
+  .cat-tabbar{display:flex;}
+  .content{padding:1rem;}
+  .layout{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="header-top">
+    <h1>여행지 유형별 촬영법 가이드</h1>
+    <span class="subtitle">대분류 → 소분류별로 무엇을 표현하고, 어떻게 촬영할지 정리</span>
+  </div>
+  <div class="legend">
+    <span class="legend-dot"><span class="sw" style="background:var(--src-old)"></span>기존 촬영가이드</span>
+    <span class="legend-dot"><span class="sw" style="background:var(--src-fun)"></span>재미요소 기획</span>
+    <span class="legend-dot"><span class="sw" style="background:var(--src-new)"></span>이번에 추가</span>
+  </div>
+  <div class="search-row">
+    <input type="text" class="search-input" id="search-input" placeholder="소분류 또는 촬영법 검색...">
+  </div>
+</header>
+
+<nav class="cat-tabbar" id="cat-tabbar"></nav>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content" id="content"></main>
+</div>
+
+<script>
+// ══════════ 데이터 ══════════
+// source: 'old' = 기존 travel_shooting_v3 가이드 / 'fun' = 재미요소 기획도구 / 'new' = 이번에 추가
+// expr = 표현(무엇을 전달할까) / shoot = 촬영(어떻게 찍을까)
+const CATEGORIES = [
+  { id:'c1', icon:'⛩️', name:'역사', subs:[
+    { name:'사찰', techs:[
+      { t:'처마·단청 클로즈업 + 아웃포커스', s:'new', expr:'화려한 단청과 디테일을 부각해 사찰의 정교함을 전달.', shoot:'단청을 클로즈업한 뒤 아웃포커스로 처마 뒤 전각을 흐릿하게 배경 처리.' },
+      { t:'풍경(風磬) 소리 감각재연', s:'fun', expr:'고요하고 정적인 산사 분위기를 소리로 전달.', shoot:'대사 없이 풍경 소리와 처마를 담고, 내레이션은 편집 단계에서 얹기.' },
+      { t:'사료 낭독 재연', s:'fun', expr:'창건 유래에 신뢰감을 부여.', shoot:'창건 기록·설화를 낭독한 뒤 전각으로 패닝.' },
+    ]},
+    { name:'종교시설(교회·성당·성지)', techs:[
+      { t:'스테인드글라스 빛반사 활용', s:'new', expr:'신비롭고 성스러운 분위기.', shoot:'창을 통과한 색빛이 바닥·인물에 떨어지는 순간 포착.' },
+      { t:'천장 360 회전', s:'old', expr:'내부 공간의 웅장한 규모를 체감.', shoot:'채광창·천장화가 있는 공간에서 패닝하며 회전.' },
+      { t:'낮은 조도 촛불 촬영', s:'new', expr:'은은하고 경건한 분위기.', shoot:'ISO를 높이거나 야간모드로 촬영.' },
+    ]},
+    { name:'궁궐·성곽', techs:[
+      { t:'성벽 트래킹샷', s:'new', expr:'성곽의 길이감과 웅장함.', shoot:'성벽을 따라 걸으며 카메라도 같이 이동.' },
+      { t:'규모 비교 연출', s:'fun', expr:'실제 크기를 몸으로 체감시키기.', shoot:'양팔로 원래 규모를 그려 보이거나 성벽 높이만큼 점프.' },
+      { t:'시대 코스튬 재연', s:'fun', expr:'그 시대 인물이 된 듯한 몰입감.', shoot:'곤룡포·한복 대여 후 의전 동작 재현.' },
+    ]},
+    { name:'서원·향교', techs:[
+      { t:'신분·직업 역할 체험', s:'fun', expr:'선비의 생활상을 가볍게 체험.', shoot:'붓을 들고 "선비" 자세만 짧게 취하기.' },
+      { t:'사료 낭독 재연', s:'fun', expr:'학문적 권위와 신뢰감.', shoot:'관련 유생·학자의 글 구절 낭독.' },
+      { t:'마당 대칭구도', s:'new', expr:'정돈되고 격식 있는 느낌.', shoot:'중심축 기준 좌우 대칭이 되는 정면 구도.' },
+    ]},
+    { name:'전통마을(한옥마을)', techs:[
+      { t:'골목·계단 걸어 내려오기', s:'old', expr:'시간을 거슬러 걷는 듯한 느낌.', shoot:'좁은 골목 아래에서 인물이 걸어 내려오는 장면.' },
+      { t:'처마·담장 프레임 구도', s:'new', expr:'한옥 특유의 정취.', shoot:'처마나 담장을 자연 프레임으로 활용해 인물 배치.' },
+    ]},
+    { name:'능·무덤(고분 포함)', techs:[
+      { t:'로우앵글로 봉분 웅장하게', s:'new', expr:'능의 위엄과 규모.', shoot:'낮은 각도에서 올려다보듯 촬영.' },
+      { t:'사료 낭독 재연', s:'fun', expr:'묻힌 인물에 대한 존중과 서사성.', shoot:'생애·기록을 짧게 낭독.' },
+    ]},
+    { name:'빈터(건물 소실 유적지)', techs:[
+      { t:'과거-현재 교차 연출', s:'fun', expr:'지금은 없는 건물의 존재를 체감시키기.', shoot:'옛 그림·사진 인쇄물을 같은 구도로 들고 화면 스플릿.', note:'이 소분류의 핵심 표현 — 안 하면 밋밋해지기 쉬움.' },
+      { t:'규모 비교 연출', s:'fun', expr:'사라진 규모를 체감시키기.', shoot:'"여기서 여기까지 있었다" 식으로 몸으로 표현.' },
+    ]},
+    { name:'근대건축물', techs:[
+      { t:'건축 디테일 클로즈업', s:'new', expr:'시대 양식의 섬세함.', shoot:'몰딩·타일·창틀 등 디테일을 근접 촬영.' },
+      { t:'창문 반영 샷', s:'old', expr:'과거와 현재가 겹치는 느낌.', shoot:'유리창에 비친 인물+외부 풍경 동시 구도.' },
+    ]},
+    { name:'전적지(격전지)', techs:[
+      { t:'사료 낭독 재연 (비장한 톤)', s:'fun', expr:'사건의 무게감을 전달.', shoot:'실록 등 기록을 낭독, 가벼운 톤은 배제.' },
+      { t:'목소리 톤 이중 캐릭터', s:'fun', expr:'과거와 현재의 대비.', shoot:'역사 속 인물 톤과 지금의 해설 톤을 구분.' },
+    ]},
+    { name:'비석·기념비', techs:[
+      { t:'비문 클로즈업', s:'new', expr:'기록의 구체성을 전달.', shoot:'글자가 잘 보이도록 측광 상태에서 접사.' },
+      { t:'사료 낭독 재연', s:'fun', expr:'기록 내용의 생생함.', shoot:'비문 내용을 그대로 낭독.' },
+    ]},
+  ]},
+
+  { id:'c2', icon:'🌿', name:'자연', subs:[
+    { name:'산', techs:[
+      { t:'정상 도착 세레머니', s:'old', expr:'성취감과 해방감.', shoot:'정상 표지판 향해 걸어오거나 두 팔 벌리는 포즈.' },
+      { t:'안개·운해 속 실루엣', s:'old', expr:'신비롭고 몽환적인 분위기.', shoot:'일출 직후 역광/측광으로 실루엣 연출.' },
+    ]},
+    { name:'바다', techs:[
+      { t:'파도 앞 달리기', s:'old', expr:'자유로움과 생동감.', shoot:'파도가 발에 닿기 직전 달려나오는 타이밍.' },
+      { t:'역광 실루엣', s:'old', expr:'낭만적인 분위기.', shoot:'골든아워에 실루엣 처리.' },
+      { t:'스노클링/수중 촬영', s:'old', expr:'신비로운 수중 세계 체험.', shoot:'수면 경계면에서 카메라를 절반 잠기게.' },
+    ]},
+    { name:'강·호수', techs:[
+      { t:'수면 반영', s:'old', expr:'고요하고 평화로운 풍경.', shoot:'잔잔한 수면에 인물·풍경 반영 구도.' },
+      { t:'카약 탑승 POV', s:'old', expr:'액티비티의 현장감.', shoot:'헬멧·카약 앞부분에 액션캠 고정.' },
+    ]},
+    { name:'폭포', techs:[
+      { t:'폭포 앞 인물 촬영', s:'old', expr:'물의 역동성과 압도감.', shoot:'물줄기를 배경으로, 슬로모션으로 촬영.' },
+    ]},
+    { name:'계곡', techs:[
+      { t:'현장음 위주 촬영', s:'fun', expr:'자연 그대로의 편안함.', shoot:'대사 없이 물소리·현장음만으로 분위기 전달(계절여행 포맷).' },
+      { t:'그림자·음영 활용', s:'old', expr:'강렬한 여름 햇살의 대비.', shoot:'강한 햇빛 아래 바위 그림자를 활용.' },
+    ]},
+    { name:'동굴', techs:[
+      { t:'어둠→빛 트랜지션', s:'new', expr:'미지의 공간으로 들어가는 느낌.', shoot:'터널 트랜지션 응용 — 입구 어둠에서 컷, 밝은 곳에서 재시작.' },
+      { t:'울림 활용 감각재연', s:'new', expr:'동굴 특유의 공명감.', shoot:'울림 소리를 내레이션 소재로 활용.' },
+    ]},
+    { name:'섬', techs:[
+      { t:'배 타고 도착 트래킹샷', s:'new', expr:'고립된 목적지에 도달하는 여정감.', shoot:'배에서 내려 섬으로 걸어 들어가는 장면을 트래킹.' },
+      { t:'고지대 항공뷰 구도', s:'new', expr:'섬 전체의 지형을 체감.', shoot:'섬 전체가 보이는 높은 위치에서 하이앵글.' },
+    ]},
+    { name:'습지·갈대밭', techs:[
+      { t:'바람에 흔들리는 갈대 슬로모션', s:'new', expr:'서정적이고 잔잔한 정취.', shoot:'고프레임으로 갈대의 움직임 강조.' },
+      { t:'골든아워 역광 실루엣', s:'old', expr:'낭만적인 실루엣.', shoot:'해질녘 갈대숲 사이 인물 실루엣.' },
+    ]},
+    { name:'온천', techs:[
+      { t:'수증기 활용 실루엣', s:'new', expr:'신비롭고 편안한 분위기.', shoot:'김이 오르는 순간 역광으로 촬영.' },
+      { t:'풀빌라 여유샷 응용', s:'old', expr:'휴식과 여유.', shoot:'소품 활용, 수면 반영과 함께 여유로운 구도.' },
+    ]},
+    { name:'사구(모래언덕)', techs:[
+      { t:'발자국 타임랩스', s:'new', expr:'시간의 흐름과 흔적.', shoot:'모래 위 발자국이 남는 과정을 타임랩스로.' },
+      { t:'로우앵글 광각', s:'old', expr:'이국적이고 광활한 풍경.', shoot:'모래언덕 능선을 강조하는 낮은 각도.' },
+    ]},
+    { name:'정원', techs:[
+      { t:'대칭구도', s:'new', expr:'정돈되고 조화로운 느낌.', shoot:'조경의 좌우 대칭을 살린 정면샷.' },
+      { t:'꽃밭 속 인물 로우앵글 응용', s:'old', expr:'화사하고 부드러운 느낌.', shoot:'화단 높이에서 아웃포커스 전경 활용.' },
+    ]},
+    { name:'수목원·꽃밭', techs:[
+      { t:'꽃밭 속 인물 로우앵글', s:'old', expr:'꽃에 파묻힌 듯한 느낌.', shoot:'꽃 높이에서 촬영, 꽃이 전경에 아웃포커스.' },
+      { t:'아웃포커스', s:'old', expr:'인물·꽃을 동시에 강조.', shoot:'배경을 흐리게 처리.' },
+    ]},
+    { name:'설원', techs:[
+      { t:'설경 드라마틱 샷', s:'old', expr:'광활함과 고요함.', shoot:'넓은 설원에 인물을 작게 배치하는 광각 구도.' },
+      { t:'발자국 타임랩스', s:'new', expr:'눈길을 걸어온 여정.', shoot:'눈 위 발자국이 이어지는 과정을 압축.' },
+    ]},
+  ]},
+
+  { id:'c3', icon:'🎡', name:'테마파크·시설형 체험', subs:[
+    { name:'놀이기구', techs:[
+      { t:'탑승 리액션', s:'old', expr:'감정의 기승전결.', shoot:'탑승 전 기대, 탑승 중 반응, 탑승 후 소감 3파트로 구성.' },
+    ]},
+    { name:'캐릭터·IP존', techs:[
+      { t:'즉석 반응샷', s:'new', expr:'순수한 반가움·놀람.', shoot:'캐릭터를 마주친 순간의 자연스러운 리액션 포착.' },
+      { t:'미니 챌린지(같이 포즈)', s:'fun', expr:'재미있는 상호작용.', shoot:'캐릭터와 동일한 포즈 따라하기.' },
+    ]},
+    { name:'워터파크', techs:[
+      { t:'수영장 입수 순간 응용', s:'old', expr:'시원한 해방감.', shoot:'뛰어드는 순간 버스트 또는 슬로모션.' },
+      { t:'슬로모션 물보라', s:'old', expr:'역동적인 순간 포착.', shoot:'물이 튀는 순간을 고프레임으로.' },
+    ]},
+    { name:'아쿠아리움', techs:[
+      { t:'동물 반응 샷', s:'old', expr:'교감의 순간.', shoot:'수족관 유리 앞, 물고기와 같은 방향을 바라보는 구도.' },
+    ]},
+    { name:'동물원', techs:[
+      { t:'동물 반응 샷', s:'old', expr:'교감의 순간.', shoot:'동물이 카메라(인물)를 바라보는 순간 포착.' },
+    ]},
+    { name:'실내테마파크(방탈출·VR)', techs:[
+      { t:'입장 전후 리액션 클로즈업', s:'new', expr:'긴장→몰입→해소로 이어지는 감정 변화.', shoot:'표정 변화를 짧게 담기.', note:'촬영 금지 구역이 많으므로 사전 확인 필수.' },
+    ]},
+    { name:'식물원', techs:[
+      { t:'대칭구도 (정원 기법 응용)', s:'new', expr:'조화로운 느낌.', shoot:'조경 대칭구도 활용.' },
+      { t:'클로즈업+아웃포커스', s:'old', expr:'식물의 섬세함.', shoot:'디테일을 강조하는 접사.' },
+    ]},
+  ]},
+
+  { id:'c4', icon:'🧵', name:'체험', subs:[
+    { name:'전통체험(만들기·염색)', techs:[
+      { t:'체험/만들기 과정 기록', s:'old', expr:'몰입하는 과정의 진정성.', shoot:'재료 인서트 → 과정 → 완성품 순으로 촬영.' },
+      { t:'완성품 클로즈업', s:'new', expr:'성취감.', shoot:'결과물을 들고 인물과 함께 마무리 샷.' },
+    ]},
+    { name:'공방·양조장', techs:[
+      { t:'체험/만들기 과정 기록', s:'old', expr:'정성이 담긴 과정.', shoot:'타임랩스로 과정 압축, 완성 순간만 슬로모션.' },
+      { t:'시대 소품 체험 연계', s:'fun', expr:'전통 방식의 재현.', shoot:'전통 도구를 직접 써보는 장면 강조.' },
+    ]},
+    { name:'요리·시식체험', techs:[
+      { t:'계속 먹고 있는 모습', s:'old', expr:'맛있음을 반복적으로 강조.', shoot:'입에 가져가는 순간을 3~5초씩 클로즈업 반복.' },
+      { t:'스팀 클로즈업', s:'new', expr:'신선함과 따뜻함.', shoot:'조리 중 김 오르는 순간을 근접 촬영.' },
+    ]},
+    { name:'농장체험(과일따기 등)', techs:[
+      { t:'수확 순간 클로즈업+버스트샷', s:'new', expr:'수확의 기쁨.', shoot:'따는 순간을 연속촬영 후 좋은 프레임 선택.' },
+    ]},
+  ]},
+
+  { id:'c5', icon:'🏄', name:'레포츠', subs:[
+    { name:'수상레포츠(서핑·카약)', techs:[
+      { t:'서핑 탑승 순간', s:'old', expr:'도전과 스릴.', shoot:'보드 앞쪽·헬멧에 방수 액션캠, 파도 타는 순간 집중 촬영.' },
+      { t:'카약 탑승 POV', s:'old', expr:'몰입감 있는 체험.', shoot:'노 젓는 동작과 물보라를 함께 담기.' },
+    ]},
+    { name:'설상레포츠(스키·보드)', techs:[
+      { t:'스키/보드 활강 POV', s:'old', expr:'속도감과 스릴.', shoot:'헬멧·가슴 마운트, 눈 비산을 핵심으로 촬영.' },
+    ]},
+    { name:'익스트림(짚라인 등)', techs:[
+      { t:'오브젝트 POV', s:'fun', expr:'극한의 몰입감.', shoot:'장비·손잡이 시점에서 낮은 각도로 촬영.' },
+      { t:'모션블러 속도감', s:'old', expr:'속도의 강렬함.', shoot:'빠른 회전·이동에서 생기는 블러를 편집 포인트로.' },
+    ]},
+    { name:'공중레포츠(패러글라이딩·열기구)', techs:[
+      { t:'항공뷰 POV', s:'new', expr:'자유롭게 나는 느낌.', shoot:'이륙 직후 지상이 멀어지는 순간을 담기.' },
+      { t:'이륙 순간 하이앵글', s:'new', expr:'비행 시작의 긴장감.', shoot:'지상에서 이륙하는 장면을 올려다보며 촬영.' },
+    ]},
+    { name:'낚시', techs:[
+      { t:'대기시간 토크', s:'fun', expr:'여유와 기다림의 미학.', shoot:'1인 인터뷰극 응용 — 기다리는 동안 혼자 묻고 답하기.' },
+      { t:'손맛 순간 클로즈업+버스트', s:'new', expr:'손맛의 짜릿함.', shoot:'입질 오는 순간을 연속 촬영.' },
+    ]},
+  ]},
+
+  { id:'c6', icon:'⚽', name:'스포츠 관람', subs:[
+    { name:'축구', techs:[
+      { t:'골 세레머니 연출', s:'old', expr:'승리의 환희.', shoot:'경기 후 재연 — 삼각대·동반자 고정 후 세레머니 촬영.' },
+      { t:'경기 직관 현장감 촬영', s:'old', expr:'현장의 생생한 열기.', shoot:'경기장 광각 와이드샷 + 응원 모습 + 결정적 순간 관중 반응 인서트.', note:'경기 전체를 계속 촬영하는 게 아니라 워밍업·득점 반응 등 포인트 위주로 짧게 촬영.' },
+    ]},
+    { name:'야구', techs:[
+      { t:'경기 직관 현장감 촬영 응용', s:'old', expr:'야구장 특유의 여유로운 열기.', shoot:'축구와 동일한 방식 — 포인트별로 짧게 촬영.' },
+      { t:'응원문화 클로즈업', s:'new', expr:'독특한 응원 문화.', shoot:'응원가·소품 등 야구장 특유의 응원 요소 포착.' },
+    ]},
+    { name:'기타경기', techs:[
+      { t:'관중 반응 인서트', s:'old', expr:'몰입한 관중의 감정.', shoot:'결정적 장면에서의 관중 리액션.' },
+    ]},
+  ]},
+
+  { id:'c7', icon:'🏘️', name:'도시·골목', subs:[
+    { name:'전통시장', techs:[
+      { t:'시장/기념품샵 탐방 브이로그', s:'old', expr:'활기찬 생활의 현장.', shoot:'입구에서 걸어 들어가는 트래킹샷 + 물건 클로즈업.' },
+    ]},
+    { name:'골목', techs:[
+      { t:'골목·계단 걸어 내려오기', s:'old', expr:'정겨운 옛 골목 정취.', shoot:'좁은 골목 아래에서 카메라 고정, 위에서 걸어 내려오는 장면.' },
+    ]},
+    { name:'벽화마을', techs:[
+      { t:'벽화·그라피티 배경 촬영', s:'old', expr:'재치있는 상호작용.', shoot:'벽화 속 캐릭터·동물과 같은 동작 맞추기.' },
+    ]},
+    { name:'야경명소', techs:[
+      { t:'야간모드+실루엣', s:'new', expr:'도시의 로맨틱한 야경.', shoot:'야간 조명을 배경으로 인물 실루엣.' },
+      { t:'다리 위 양팔 벌리기 응용', s:'old', expr:'해방감.', shoot:'난간을 등지고 야경을 배경으로.' },
+    ]},
+  ]},
+
+  { id:'c8', icon:'🚄', name:'교통·이동', subs:[
+    { name:'기차', techs:[
+      { t:'창문 반영+풍경', s:'old', expr:'여행 중의 사색.', shoot:'창가에서 반영과 외부 풍경 동시 구도.' },
+      { t:'터널 트랜지션', s:'old', expr:'장면 전환의 극적 효과.', shoot:'터널 진입~탈출 구간을 편집 포인트로.' },
+    ]},
+    { name:'비행기', techs:[
+      { t:'창문 반영/항공뷰', s:'old', expr:'이동 중의 설렘.', shoot:'이착륙 시 도시·구름·산이 보이는 순간 촬영.' },
+    ]},
+    { name:'케이블카', techs:[
+      { t:'케이블카/곤돌라 창문 촬영', s:'old', expr:'상승하며 변하는 풍경.', shoot:'유리창에 밀착해 반사 최소화, 변하는 풍경을 타임랩스로.' },
+    ]},
+    { name:'차량', techs:[
+      { t:'차창 밖 이동 중 촬영', s:'old', expr:'이동의 리듬감.', shoot:'창문 프레임 활용, 인물+풍경 동시 구도.' },
+    ]},
+    { name:'크루즈·유람선', techs:[
+      { t:'갑판 난간 역광', s:'new', expr:'낭만적인 항해.', shoot:'난간에 기대어 역광으로 실루엣.' },
+      { t:'항구 출발 트래킹샷', s:'new', expr:'여정의 시작.', shoot:'출항 시 멀어지는 항구를 배경으로.' },
+    ]},
+  ]},
+
+  { id:'c9', icon:'🖼️', name:'박물관·전시', subs:[
+    { name:'박물관·미술관', techs:[
+      { t:'전시물+인물 프레임 구도', s:'old', expr:'작품과의 대비를 통한 규모감.', shoot:'큰 전시물을 배경으로 인물을 소형으로 배치.' },
+    ]},
+    { name:'기념관', techs:[
+      { t:'사료 낭독 재연 연계', s:'fun', expr:'기록의 무게감.', shoot:'전시된 기록물과 관련된 원문 낭독.' },
+    ]},
+    { name:'과학관·체험관', techs:[
+      { t:'체험형 리액션', s:'new', expr:'호기심과 발견의 즐거움.', shoot:'직접 작동해보는 순간의 반응 포착.' },
+    ]},
+    { name:'팝업스토어·기획전시', techs:[
+      { t:'인증샷 미니챌린지', s:'new', expr:'트렌디한 참여감.', shoot:'전시 특유의 포토존에서 정해진 포즈 따라하기.' },
+    ]},
+  ]},
+
+  { id:'c10', icon:'🛏️', name:'숙박·식음', subs:[
+    { name:'숙소', techs:[
+      { t:'거울 셀프 포트레이트', s:'old', expr:'편안한 일상의 순간.', shoot:'전신거울 앞 비스듬히 서서 인물+반영 동시 촬영.' },
+    ]},
+    { name:'카페', techs:[
+      { t:'음료 짠하기 클로즈업', s:'old', expr:'함께하는 즐거움.', shoot:'두 잔을 가까이 두고 짠하는 순간 클로즈업.' },
+    ]},
+    { name:'식당', techs:[
+      { t:'음식 좌우 패닝', s:'old', expr:'음식의 풍성함.', shoot:'테이블 높이에서 좌우로 천천히 패닝.' },
+      { t:'음식 줌인/줌아웃', s:'old', expr:'디테일과 전체의 조화.', shoot:'디테일 강조 또는 테이블 전체 공개.' },
+    ]},
+    { name:'풀빌라', techs:[
+      { t:'풀빌라 여유 샷', s:'old', expr:'완벽한 휴식.', shoot:'소품 활용, 수면 반영과 함께 여유로운 구도.' },
+    ]},
+  ]},
+
+  { id:'c11', icon:'🎆', name:'지역축제·행사', subs:[
+    { name:'계절축제(벚꽃·불꽃 등)', techs:[
+      { t:'인파 속 개인 포커스', s:'new', expr:'축제 속 나만의 순간.', shoot:'아웃포커스로 배경 인파는 흐리고 인물만 선명하게.' },
+      { t:'불꽃 타임랩스', s:'old', expr:'화려한 불꽃의 궤적.', shoot:'삼각대 고정 후 긴 노출로 불꽃 궤적을 압축.' },
+    ]},
+    { name:'전통행사·의식', techs:[
+      { t:'사료 낭독 재연 연계', s:'fun', expr:'전통의 의미 전달.', shoot:'행사의 유래·의미를 원문으로 낭독.' },
+      { t:'관찰자 시점 다큐톤', s:'new', expr:'진정성 있는 기록.', shoot:'개입 없이 진행 과정을 담담하게 기록.' },
+    ]},
+    { name:'지역행사(마켓·플리마켓)', techs:[
+      { t:'시장 탐방 브이로그 응용', s:'old', expr:'활기찬 로컬 분위기.', shoot:'부스 사이를 걸으며 트래킹 + 물건 클로즈업.' },
+    ]},
+  ]},
+];
+
+// ══════════ 렌더링 ══════════
+function techRowHTML(tech) {
+  const srcLabel = tech.s === 'old' ? '기존' : tech.s === 'fun' ? '재미요소' : '신규';
+  return `<div class="tech-row">
+    <div class="tech-top">
+      <span class="tech-title">${tech.t}</span>
+      <span class="src-tag ${tech.s}">${srcLabel}</span>
+    </div>
+    <div class="dual-row">
+      <div class="dual-item expr"><span class="dual-label">표현</span><span class="dual-text">${tech.expr}</span></div>
+      <div class="dual-item shoot"><span class="dual-label">촬영</span><span class="dual-text">${tech.shoot}</span></div>
+    </div>
+    ${tech.note ? `<div class="sub-note"><strong>참고</strong> ${tech.note}</div>` : ''}
+  </div>`;
+}
+
+function subCardHTML(sub, catId, subIdx) {
+  const id = catId + '-s' + subIdx;
+  return `<div class="sub-card" id="${id}" data-name="${sub.name}">
+    <div class="sub-head" onclick="toggleSub('${id}')">
+      <span class="sub-name">${sub.name}</span>
+      <span class="sub-count">${sub.techs.length}개</span>
+      <span class="sub-arrow">▶</span>
+    </div>
+    <div class="sub-body">
+      ${sub.techs.map(techRowHTML).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAll() {
+  const sidebar = document.getElementById('sidebar');
+  const tabbar = document.getElementById('cat-tabbar');
+  const content = document.getElementById('content');
+
+  sidebar.innerHTML = CATEGORIES.map((c, i) => `
+    <button class="cat-btn ${i===0?'active':''}" data-cat="${c.id}" onclick="switchCat('${c.id}')">
+      <span class="cat-num">${i+1}</span><span class="cat-icon">${c.icon}</span> ${c.name}
+    </button>
+  `).join('');
+
+  tabbar.innerHTML = CATEGORIES.map((c, i) => `
+    <button class="cat-tab-btn ${i===0?'active':''}" data-cat="${c.id}" onclick="switchCat('${c.id}')">${c.icon} ${c.name}</button>
+  `).join('');
+
+  content.innerHTML = CATEGORIES.map((c, i) => `
+    <div class="cat-page ${i===0?'active':''}" id="page-${c.id}">
+      <div class="cat-page-title">${c.icon} ${c.name}</div>
+      <div class="sub-grid">
+        ${c.subs.map((s, si) => subCardHTML(s, c.id, si)).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleSub(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function switchCat(catId) {
+  document.querySelectorAll('.cat-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.cat-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + catId).classList.add('active');
+  document.querySelectorAll(`[data-cat="${catId}"]`).forEach(b => b.classList.add('active'));
+}
+
+// ══════════ 검색 ══════════
+document.getElementById('search-input').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) {
+    document.querySelectorAll('.sub-card').forEach(c => c.classList.remove('hidden'));
+    document.querySelectorAll('.cat-page').forEach(p => {
+      const empty = p.querySelector('.empty-msg');
+      if (empty) empty.remove();
+    });
+    return;
+  }
+  CATEGORIES.forEach(c => {
+    let anyVisible = false;
+    c.subs.forEach((s, si) => {
+      const id = c.id + '-s' + si;
+      const el = document.getElementById(id);
+      const nameMatch = s.name.toLowerCase().includes(q);
+      const techMatch = s.techs.some(t => t.t.toLowerCase().includes(q) || t.expr.toLowerCase().includes(q) || t.shoot.toLowerCase().includes(q));
+      const show = nameMatch || techMatch;
+      el.classList.toggle('hidden', !show);
+      if (show) { anyVisible = true; if (techMatch && !nameMatch) el.classList.add('open'); }
+    });
+    const page = document.getElementById('page-' + c.id);
+    let empty = page.querySelector('.empty-msg');
+    if (!anyVisible) {
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'empty-msg';
+        empty.textContent = '검색 결과가 없습니다.';
+        page.querySelector('.sub-grid').appendChild(empty);
+      }
+    } else if (empty) {
+      empty.remove();
+    }
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>

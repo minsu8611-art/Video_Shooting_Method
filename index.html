@@ -16,6 +16,8 @@
   --gold:#e8c97e;
   --blue:#7eb8f0;
   --pink:#f07eb8;
+  --green:#70dba0;
+  --purple:#c4a0ff;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{
@@ -54,6 +56,12 @@ h1{font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;color:var(--gold);ma
 .tool-card.c-shoot::before{background:var(--blue);}
 .tool-card.c-video{border-color:rgba(240,126,184,0.18);}
 .tool-card.c-video::before{background:var(--pink);}
+.tool-card.c-location{border-color:rgba(112,219,160,0.18);}
+.tool-card.c-location::before{background:var(--green);}
+.tool-card.c-collab{border-color:rgba(196,160,255,0.18);}
+.tool-card.c-collab::before{background:var(--purple);}
+.tool-card.c-gear{border-color:rgba(232,201,126,0.18);}
+.tool-card.c-gear::before{background:var(--gold);}
 
 .tool-top{display:flex;align-items:flex-start;gap:0.85rem;margin-bottom:0.75rem;}
 .tool-icon{
@@ -62,11 +70,17 @@ h1{font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;color:var(--gold);ma
 }
 .c-shoot .tool-icon{background:rgba(126,184,240,0.12);}
 .c-video .tool-icon{background:rgba(240,126,184,0.12);}
+.c-location .tool-icon{background:rgba(112,219,160,0.12);}
+.c-collab .tool-icon{background:rgba(196,160,255,0.12);}
+.c-gear .tool-icon{background:rgba(232,201,126,0.12);}
 
 .tool-title-area{flex:1;min-width:0;}
 .tool-label{font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.25rem;}
 .c-shoot .tool-label{color:var(--blue);}
 .c-video .tool-label{color:var(--pink);}
+.c-location .tool-label{color:var(--green);}
+.c-collab .tool-label{color:var(--purple);}
+.c-gear .tool-label{color:var(--gold);}
 .tool-title{font-size:1.02rem;font-weight:600;color:var(--text);line-height:1.3;}
 
 .tool-desc{font-size:0.8rem;color:var(--text2);line-height:1.6;margin-bottom:0.9rem;}
@@ -75,8 +89,36 @@ h1{font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;color:var(--gold);ma
 .tag{font-size:0.66rem;padding:0.16rem 0.55rem;border-radius:99px;border:1px solid;white-space:nowrap;}
 .c-shoot .tag{border-color:rgba(126,184,240,0.28);color:var(--blue);background:rgba(126,184,240,0.07);}
 .c-video .tag{border-color:rgba(240,126,184,0.28);color:var(--pink);background:rgba(240,126,184,0.07);}
+.c-location .tag{border-color:rgba(112,219,160,0.28);color:var(--green);background:rgba(112,219,160,0.07);}
+.c-collab .tag{border-color:rgba(196,160,255,0.28);color:var(--purple);background:rgba(196,160,255,0.07);}
+.c-gear .tag{border-color:rgba(232,201,126,0.28);color:var(--gold);background:rgba(232,201,126,0.07);}
 
 .tool-arrow{position:absolute;right:1.1rem;top:1.1rem;font-size:0.85rem;color:var(--text3);}
+
+/* ── PLAN OVERVIEW ── */
+.plan-overview{margin-bottom:2rem;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.plan-header{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;cursor:pointer;user-select:none;}
+.plan-title{font-size:0.95rem;font-weight:700;color:var(--text);}
+.plan-arrow{font-size:0.75rem;color:var(--text3);transition:transform 0.2s;flex-shrink:0;}
+.plan-overview.open .plan-arrow{transform:rotate(90deg);}
+.plan-body{display:none;padding:0 1.2rem 1.4rem;}
+.plan-overview.open .plan-body{display:block;}
+.plan-block{margin-bottom:1.3rem;}
+.plan-block:last-child{margin-bottom:0;}
+.plan-block-label{font-size:0.68rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:0.55rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);}
+.plan-note{font-size:0.78rem;color:var(--text3);line-height:1.6;margin-bottom:0.7rem;}
+.plan-block > p{font-size:0.82rem;color:var(--text2);line-height:1.65;}
+
+.plan-item{padding:0.6rem 0;border-bottom:1px solid var(--border);}
+.plan-item:last-child{border-bottom:none;}
+.plan-item-head{display:flex;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.3rem;}
+.plan-item-name{font-size:0.85rem;font-weight:600;color:var(--text);}
+.plan-badge{font-size:0.6rem;font-weight:600;padding:0.1rem 0.45rem;border-radius:99px;white-space:nowrap;}
+.b-plan{color:var(--pink);background:rgba(240,126,184,0.1);border:1px solid rgba(240,126,184,0.25);}
+.b-free{color:var(--green);background:rgba(112,219,160,0.1);border:1px solid rgba(112,219,160,0.25);}
+.b-count{color:var(--text3);background:var(--bg3,#242424);border:1px solid var(--border2);}
+.b-info{color:var(--text3);background:transparent;border:1px solid var(--border2);}
+.plan-item p{font-size:0.8rem;color:var(--text2);line-height:1.6;}
 
 footer{margin-top:2rem;text-align:center;}
 footer p{font-size:0.68rem;color:var(--text3);line-height:1.7;}
@@ -87,8 +129,94 @@ footer p{font-size:0.68rem;color:var(--text3);line-height:1.7;}
 <header>
   <div class="eyebrow">여행바구니 · 고처사</div>
   <h1>촬영 도구함</h1>
-  <p class="subtitle">촬영할 땐 왼쪽, 편집·업로드 고민될 땐 오른쪽 카드로.</p>
+  <p class="subtitle">상황에 맞는 카드를 눌러 바로 확인하세요.</p>
 </header>
+
+<section class="plan-overview" id="plan-overview">
+  <div class="plan-header" onclick="document.getElementById('plan-overview').classList.toggle('open')">
+    <div class="plan-title">📋 전체 촬영 기획</div>
+    <span class="plan-arrow">▶</span>
+  </div>
+  <div class="plan-body">
+  <div class="plan-block">
+    <div class="plan-block-label">일상 촬영</div>
+    <p>인스타에 분류해둔 잘된 영상들 중 하나를 그대로 따라 찍으면 됨. 특정 장소로 이동하거나 여러 장소를 옮겨다닐 필요 없이, 그때그때 하나 골라서 촬영.</p>
+  </div>
+
+  <div class="plan-block">
+    <div class="plan-block-label">여행 촬영 — 미리 계획해둘 것</div>
+    <p class="plan-note">큰 계획 없이 찍으려 하면 막상 현장에서 놓치기 쉬운 형태들. 여행 가기 전에 아래 중 무엇을 찍을지 정해두는 게 핵심.</p>
+
+    <div class="plan-item">
+      <div class="plan-item-head">
+        <span class="plan-item-name">다중장소 반복</span>
+        <span class="plan-badge b-plan">사전계획</span>
+        <span class="plan-badge b-count">1개~여러 개</span>
+      </div>
+      <p>같은 포즈·동작을 여러 장소에서 반복 촬영해 이어붙이는 형태(가장 흔한 유형). 장소를 옮길 때마다 헷갈리지 않으려면 미리 정해둬야 함. 촬영 자체는 짧고 간단.</p>
+    </div>
+
+    <div class="plan-item">
+      <div class="plan-item-head">
+        <span class="plan-item-name">장면전환</span>
+        <span class="plan-badge b-plan">사전계획</span>
+        <span class="plan-badge b-count">여행당 1개 권장</span>
+      </div>
+      <p>공항에서 찍고 여행지(수영장 등)로 자연스럽게 이어붙이는 형태. 여행이 시작되는 느낌을 연출. 여러 개 찍을 수는 있지만, 한 여행에 너무 많으면 의미가 옅어짐.</p>
+    </div>
+
+    <div class="plan-item">
+      <div class="plan-item-head">
+        <span class="plan-item-name">음식용</span>
+        <span class="plan-badge b-plan">사전계획</span>
+        <span class="plan-badge b-count">1개만</span>
+      </div>
+      <p>소환, 짠하기, 줌인/줌아웃 등 방식이 다양함. 여행 중 방식 1개만 정해서 촬영. 음식 앞에서 여러 방식을 시도하는 건 비효율적이고 부자연스러움.</p>
+    </div>
+
+    <div class="plan-item">
+      <div class="plan-item-head">
+        <span class="plan-item-name">단일장소</span>
+        <span class="plan-badge b-free">즉흥 가능</span>
+      </div>
+      <p>한 장소에서 재미있게 찍을 수 있는 것들. 위 세 유형과 달리 미리 정하지 않아도 그때 상황에 맞춰 촬영 가능.</p>
+    </div>
+
+    <div class="plan-item">
+      <div class="plan-item-head">
+        <span class="plan-item-name">인스타360 전용</span>
+        <span class="plan-badge b-free">즉흥 가능</span>
+      </div>
+      <p>인스타360이 아니면 찍을 수 없는 것들. 즉흥적으로 가지고 놀듯 촬영.</p>
+    </div>
+
+    <div class="plan-item">
+      <div class="plan-item-head">
+        <span class="plan-item-name">기획형태 촬영</span>
+        <span class="plan-badge b-info">별도 정리 예정</span>
+      </div>
+      <p>존재만 알아두면 되는 카테고리. 간단히 설명할 수 있는 내용이 아니라 여기선 다루지 않음.</p>
+    </div>
+  </div>
+
+  <div class="plan-block">
+    <div class="plan-block-label">촬영 시 항상 챙길 것</div>
+    <div class="plan-item">
+      <div class="plan-item-head"><span class="plan-item-name">인서트</span></div>
+      <p>풍경·음식 등의 인서트 컷은 항상 필요. 나중에 다른 영상을 만들 때 결국 쓰이게 됨.</p>
+    </div>
+    <div class="plan-item">
+      <div class="plan-item-head"><span class="plan-item-name">인물 위주 촬영</span></div>
+      <p>필요한 걸 다 찍었다면 기본적으로 인물 위주로 촬영. 여러 영상을 모아 편집할 때 인물이 행복해하는 모습을 제일 많이 쓰게 됨. 특별히 뭘 찍겠다 계획하지 않아도 되니, 많이 찍어두는 게 좋음.</p>
+    </div>
+  </div>
+
+  <div class="plan-block">
+    <div class="plan-block-label">유튜브 프로그램 촬영과의 관계</div>
+    <p>도보역사여행·동네여행·계절여행·축구여행 등 유튜브 촬영이 예정된 여행이라면 그게 최우선. 다만 이걸 찍는다고 위 내용들을 못 찍는 건 아니므로 함께 병행 가능.</p>
+  </div>
+  </div>
+</section>
 
 <div class="card-stack">
   <a class="tool-card c-shoot" href="./travel_shooting_v3.html">
@@ -105,6 +233,55 @@ footer p{font-size:0.68rem;color:var(--text3);line-height:1.7;}
       <span class="tag">장소별 필터</span>
       <span class="tag">용어사전</span>
       <span class="tag">액션캠 팁</span>
+    </div>
+  </a>
+
+  <a class="tool-card c-location" href="./travel_locationtype_guide_v1.html">
+    <span class="tool-arrow">↗</span>
+    <div class="tool-top">
+      <div class="tool-icon">🗺️</div>
+      <div class="tool-title-area">
+        <div class="tool-label">촬영 현장용</div>
+        <div class="tool-title">여행지 유형별 촬영법 가이드</div>
+      </div>
+    </div>
+    <div class="tool-desc">대분류(역사·자연·액티비티 등) → 소분류별로 무엇을 표현하고 어떻게 찍을지 정리. 표현(왜)과 촬영(어떻게)을 짝지어 확인.</div>
+    <div class="tool-tags">
+      <span class="tag">대분류/소분류</span>
+      <span class="tag">표현·촬영 매칭</span>
+      <span class="tag">검색</span>
+    </div>
+  </a>
+
+  <a class="tool-card c-collab" href="./동행자에따른촬영.html">
+    <span class="tool-arrow">↗</span>
+    <div class="tool-top">
+      <div class="tool-icon">🤝</div>
+      <div class="tool-title-area">
+        <div class="tool-label">사전 준비용</div>
+        <div class="tool-title">협조 촬영 가이드</div>
+      </div>
+    </div>
+    <div class="tool-desc">동행자에게 무엇을, 얼마나 요청해도 되는지 협조 난이도 기준으로 정리한 50개 기법.</div>
+    <div class="tool-tags">
+      <span class="tag">협조 난이도</span>
+      <span class="tag">동행자용</span>
+    </div>
+  </a>
+
+  <a class="tool-card c-gear" href="./촬영장비호환맵.html">
+    <span class="tool-arrow">↗</span>
+    <div class="tool-top">
+      <div class="tool-icon">🔌</div>
+      <div class="tool-title-area">
+        <div class="tool-label">사전 준비용</div>
+        <div class="tool-title">촬영 장비 호환 맵</div>
+      </div>
+    </div>
+    <div class="tool-desc">촬영기기와 액세서리 중 무엇이 서로 호환되는지, 왜 그 조합을 쓰는지 확인.</div>
+    <div class="tool-tags">
+      <span class="tag">기기·액세서리</span>
+      <span class="tag">호환 조합</span>
     </div>
   </a>
 
@@ -128,7 +305,7 @@ footer p{font-size:0.68rem;color:var(--text3);line-height:1.7;}
 </div>
 
 <footer>
-  <p>홈 화면에 추가해두면 앱처럼 바로 열립니다.<br>세 파일은 같은 폴더(저장소 루트)에 있어야 링크가 정상 작동합니다.</p>
+  <p>홈 화면에 추가해두면 앱처럼 바로 열립니다.<br>다섯 파일 모두 같은 폴더(저장소 루트)에 있어야 링크가 정상 작동합니다.</p>
 </footer>
 
 </body>

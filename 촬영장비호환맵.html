@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>촬영 장비 호환 맵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15130f; --panel:#201d17; --panel2:#28241c;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.18);
+  --text:#f0ece2; --text2:#a39c8e; --text3:#6f6a5e;
+  --brass:#c2a24d; --brass-dim:rgba(194,162,77,0.14);
+  --blue:#5f8fc2; --blue-dim:rgba(95,143,194,0.14);
+  --gray-dim:rgba(255,255,255,0.05);
+  --font-kr:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-disp:"Space Grotesk",var(--font-kr);
+  --font-mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-kr);line-height:1.6;padding-bottom:60px;}
+
+.hero{padding:2.6rem 1.5rem 1.6rem;max-width:960px;margin:0 auto;}
+.eyebrow{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.12em;color:var(--brass);text-transform:uppercase;margin-bottom:0.7rem;}
+h1{font-family:var(--font-disp);font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;letter-spacing:-0.01em;margin-bottom:0.5rem;}
+.hero-desc{color:var(--text2);font-size:0.88rem;max-width:580px;}
+
+.map-wrap{max-width:960px;margin:0 auto;padding:0 1.5rem;}
+.map-cols{position:relative;display:flex;justify-content:space-between;gap:2.4rem;padding:1rem 0;}
+.col{flex:1;max-width:320px;display:flex;flex-direction:column;gap:0.55rem;position:relative;z-index:2;}
+.col-title{font-family:var(--font-mono);font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:0.3rem;padding-left:0.2rem;}
+.col.right{align-items:flex-end;}
+.col.right .col-title{padding-right:0.2rem;text-align:right;width:100%;}
+
+.node{padding:0.65rem 0.95rem;border-radius:9px;border:1px solid var(--border);background:var(--panel);font-size:0.85rem;color:var(--text2);cursor:pointer;transition:all 0.18s;width:100%;text-align:left;position:relative;}
+.col.right .node{text-align:right;}
+.node:hover{border-color:var(--border2);color:var(--text);}
+.node.active{background:var(--brass-dim);border-color:var(--brass);color:var(--brass);font-weight:600;}
+.node.connected{border-color:var(--brass);color:var(--text);background:var(--panel2);}
+.node.dimmed{opacity:0.32;}
+.node.pending{border-style:dashed;border-color:var(--text3);}
+.node.pending::after{content:"미확인";font-family:var(--font-mono);font-size:0.58rem;color:var(--text3);display:block;margin-top:0.15rem;}
+.node.solo::after{content:"단독";font-family:var(--font-mono);font-size:0.58rem;color:var(--text3);display:block;margin-top:0.15rem;}
+
+svg.lines{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+svg.lines line{stroke:var(--border2);stroke-width:1;transition:all 0.18s;}
+svg.lines line.hl{stroke:var(--brass);stroke-width:1.6;}
+svg.lines line.dim{stroke-opacity:0.12;}
+
+.info-wrap{max-width:960px;margin:1.6rem auto 0;padding:0 1.5rem;}
+.info-hint{color:var(--text3);font-size:0.85rem;padding:1rem 0.2rem;}
+.info-card{background:var(--panel);border:1px solid var(--border2);border-radius:14px;padding:1.3rem 1.5rem 1.5rem;display:none;}
+.info-card.show{display:block;animation:fadein 0.2s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.info-head{font-family:var(--font-disp);font-size:1.02rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;}
+.info-kind{font-family:var(--font-mono);font-size:0.65rem;color:var(--brass);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem;}
+
+.pair-row{display:flex;gap:0.9rem;align-items:flex-start;padding:0.7rem 0;border-bottom:1px solid var(--border);}
+.pair-row:last-child{border-bottom:none;}
+.pair-name{font-size:0.86rem;font-weight:600;color:var(--text);white-space:nowrap;flex-shrink:0;min-width:150px;}
+.pair-reason{font-size:0.82rem;color:var(--text2);line-height:1.6;}
+.essential-mark{font-family:var(--font-mono);font-size:0.58rem;color:var(--brass);border:1px solid rgba(194,162,77,0.4);border-radius:99px;padding:0.05rem 0.4rem;margin-left:0.4rem;vertical-align:middle;}
+
+.solo-desc{font-size:0.86rem;color:var(--text2);line-height:1.7;}
+
+.open-note{max-width:960px;margin:1.6rem auto 0;padding:0 1.5rem;}
+.note-box{background:rgba(255,255,255,0.03);border:1px dashed var(--border2);border-radius:10px;padding:0.9rem 1.1rem;font-size:0.8rem;color:var(--text3);line-height:1.6;}
+.note-box b{color:var(--text2);}
+
+footer{max-width:960px;margin:2rem auto 0;padding:1.2rem 1.5rem 0;border-top:1px solid var(--border);color:var(--text3);font-size:0.72rem;}
+
+@media (max-width:680px){
+  .map-cols{flex-direction:column;gap:1.6rem;}
+  .col{max-width:none;}
+  .col.right{align-items:stretch;}
+  .col.right .node{text-align:left;}
+  .col.right .col-title{text-align:left;}
+  svg.lines{display:none;}
+  .pair-row{flex-direction:column;gap:0.2rem;}
+  .pair-name{min-width:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">고처사 · 촬영 준비</div>
+  <h1>촬영 장비 호환 맵</h1>
+  <p class="hero-desc">왼쪽은 촬영기기, 오른쪽은 액세서리입니다. 기기나 액세서리를 클릭하면 호환되는 조합과 그 이유가 아래에 표시됩니다.</p>
+</div>
+
+<div class="map-wrap">
+  <div class="map-cols" id="map-cols">
+    <svg class="lines" id="lines"></svg>
+    <div class="col" id="col-device"><div class="col-title">촬영기기</div></div>
+    <div class="col right" id="col-accessory"><div class="col-title">액세서리</div></div>
+  </div>
+</div>
+
+<div class="info-wrap">
+  <div class="info-hint" id="info-hint">기기나 액세서리를 클릭해보세요.</div>
+  <div class="info-card" id="info-card"></div>
+</div>
+
+<div class="open-note">
+  <div class="note-box"><b>아직 확인 안 된 것</b> — 서브폰(S20U)과 호환되는 액세서리는 아직 보류 중입니다.</div>
+</div>
+
+<footer>여행바구니 고처사 · 장비 호환 참고용 (확인된 사실 기준으로만 구성)</footer>
+
+<script>
+const DEVICES = [
+  { id:'mainphone', name:'메인폰(S25U)', kind:'device' },
+  { id:'miniphone', name:'미니폰(Zflip5)', kind:'device', note:'촬영용 대본(프롬프터) 역할로 상시 지참. 반접이로 자립 가능해 삼각대 없이도 세울 수 있음.' },
+  { id:'subphone', name:'서브폰(S20U)', kind:'device', pending:true, note:'맥세이프 불가. 호환 액세서리는 아직 확인 중(보류). 평소엔 거의 안 쓰고, 촬영기기가 하나 더 필요할 때 예비로 사용.' },
+  { id:'sonycam', name:'소니 액션캠 X3000', kind:'device' },
+  { id:'insta360', name:'인스타360 X4 Air', kind:'device' },
+  { id:'necklace', name:'목걸이/옷장착캠', kind:'device', solo:true, note:'목걸이로 걸고 옷 안팎 자석으로 고정, 저화질. 양손 다 써야 하는 예측 가능한 순간(축구 관람 등)에 사전 지정해서 사용. 하루 3~4곳 이내로 제한.' },
+  { id:'bodycam', name:'저화질 바디캠', kind:'device', solo:true, note:'한 손에 들거나 조끼 앞주머니에 부착, 저화질. 배터리 상 상시 사용은 어려워, 돌발 상황이 예상될 때 미리 켜두는 용도.' },
+];
+
+const ACCESSORIES = [
+  { id:'selfiestick-tripod', name:'맥세이프 셀카봉 겸 간이 삼각대', kind:'accessory' },
+  { id:'mini-tripod-mag', name:'맥세이프 휴대용 미니 삼각대', kind:'accessory' },
+  { id:'neck-mount', name:'맥세이프 목고정 거치대', kind:'accessory' },
+  { id:'mag-mount', name:'맥세이프 자석/고정 거치대', kind:'accessory' },
+  { id:'action-stick', name:'액션캠용 셀카봉', kind:'accessory', note:'목이 고정형이라 인스타360 전용입니다. 하단에 삼각대처럼 세울 수 있는 다리가 있어, 목이 고정이어도 세워두는 용도로도 문제없이 사용 가능합니다.' },
+  { id:'action-mini-tripod', name:'액션캠용 미니 삼각대', kind:'accessory' },
+  { id:'action-mid-tripod', name:'액션캠용 중간 삼각대', kind:'accessory' },
+];
+
+// [deviceId, accessoryId, reason, essential]
+const EDGES = [
+  ['mainphone','selfiestick-tripod','메인 내레이션(걸으며 말하기)의 기본 세트. 화질이 가장 중요한 장면에 사용합니다.', true],
+  ['mainphone','mini-tripod-mag','위와 용도 동일, 크기만 작습니다. 짐을 최소화해야 하는 날 대체용으로 씁니다.', false],
+  ['mainphone','neck-mount','양손 자유 + POV 또는 손 작업 촬영 시 사용합니다.', false],
+  ['mainphone','mag-mount','철제 표면에 즉석 고정할 때 사용합니다. 자력은 약해 보조용입니다.', false],
+  ['miniphone','neck-mount','대본용으로 이미 지참 중인 미니폰에 장착해 POV·손 작업 촬영에 사용합니다.', false],
+  ['miniphone','mag-mount','미니폰을 철제 표면에 즉석 고정할 때 사용합니다.', false],
+  ['sonycam','action-mini-tripod','정적 고정컷에서 눈에 덜 띄어야 할 때 사용합니다 (예: 식당).', false],
+  ['sonycam','action-mid-tripod','정적 고정컷에서 눈에 띄어도 무방한 야외 등 상황에 사용합니다.', false],
+  ['insta360','action-stick','목이 고정형 셀카봉은 인스타360 전용입니다. 손에 들거나, 하단 다리로 세워서 삼각대처럼도 사용합니다.', true],
+  ['insta360','action-mini-tripod','사용 가능하지만 셀카봉이 삼각대 역할도 겸하기 때문에 굳이 쓸 필요는 없습니다.', false],
+  ['insta360','action-mid-tripod','사용 가능하지만 셀카봉이 삼각대 역할도 겸하기 때문에 굳이 쓸 필요는 없습니다.', false],
+];
+
+const container = document.getElementById('map-cols');
+const colDevice = document.getElementById('col-device');
+const colAccessory = document.getElementById('col-accessory');
+const svg = document.getElementById('lines');
+const infoHint = document.getElementById('info-hint');
+const infoCard = document.getElementById('info-card');
+
+let selectedId = null;
+
+function makeNode(item) {
+  const btn = document.createElement('button');
+  btn.className = 'node';
+  btn.dataset.id = item.id;
+  if (item.solo) btn.classList.add('solo');
+  if (item.pending) btn.classList.add('pending');
+  btn.textContent = item.name;
+  btn.onclick = () => selectNode(item.id);
+  return btn;
+}
+
+DEVICES.forEach(d => colDevice.appendChild(makeNode(d)));
+ACCESSORIES.forEach(a => colAccessory.appendChild(makeNode(a)));
+
+function allItems() { return [...DEVICES, ...ACCESSORIES]; }
+function findItem(id) { return allItems().find(i => i.id === id); }
+function edgesFor(id) { return EDGES.filter(e => e[0] === id || e[1] === id); }
+
+function drawLines() {
+  svg.innerHTML = '';
+  const wrapRect = container.getBoundingClientRect();
+  EDGES.forEach(([devId, accId]) => {
+    const devEl = colDevice.querySelector(`[data-id="${devId}"]`);
+    const accEl = colAccessory.querySelector(`[data-id="${accId}"]`);
+    if (!devEl || !accEl) return;
+    const r1 = devEl.getBoundingClientRect();
+    const r2 = accEl.getBoundingClientRect();
+    const x1 = r1.right - wrapRect.left;
+    const y1 = r1.top + r1.height/2 - wrapRect.top;
+    const x2 = r2.left - wrapRect.left;
+    const y2 = r2.top + r2.height/2 - wrapRect.top;
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    line.dataset.dev = devId; line.dataset.acc = accId;
+    svg.appendChild(line);
+  });
+}
+
+function selectNode(id) {
+  selectedId = (selectedId === id) ? null : id;
+  render();
+}
+
+function render() {
+  document.querySelectorAll('.node').forEach(n => n.classList.remove('active','connected','dimmed'));
+  document.querySelectorAll('svg.lines line').forEach(l => l.classList.remove('hl','dim'));
+
+  if (!selectedId) {
+    infoHint.style.display = 'block';
+    infoCard.classList.remove('show');
+    return;
+  }
+
+  const item = findItem(selectedId);
+  const rel = edgesFor(selectedId);
+  const connectedIds = new Set();
+  rel.forEach(e => { connectedIds.add(e[0]); connectedIds.add(e[1]); });
+
+  document.querySelectorAll('.node').forEach(n => {
+    const id = n.dataset.id;
+    if (id === selectedId) n.classList.add('active');
+    else if (connectedIds.has(id)) n.classList.add('connected');
+    else n.classList.add('dimmed');
+  });
+  document.querySelectorAll('svg.lines line').forEach(l => {
+    if (l.dataset.dev === selectedId || l.dataset.acc === selectedId) l.classList.add('hl');
+    else l.classList.add('dim');
+  });
+
+  infoHint.style.display = 'none';
+  infoCard.classList.add('show');
+
+  let html = `<div class="info-head">${item.name}</div>`;
+
+  if (item.solo || item.pending) {
+    html += `<div class="info-kind">${item.pending ? '확인 중' : '단독 장비'}</div>`;
+    html += `<div class="solo-desc">${item.note || ''}</div>`;
+  } else {
+    html += `<div class="info-kind">${item.kind === 'device' ? '호환 액세서리' : '호환 기기'}</div>`;
+    if (item.note) html += `<div class="solo-desc" style="margin-bottom:0.9rem;">${item.note}</div>`;
+    if (rel.length === 0) {
+      html += `<div class="solo-desc" style="color:var(--text3)">현재 확인된 호환 조합이 없습니다.</div>`;
+    } else {
+      rel.forEach(([devId, accId, reason, essential]) => {
+        const otherId = devId === selectedId ? accId : devId;
+        const other = findItem(otherId);
+        html += `<div class="pair-row">
+          <div class="pair-name">${other.name}${essential ? '<span class="essential-mark">필수</span>' : ''}</div>
+          <div class="pair-reason">${reason}</div>
+        </div>`;
+      });
+    }
+  }
+  infoCard.innerHTML = html;
+}
+
+window.addEventListener('resize', drawLines);
+window.addEventListener('load', drawLines);
+setTimeout(drawLines, 50);
+</script>
+</body>
+</html>
